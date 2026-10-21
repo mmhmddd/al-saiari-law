@@ -92,6 +92,6 @@ const articles: Record<string, { en: ServiceArticle; ar: ServiceArticle }> = {
   },
 };
 
-export function getServiceArticle(slug: string, locale: 'ar' | 'en'): ServiceArticle | null {
-  return articles[slug]?.[locale] ?? null;
+export function getServiceArticle(slug: string, locale: 'ar' | 'en' | 'zh'): ServiceArticle | null {
+  return articles[slug]?.[locale === 'ar' ? 'ar' : 'en'] ?? null;
 }

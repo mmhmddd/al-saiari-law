@@ -270,3 +270,196 @@ html[lang="en"] body * {
 .user-create-modal form{padding:20px 25px 24px}.user-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.user-form-grid>label{display:grid;align-content:start;gap:7px;color:var(--ink);font-size:12px;font-weight:650}.user-form-grid input:not([type=checkbox]),.user-form-grid select{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);font-size:13px}.user-form-grid label>small{color:var(--muted);font-size:10px;font-weight:400;line-height:1.5}.user-form-grid .user-field-error{color:var(--danger)}.user-form-grid .user-active-toggle{display:flex;align-items:center;align-self:end;gap:9px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#fbfcfb}.user-active-toggle input{accent-color:var(--brand)}.user-create-error{margin-top:15px;padding:10px 12px;border:1px solid #e8c2bd;border-radius:5px;background:#fde9e7;color:#963c34;font-size:12px}.user-create-modal form>footer{display:flex;justify-content:flex-end;gap:9px;margin-top:21px;padding-top:16px;border-top:1px solid var(--line)}
 @media(max-width:560px){.user-modal-backdrop{padding:12px}.user-create-modal>header{padding:19px 18px 15px}.user-create-modal form{padding:17px 18px 20px}.user-form-grid{grid-template-columns:1fr}.user-form-grid .user-active-toggle{align-self:auto}.user-create-modal form>footer>*{flex:1}}
 @media(prefers-reduced-motion:reduce){.user-create-modal{animation:none}}
+
+/* Shared button system with visual weight that follows action priority. */
+html body :is(.primary-button,.submit-button){
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:46px!important;
+  padding:0 18px!important;
+  border:1px solid #262522!important;
+  border-radius:8px!important;
+  background:#262522!important;
+  color:#fff!important;
+  font:inherit!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+html body :is(.primary-button,.submit-button):hover:not(:disabled){
+  border-color:#111!important;
+  background:#111!important;
+  color:#fff!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+html body :is(.hero-primary,.hero-booking,.book-link,.detail-cta>a,.services-cta>a,.consultation-cta>a,.hero-cta,.feature-cta){
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  min-height:46px!important;
+  padding:0 18px!important;
+  border:1px solid #c4a36f!important;
+  border-radius:8px!important;
+  background:#d8c196!important;
+  color:#211e18!important;
+  font:inherit!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+html body :is(.hero-primary,.hero-booking,.book-link,.detail-cta>a,.services-cta>a,.consultation-cta>a,.hero-cta,.feature-cta):hover:not(:disabled){
+  border-color:#b8955d!important;
+  background:#c9ae7c!important;
+  color:#171614!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+html body :is(.learn-link,.all-services-link){
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:42px!important;
+  padding:0 14px!important;
+  border:1px solid #ddd7cb!important;
+  border-radius:8px!important;
+  background:#fff!important;
+  color:#393630!important;
+  font:inherit!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+html body :is(.learn-link,.all-services-link):hover{
+  border-color:#b8955d!important;
+  background:#f7f4ee!important;
+  color:#262522!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+html body .all-services-link{
+  display:flex!important;
+  width:fit-content!important;
+  max-width:100%;
+  min-height:54px!important;
+  margin:28px auto 0!important;
+  padding-inline:26px!important;
+  border:1px solid #b8955d!important;
+  background:#201f1c!important;
+  color:#fff!important;
+  font-size:17px!important;
+  text-align:center;
+}
+html body .all-services-link span{color:#d8bd8e!important}
+html body .all-services-link:hover{
+  border-color:#d2b77f!important;
+  background:#111!important;
+  color:#fff!important;
+}
+html body .hero-actions .hero-secondary span{
+  width:26px!important;
+  height:26px!important;
+  font-size:13px!important;
+}
+html body :is(.secondary-button,.hero-secondary,.back-link-bottom){
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:42px!important;
+  padding:0 15px!important;
+  border:1px solid #d9d6cf!important;
+  border-radius:6px!important;
+  background:#fff!important;
+  color:#282722!important;
+  font:inherit!important;
+  font-size:14px!important;
+  font-weight:500!important;
+  line-height:1.25!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease!important;
+}
+html body :is(.secondary-button,.hero-secondary,.back-link-bottom):hover:not(:disabled){
+  border-color:#b9b4a9!important;
+  background:#f5f4f1!important;
+  color:#282722!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+html body :is(.primary-button,.secondary-button,.submit-button,.hero-primary,.hero-secondary,.hero-booking,.book-link,.detail-cta>a,.services-cta>a,.consultation-cta>a,.hero-cta,.learn-link,.all-services-link,.feature-cta,.back-link-bottom):focus-visible{
+  outline:3px solid #c4a36f!important;
+  outline-offset:3px!important;
+}
+html body :is(.primary-button,.secondary-button,.submit-button,.hero-primary,.hero-secondary,.hero-booking,.book-link,.detail-cta>a,.services-cta>a,.consultation-cta>a,.hero-cta,.learn-link,.all-services-link):disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+@media(max-width:600px){
+  html body :is(.primary-button,.submit-button,.hero-primary,.hero-booking,.book-link,.detail-cta>a,.services-cta>a,.consultation-cta>a,.hero-cta,.learn-link,.all-services-link,.feature-cta){min-height:44px!important;padding-inline:15px!important;font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body :is(.primary-button,.secondary-button,.submit-button,.hero-primary,.hero-secondary,.hero-booking,.book-link,.detail-cta>a,.services-cta>a,.consultation-cta>a,.hero-cta,.learn-link,.all-services-link,.feature-cta,.back-link-bottom){transition:none!important}
+}
+
+/* Keep the light sections of the public home page on one shared canvas color. */
+html body .site>section:not(.approach):not(.contact-section){background-color:#f7f6f3!important}
+html body .site>app-firm-stats{background:#f7f6f3!important}
+
+.consultation-dispute{display:grid;gap:12px;margin-top:18px;padding:16px;border:1px solid #e5e0d6;border-radius:10px;background:#f8f7f3}
+.booking-page .upload-warning{margin:8px 0 0;padding:12px 14px;border-inline-start:3px solid #bd8d43;border-radius:4px;background:#fbf6ec;color:#6e5129;font-size:13px;line-height:1.7}
+.consultation-dispute>header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.consultation-dispute>header strong,.consultation-audio>strong{color:#252522;font-size:14px}
+.consultation-dispute>header span{padding:5px 9px;border-radius:20px;background:#eee9de;color:#6d5735;font-size:12px;font-weight:650}
+.consultation-dispute p{margin:0;color:#5e5b54;font-size:13px;line-height:1.65}
+.consultation-audio{display:grid;gap:7px;margin-top:12px}
+.consultation-audio small{color:#777168;font-size:11px;overflow-wrap:anywhere}
+.consultation-audio audio{display:block;width:100%;height:42px}
+.consultation-dispute .no-audio{margin-top:12px;color:#777168}
+
+/* Make small gold section labels legible throughout the public site and dashboard. */
+html body .eyebrow,
+html body .hero-kicker,
+html body .section-marker small,
+html body .partners-caption,
+html body .related-kicker,
+html body .step-label,
+html body .service-kicker{
+  font-size:18px!important;
+  line-height:1.7;
+}
+html body .article-meta,
+html body .related-copy small,
+html body .article-tags span{
+  font-size:14px!important;
+  line-height:1.6;
+}
+@media(max-width:600px){
+  html body .eyebrow,
+  html body .hero-kicker,
+  html body .section-marker small,
+  html body .partners-caption,
+  html body .related-kicker,
+  html body .step-label,
+  html body .service-kicker{font-size:16px!important}
+  html body .article-meta,
+  html body .related-copy small,
+  html body .article-tags span{font-size:14px!important}
+}

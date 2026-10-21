@@ -13,6 +13,7 @@ export class ApiService {
     for (const [key, value] of Object.entries(query)) if (value !== undefined) params = params.set(key, String(value));
     return this.http.get<ApiResponse<T>>(this.base + path, { params });
   }
+  getBlob(path: string): Observable<Blob> { return this.http.get(this.base + path, { responseType: 'blob' }); }
   post<T>(path: string, body: unknown): Observable<ApiResponse<T>> { return this.http.post<ApiResponse<T>>(this.base + path, body); }
   put<T>(path: string, body: unknown): Observable<ApiResponse<T>> { return this.http.put<ApiResponse<T>>(this.base + path, body); }
   patch<T>(path: string, body: unknown = {}): Observable<ApiResponse<T>> { return this.http.patch<ApiResponse<T>>(this.base + path, body); }

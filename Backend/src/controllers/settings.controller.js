@@ -105,12 +105,14 @@ exports.updateSettings = catchAsync(async (req, res) => {
   if (siteName) {
     if (siteName.en !== undefined) settings.siteName.en = siteName.en;
     if (siteName.ar !== undefined) settings.siteName.ar = siteName.ar;
+    if (siteName.zh !== undefined) settings.siteName.zh = siteName.zh;
   }
 
   if (contact) {
     if (contact.address) {
       if (contact.address.en !== undefined) settings.contact.address.en = contact.address.en;
       if (contact.address.ar !== undefined) settings.contact.address.ar = contact.address.ar;
+      if (contact.address.zh !== undefined) settings.contact.address.zh = contact.address.zh;
     }
     // Phones are replaced wholesale when provided — each item may
     // include a bilingual `label` and a shared `number`.
@@ -129,10 +131,12 @@ exports.updateSettings = catchAsync(async (req, res) => {
     if (seo.defaultTitle) {
       if (seo.defaultTitle.en !== undefined) settings.seo.defaultTitle.en = seo.defaultTitle.en;
       if (seo.defaultTitle.ar !== undefined) settings.seo.defaultTitle.ar = seo.defaultTitle.ar;
+      if (seo.defaultTitle.zh !== undefined) settings.seo.defaultTitle.zh = seo.defaultTitle.zh;
     }
     if (seo.defaultDescription) {
       if (seo.defaultDescription.en !== undefined) settings.seo.defaultDescription.en = seo.defaultDescription.en;
       if (seo.defaultDescription.ar !== undefined) settings.seo.defaultDescription.ar = seo.defaultDescription.ar;
+      if (seo.defaultDescription.zh !== undefined) settings.seo.defaultDescription.zh = seo.defaultDescription.zh;
     }
   }
 

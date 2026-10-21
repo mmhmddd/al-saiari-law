@@ -55,6 +55,6 @@ export class AdminShellComponent implements OnDestroy {
   openNotification(item:Notice):void{this.notificationOpen.set(false);const open=()=>{if(item.referenceType==='consultation'&&item.referenceId)this.router.navigateByUrl(`${this.link('admin/consultations')}/${item.referenceId}`);else this.router.navigateByUrl(this.link('admin/notifications'))};if(!item.isRead)this.notices.read(item._id).subscribe({next:open,error:open});else open()}
   markAllNotificationsRead():void{this.notices.allRead().subscribe({next:()=>{this.previewNotifications.update(items=>items.map(item=>({...item,isRead:true})))},error:()=>undefined})}
   link(path: string): string { return `/${this.i18n.locale()}/${path}`; }
-  toggleLanguage(): void { this.i18n.setLocale(this.i18n.locale() === 'ar' ? 'en' : 'ar'); }
+  toggleLanguage(): void { const cycle = ['ar', 'en', 'zh'] as const; const index = cycle.indexOf(this.i18n.locale()); this.i18n.setLocale(cycle[(index + 1) % cycle.length]); }
   logout(): void { this.auth.logout(); this.router.navigate([this.link('login')]); }
 }

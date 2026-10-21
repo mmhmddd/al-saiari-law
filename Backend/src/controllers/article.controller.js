@@ -20,7 +20,7 @@ exports.getPublicArticles = catchAsync(async (req, res) => {
 
   const filter = { status: 'published' };
   if (category) {
-    filter.$or = [{ 'category.en': category }, { 'category.ar': category }];
+    filter.$or = [{ 'category.en': category }, { 'category.ar': category }, { 'category.zh': category }];
   }
   if (search) filter.$text = { $search: search };
 
@@ -50,7 +50,7 @@ exports.getPublicArticleBySlug = catchAsync(async (req, res, next) => {
   const { slug } = req.params;
   const article = await Article.findOne({
     status: 'published',
-    $or: [{ 'slug.en': slug }, { 'slug.ar': slug }],
+    $or: [{ 'slug.en': slug }, { 'slug.ar': slug }, { 'slug.zh': slug }],
   }).populate('author', 'name');
   if (!article) return next(new AppError('Article not found.', 404));
   const localized = localizeDocument(article, req.lang);
@@ -69,7 +69,7 @@ exports.getAdminArticles = catchAsync(async (req, res) => {
   const filter = {};
   if (status) filter.status = status;
   if (category) {
-    filter.$or = [{ 'category.en': category }, { 'category.ar': category }];
+    filter.$or = [{ 'category.en': category }, { 'category.ar': category }, { 'category.zh': category }];
   }
   if (search) filter.$text = { $search: search };
 
@@ -106,9 +106,10 @@ exports.getAdminArticleById = catchAsync(async (req, res, next) => {
 exports.createArticle = catchAsync(async (req, res) => {
   const { title, excerpt, content, category, tags, status, seo, imageAlt } = req.body;
 
-  const [slugEn, slugAr] = await Promise.all([
+  const [slugEn, slugAr, slugZh] = await Promise.all([
     generateUniqueSlug(Article, title.en, 'en'),
     generateUniqueSlug(Article, title.ar, 'ar'),
+    generateUniqueSlug(Article, title.zh || title.en, 'zh'),
   ]);
 
   let featuredImage = { url: null, publicId: null };
@@ -121,11 +122,12 @@ exports.createArticle = catchAsync(async (req, res) => {
   const sanitizedContent = {
     en: sanitizeArticleHtml((content && content.en) || ''),
     ar: sanitizeArticleHtml((content && content.ar) || ''),
+    zh: sanitizeArticleHtml((content && content.zh) || ''),
   };
 
   const article = await Article.create({
     title,
-    slug: { en: slugEn, ar: slugAr },
+    slug: { en: slugEn, ar: slugAr, zh: slugZh },
     excerpt,
     content: sanitizedContent,
     featuredImage,
@@ -159,11 +161,16 @@ exports.updateArticle = catchAsync(async (req, res, next) => {
       article.slug.ar = await generateUniqueSlug(Article, title.ar, 'ar', article._id);
       article.title.ar = title.ar;
     }
+    if (title.zh !== undefined && title.zh !== article.title.zh) {
+      article.slug.zh = await generateUniqueSlug(Article, title.zh || title.en, 'zh', article._id);
+      article.title.zh = title.zh;
+    }
   }
 
   if (excerpt) {
     if (excerpt.en !== undefined) article.excerpt.en = excerpt.en;
     if (excerpt.ar !== undefined) article.excerpt.ar = excerpt.ar;
+    if (excerpt.zh !== undefined) article.excerpt.zh = excerpt.zh;
   }
 
   if (content) {
@@ -171,39 +178,47 @@ exports.updateArticle = catchAsync(async (req, res, next) => {
     // sanitization of, or silently touches, the other.
     if (content.en !== undefined) article.content.en = sanitizeArticleHtml(content.en);
     if (content.ar !== undefined) article.content.ar = sanitizeArticleHtml(content.ar);
+    if (content.zh !== undefined) article.content.zh = sanitizeArticleHtml(content.zh);
   }
 
   if (category) {
     if (category.en !== undefined) article.category.en = category.en;
     if (category.ar !== undefined) article.category.ar = category.ar;
+    if (category.zh !== undefined) article.category.zh = category.zh;
   }
 
   if (tags) {
     if (tags.en !== undefined) article.tags.en = tags.en;
     if (tags.ar !== undefined) article.tags.ar = tags.ar;
+    if (tags.zh !== undefined) article.tags.zh = tags.zh;
   }
 
   if (imageAlt) {
     if (imageAlt.en !== undefined) article.imageAlt.en = imageAlt.en;
     if (imageAlt.ar !== undefined) article.imageAlt.ar = imageAlt.ar;
+    if (imageAlt.zh !== undefined) article.imageAlt.zh = imageAlt.zh;
   }
 
   if (seo) {
     if (seo.metaTitle) {
       if (seo.metaTitle.en !== undefined) article.seo.metaTitle.en = seo.metaTitle.en;
       if (seo.metaTitle.ar !== undefined) article.seo.metaTitle.ar = seo.metaTitle.ar;
+      if (seo.metaTitle.zh !== undefined) article.seo.metaTitle.zh = seo.metaTitle.zh;
     }
     if (seo.metaDescription) {
       if (seo.metaDescription.en !== undefined) article.seo.metaDescription.en = seo.metaDescription.en;
       if (seo.metaDescription.ar !== undefined) article.seo.metaDescription.ar = seo.metaDescription.ar;
+      if (seo.metaDescription.zh !== undefined) article.seo.metaDescription.zh = seo.metaDescription.zh;
     }
     if (seo.keywords) {
       if (seo.keywords.en !== undefined) article.seo.keywords.en = seo.keywords.en;
       if (seo.keywords.ar !== undefined) article.seo.keywords.ar = seo.keywords.ar;
+      if (seo.keywords.zh !== undefined) article.seo.keywords.zh = seo.keywords.zh;
     }
     if (seo.canonicalUrl) {
       if (seo.canonicalUrl.en !== undefined) article.seo.canonicalUrl.en = seo.canonicalUrl.en;
       if (seo.canonicalUrl.ar !== undefined) article.seo.canonicalUrl.ar = seo.canonicalUrl.ar;
+      if (seo.canonicalUrl.zh !== undefined) article.seo.canonicalUrl.zh = seo.canonicalUrl.zh;
     }
   }
 

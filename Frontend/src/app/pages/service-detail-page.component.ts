@@ -112,7 +112,7 @@ interface PublicServiceDetail {
               </div>
             </section>
           }
-          <aside class="detail-cta"><div><p class="eyebrow">{{ ar ? 'هل تحتاج إلى مساعدة؟' : 'NEED LEGAL SUPPORT?' }}</p><h2>{{ ar ? 'ناقش احتياجك مع فريقنا' : 'Talk with our legal team' }}</h2></div><a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز موعد استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a></aside>
+          <aside class="detail-cta"><div><p class="eyebrow">{{ ar ? 'هل تحتاج إلى مساعدة؟' : 'NEED LEGAL SUPPORT?' }}</p><h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2></div><a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز موعد استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a></aside>
         </section>
       } @else {
         <section class="detail-state not-found"><p class="eyebrow">{{ ar ? 'الخدمة غير متاحة' : 'SERVICE UNAVAILABLE' }}</p><h1>{{ ar ? 'لم نتمكن من العثور على هذه الخدمة.' : 'We could not find this service.' }}</h1><a [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? 'العودة إلى الخدمات' : 'Back to legal services' }}</a></section>

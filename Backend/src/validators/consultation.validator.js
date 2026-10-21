@@ -14,6 +14,11 @@ const createConsultationValidator = [
   ).withMessage('Service must be a valid service id or slug'),
   body('preferredDate').optional().trim(),
   body('preferredTime').optional().trim(),
+  body('hasDispute').isIn(['yes', 'no']).withMessage('Please specify whether there is an active dispute.'),
+  body('disputeType').if((value, { req }) => req.body.hasDispute === 'yes')
+    .trim().notEmpty().withMessage('Please select the dispute type.')
+    .isIn(['commercial', 'labor', 'real-estate', 'family', 'administrative', 'other'])
+    .withMessage('Please select a valid dispute type.'),
 ];
 
 const idParamValidator = [param('id').isMongoId().withMessage('Invalid consultation id')];

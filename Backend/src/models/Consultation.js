@@ -34,6 +34,23 @@ const consultationSchema = new mongoose.Schema(
       trim: true,
       default: null,
     },
+    dispute: {
+      hasActiveDispute: { type: Boolean, default: false },
+      type: { type: String, enum: ['commercial', 'labor', 'real-estate', 'family', 'administrative', 'other', null], trim: true, maxlength: 80, default: null },
+      voiceNote: {
+        url: { type: String, default: null },
+        publicId: { type: String, default: null },
+        mimeType: { type: String, default: null },
+        fileName: { type: String, default: null },
+        durationSeconds: { type: Number, default: null },
+        // Used as a durable fallback if external media storage is unavailable.
+        // Kept out of normal queries so consultation lists stay lightweight.
+        data: { type: Buffer, select: false, default: undefined },
+        // Base64 fallback avoids driver/Mongoose Buffer casting differences
+        // while keeping the payload excluded from normal consultation queries.
+        dataBase64: { type: String, select: false, default: undefined },
+      },
+    },
     status: {
       type: String,
       enum: ['new', 'contacted', 'completed', 'cancelled'],

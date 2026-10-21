@@ -40,8 +40,9 @@ export class SeoService {
     if (keywords?.length) this.meta.updateTag({ name: 'keywords', content: keywords.join(', ') });
     else this.meta.removeTag('name="keywords"');
     this.setCanonical(canonicalUrl);
-    this.setAlternate('ar', canonicalUrl.replace(/\/(?:ar|en)(?=\/|$)/, '/ar'));
-    this.setAlternate('en', canonicalUrl.replace(/\/(?:ar|en)(?=\/|$)/, '/en'));
+    this.setAlternate('ar', canonicalUrl.replace(/\/(?:ar|en|zh)(?=\/|$)/, '/ar'));
+    this.setAlternate('en', canonicalUrl.replace(/\/(?:ar|en|zh)(?=\/|$)/, '/en'));
+    this.setAlternate('zh', canonicalUrl.replace(/\/(?:ar|en|zh)(?=\/|$)/, '/zh'));
     this.setAlternateDefault(new URL('/ar', environment.publicSiteUrl).toString());
     if (structuredData) {
       if (!this.structuredData) {
@@ -95,7 +96,7 @@ export class SeoService {
     } else {
       this.meta.removeTag('name="keywords"');
     }
-    this.meta.updateTag({ property: 'og:locale', content: locale === 'ar' ? 'ar_SA' : 'en_US' });
+    this.meta.updateTag({ property: 'og:locale', content: locale === 'ar' ? 'ar_SA' : locale === 'zh' ? 'zh_CN' : 'en_US' });
     this.meta.updateTag({ property: 'og:site_name', content: 'شركة السياري للمحاماة | Al Saiari Law Firm' });
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({ property: 'og:description', content: description });
@@ -109,8 +110,9 @@ export class SeoService {
     this.meta.updateTag({ name: 'twitter:image', content: new URL('/assets/brand/social-cover.jpg', environment.publicSiteUrl).toString() });
     this.meta.updateTag({ name: 'twitter:image:alt', content: pageTitle });
     this.setCanonical(canonicalUrl);
-    this.setAlternate('ar', canonicalUrl.replace(/\/(?:ar|en)(?=\/|$)/, '/ar'));
-    this.setAlternate('en', canonicalUrl.replace(/\/(?:ar|en)(?=\/|$)/, '/en'));
+    this.setAlternate('ar', canonicalUrl.replace(/\/(?:ar|en|zh)(?=\/|$)/, '/ar'));
+    this.setAlternate('en', canonicalUrl.replace(/\/(?:ar|en|zh)(?=\/|$)/, '/en'));
+    this.setAlternate('zh', canonicalUrl.replace(/\/(?:ar|en|zh)(?=\/|$)/, '/zh'));
     this.setAlternateDefault(new URL('/ar', environment.publicSiteUrl).toString());
 
     if (isHome) {

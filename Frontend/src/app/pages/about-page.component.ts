@@ -14,11 +14,10 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
     <main class="about-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <section class="about-hero">
         <div class="about-hero-mark" aria-hidden="true"><img src="assets/consultation-logo-watermark.png" alt="" /></div>
-        <p class="eyebrow">{{ ar ? 'شركة السياري للمحاماة والاستشارات القانونية' : 'ALSAIARI LAW FIRM · COMPANY PROFILE' }}</p>
+        <p class="eyebrow">{{ ar ? 'شركة السياري للمحاماة والاستشارات القانونية' : 'LAW FIRM · COMPANY PROFILE' }}</p>
         <h1>@if (ar) { <span>رؤية قانونية واضحة،</span><span>وشراكة تبني الثقة.</span> } @else { <span>Clear legal vision.</span><span>Partnership built on trust.</span> }</h1>
         <p class="hero-lead">{{ ar ? 'نرافق الشركات والأفراد في قراراتهم القانونية برؤية عملية، وعناية مهنية، وفهم دقيق لما يهمهم.' : 'We guide businesses and individuals through important legal decisions with practical insight, professional care, and a clear understanding of what matters to them.' }}</p>
-        <a class="hero-cta" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'ابدأ حواراً معنا' : 'Start a conversation' }} <span aria-hidden="true">↗</span></a>
-        <span class="hero-index" aria-hidden="true">ALSAIARI</span>
+        <a class="hero-cta hero-primary" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'تواصل معنا' : 'Contact us' }} <span class="button-icon" aria-hidden="true">↗</span></a>
       </section>
 
       <section class="firm-overview" aria-labelledby="firm-heading">
@@ -122,13 +121,14 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
 
       <section class="about-cta">
         <p class="eyebrow">{{ ar ? 'خطوتك التالية تبدأ بحوار' : 'YOUR NEXT STEP STARTS WITH A CONVERSATION' }}</p>
-        <h2>{{ ar ? 'دعنا نبحث معاً عن المسار القانوني الأنسب.' : 'Let’s find the right legal path together.' }}</h2>
+        <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2>
         <a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'تواصل معنا' : 'Talk to our team' }} <span aria-hidden="true">↗</span></a>
       </section>
     </main>
     <app-site-footer />
   `,
   styles: [`
+    .about-hero .hero-cta .button-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e3d0a8;color:#31291d;font-size:18px;line-height:1}
     .about-partners-section{display:flex;flex-direction:column;align-items:stretch;gap:clamp(16px,2vw,22px);padding:clamp(42px,5vw,68px) clamp(25px,9vw,140px);background:transparent;direction:ltr}
     .partners-copy{width:100%;max-width:none;text-align:center}
     .partners-copy .eyebrow{margin-bottom:10px}

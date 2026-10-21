@@ -20,7 +20,7 @@ const ARABIC_RANGE = /[\u0600-\u06FF]/;
 function slugifyTitle(title) {
   if (!title || typeof title !== 'string') return '';
 
-  if (ARABIC_RANGE.test(title)) {
+  if (/[^\x00-\x7F]/.test(title)) {
     return title
       .trim()
       // Strip anything that isn't a letter (Arabic or Latin), digit,

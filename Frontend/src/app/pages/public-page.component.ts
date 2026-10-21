@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, ElementRef, inject } from "@angular/core";
-import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { LanguageService } from "../core/services/language.service";
-import { ConsultationService } from "../core/services/consultation.service";
+import { ConsultationBookingPageComponent } from "./consultation-booking-page.component";
 import { HomeHeroComponent } from "./shared/home-hero.component";
 import { SiteNavbarComponent } from "./shared/site-navbar.component";
 import { SiteFooterComponent } from "./shared/site-footer.component";
@@ -16,7 +15,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     FirmStatsComponent,
     SiteNavbarComponent,
     SiteFooterComponent,
-    ReactiveFormsModule,
+    ConsultationBookingPageComponent,
     RouterLink,
   ],
   template: `
@@ -28,16 +27,6 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       <app-site-navbar />
 
       <app-home-hero />
-
-      <section
-        appScrollReveal
-        class="trust-strip"
-        [attr.aria-label]="ar ? 'مبادئنا' : 'Our principles'"
-      >
-        <div>{{ ar ? "وضوح في الرأي" : "Clarity in counsel" }}</div>
-        <div>{{ ar ? "عناية بكل تفصيل" : "Care in every detail" }}</div>
-        <div>{{ ar ? "التزام بالسرية" : "Discretion, always" }}</div>
-      </section>
 
       <section appScrollReveal class="about section-grid" id="about">
         <div class="about-copy">
@@ -123,8 +112,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
           @for (service of services.slice(0, 4); track service.id) {
             <a
               class="featured-service"
-              [routerLink]="['/', i18n.locale(), 'services']"
-              [fragment]="service.id"
+              [routerLink]="['/', i18n.locale(), 'services', service.id]"
               [attr.aria-label]="
                 ar
                   ? 'اقرأ المزيد عن ' + service.ar
@@ -152,6 +140,10 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
                 }}</span>
                 <h3>{{ ar ? service.ar : service.en }}</h3>
                 <p>{{ ar ? service.descAr : service.descEn }}</p>
+                <span class="feature-cta">
+                  {{ ar ? "اعرف المزيد" : "Read more" }}
+                  <i aria-hidden="true">↗</i>
+                </span>
               </div>
               <span class="feature-arrow" aria-hidden="true">↗</span>
             </a>
@@ -165,6 +157,28 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         >
       </section>
 
+      <section appScrollReveal class="home-partners-section" aria-labelledby="home-partners-heading">
+        <div class="home-partners-copy">
+          <p class="eyebrow">{{ ar ? 'شراكات تدعم الثقة' : 'COLLABORATION & TRUST' }}</p>
+          <h2 id="home-partners-heading">{{ ar ? 'شركاء النجاح' : 'Our partners' }}</h2>
+          <p>{{ ar ? 'نعتز بعلاقاتنا المهنية، ونؤمن أن التعاون المبني على الثقة يصنع أثراً مستداماً.' : 'We value our professional relationships and believe trusted collaboration creates lasting impact.' }}</p>
+          <span>{{ ar ? 'معاً نحو أثرٍ أفضل' : 'Working together for better outcomes' }}</span>
+        </div>
+        <div class="home-partners-viewport" [attr.aria-label]="ar ? 'شعارات شركائنا' : 'Partner logos'">
+          <div class="home-partners-track">
+            @for (copy of [0, 1]; track copy) {
+              <div class="home-partners-sequence" [attr.aria-hidden]="copy !== 0 ? 'true' : null">
+                @for (partner of partners; track partner.nameEn) {
+                  <div class="home-partner-logo">
+                    <img [src]="partner.logo" [alt]="copy === 0 ? (ar ? partner.nameAr : partner.nameEn) : ''" loading="lazy" />
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </section>
+
       <app-firm-stats />
 
       <section appScrollReveal class="approach" id="approach">
@@ -176,8 +190,8 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
             <h2>
               {{
                 ar
-                  ? "احجز استشارتك القانونية الآن"
-                  : "Book your legal consultation now"
+                  ? "احجز استشارتك الأولى مجانًا"
+                  : "Book your first consultation free"
               }}
             </h2>
             <p>
@@ -309,97 +323,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         </div>
       </section>
 
-      <section class="contact-section" id="contact">
-        <div class="contact-orbit" aria-hidden="true"><img src="assets/consultation-logo-watermark.png" alt="" /></div>
-        <p class="eyebrow">
-          {{ ar ? "لنبدأ بالحديث" : "START A CONVERSATION" }}
-        </p>
-        <h2>
-          {{
-            ar
-              ? "كل مسألة تستحق أن تُفهم جيداً."
-              : "Every matter deserves a closer look."
-          }}
-        </h2>
-        <p>
-          {{
-            ar
-              ? "أرسل طلباً أولياً، وسيتواصل معك فريق المكتب."
-              : "Send an initial request and the firm team will be in touch."
-          }}
-        </p>
-        @if (requestSent) {
-          <div class="request-message" role="status">
-            {{
-              ar
-                ? "وصل طلبك بنجاح. سيتواصل معك فريق المكتب."
-                : "Your request was received. The firm team will be in touch."
-            }}
-          </div>
-        } @else {
-          <form
-            class="consultation-form"
-            [formGroup]="consultationForm"
-            (ngSubmit)="submitConsultation()"
-          >
-            <label
-              ><span>{{ ar ? "الاسم" : "Name" }}</span
-              ><input
-                formControlName="name"
-                autocomplete="name"
-                required
-                [placeholder]="ar ? 'الاسم الكامل' : 'Your full name'"
-            /></label>
-            <label
-              ><span>{{ ar ? "رقم الهاتف" : "Phone number" }}</span
-              ><input
-                formControlName="phone"
-                type="tel"
-                autocomplete="tel"
-                required
-                [placeholder]="
-                  ar ? 'رقم الهاتف مع رمز الدولة' : 'Include your country code'
-                "
-            /></label>
-            <label
-              ><span>{{ ar ? "التاريخ المناسب" : "Preferred date" }} <small>{{ ar ? "اختياري" : "Optional" }}</small></span
-              ><input
-                formControlName="preferredDate"
-                type="date"
-                [min]="today"
-            /></label>
-            <label
-              ><span>{{ ar ? "الوقت المناسب" : "Preferred time" }} <small>{{ ar ? "اختياري" : "Optional" }}</small></span
-              ><input formControlName="preferredTime" type="time"
-            /></label>
-            @if (requestError) {
-              <p class="request-error" role="alert">
-                {{
-                  ar
-                    ? "تعذر إرسال الطلب الآن. يرجى المحاولة مجدداً."
-                    : "We could not send your request. Please try again."
-                }}
-              </p>
-            }
-            <button
-              class="contact-button"
-              type="submit"
-              [disabled]="submitting"
-            >
-              {{
-                submitting
-                  ? ar
-                    ? "جارٍ الإرسال…"
-                    : "Sending…"
-                  : ar
-                    ? "إرسال طلب الاستشارة"
-                    : "Request a consultation"
-              }}
-              <span>↗</span>
-            </button>
-          </form>
-        }
-      </section>
+      <app-consultation-booking-page [embedded]="true" />
 
       <app-site-footer />
       <a
@@ -503,28 +427,10 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .header-cta span {
         color: #c4a875;
       }
-      .trust-strip {
-        background: #191919;
-        color: #f7f6f3;
-        min-height: 83px;
-        padding: 12px clamp(22px, 9vw, 150px);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-      }
-      .trust-strip div {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        font-size: 14px;
-      }
-      .trust-strip span,
       .section-index,
       .eyebrow,
       .vertical-note,
-      .service-no,
-      .trust-strip span {
+      .service-no {
         color: #c2a574;
         font-size: 11px;
       }
@@ -965,15 +871,6 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         .header-cta {
           padding: 11px 12px;
           gap: 9px;
-        }
-        .trust-strip {
-          padding: 18px 20px;
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 13px;
-        }
-        .trust-strip div {
-          font-size: 13px;
         }
         .section-grid {
           padding: 76px 24px 68px;
@@ -1828,6 +1725,34 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .feature-copy p {
         color: #cbc7be;
       }
+      .feature-copy .feature-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 44px;
+        margin-top: 12px;
+        padding: 0 18px;
+        border: 1px solid #b89963;
+        border-radius: 999px;
+        background: #f7f3eb;
+        color: #514127;
+        font-size: 15px;
+        font-weight: 700;
+        transition: background .2s ease, color .2s ease, border-color .2s ease;
+      }
+      .feature-copy .feature-cta i {
+        font-style: normal;
+        transition: transform .2s ease;
+      }
+      .featured-service:hover .feature-copy .feature-cta {
+        border-color: #8e713f;
+        background: #8e713f;
+        color: #fff;
+      }
+      .featured-service:hover .feature-copy .feature-cta i {
+        transform: translate(2px, -2px);
+      }
       .feature-arrow {
         position: absolute;
         inset-inline-end: 22px;
@@ -2120,24 +2045,44 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         }
       }
     `,
+    `
+      .home-partners-section{padding:clamp(42px,5vw,68px) clamp(20px,7.7vw,116px) 20px;background:#fff}
+      .home-partners-copy{max-width:780px;margin:0 auto 18px;text-align:center}
+      .home-partners-copy .eyebrow{margin:0 0 9px;color:#967648;font-size:12px;font-weight:700;letter-spacing:.15em}
+      .home-partners-copy h2{margin:0 0 8px;color:#172823;font-size:clamp(34px,4.5vw,54px);font-weight:700;line-height:1.3}
+      .home-partners-copy>p:not(.eyebrow){margin:0 auto;color:#6d6a63;font-size:clamp(16px,1.6vw,20px);line-height:1.8}
+      .home-partners-copy>span{display:inline-flex;align-items:center;gap:10px;margin-top:10px;color:#8c7248;font-size:13px;font-weight:700}
+      .home-partners-copy>span:before{content:'';width:26px;height:1px;background:#b0905d}
+      .home-partners-section[dir=rtl] .home-partners-copy>p:not(.eyebrow){font-family:'SFMada',Georgia,serif}
+      .home-partners-viewport{position:relative;width:100%;height:190px;overflow:hidden;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+      .home-partners-track{display:flex;width:max-content;height:100%;animation:home-partners-scroll 34s linear infinite;will-change:transform}
+      .home-partners-sequence{display:flex;flex:0 0 auto;align-items:center;height:100%}
+      .home-partner-logo{display:grid;flex:0 0 clamp(190px,22vw,250px);place-items:center;height:100%;padding:16px}
+      .home-partner-logo img{display:block;width:min(94%,230px);height:142px;object-fit:contain}
+      @keyframes home-partners-scroll{to{transform:translateX(-50%)}}
+      @media(max-width:760px){.home-partners-section{padding:40px 22px 10px}.home-partners-viewport{height:160px}.home-partner-logo{flex-basis:190px}.home-partner-logo img{height:125px}}
+      @media(max-width:420px){.home-partners-copy h2{font-size:34px}.home-partners-copy>p:not(.eyebrow){font-size:15px}.home-partners-viewport{height:140px}.home-partner-logo{flex-basis:165px;padding:10px}.home-partner-logo img{height:112px}}
+      @media(prefers-reduced-motion:reduce){.home-partners-viewport{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.home-partners-track{animation:none;transform:none;will-change:auto}}
+    `,
+    `
+      .site .featured-service{border:1px solid #c6a66b66;border-radius:14px;background:#fff;color:#1c1a16;box-shadow:0 8px 24px #1716140a;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+      .site .featured-service:hover{transform:translateY(-4px);border-color:#ad8c59;background:#fff;box-shadow:0 18px 38px #17161418}
+      .site .featured-service .feature-copy{background:#fff}
+      .site .featured-service .feature-copy>span{color:#987646}
+      .site .featured-service .feature-copy h3{color:#1d1b17}
+      .site .featured-service .feature-copy p{color:#68645c}
+      .site .featured-service .feature-copy .feature-cta{border-color:#b89963;background:#f8f5ef;color:#57462b}
+      .site .featured-service:hover .feature-copy .feature-cta{background:#8e713f;color:#fff}
+      .site .featured-service .feature-number{border-color:#d7bd8e;color:#f5ead6;background:#29251eaf}
+      .site .featured-service .feature-arrow{color:#987646}
+      @media(prefers-reduced-motion:reduce){.site .featured-service{transition:none;transform:none}}
+    `,
   ],
 })
 export class PublicPageComponent implements AfterViewInit {
   private readonly host = inject(ElementRef<HTMLElement>);
   private revealObserver?: IntersectionObserver;
   readonly i18n = inject(LanguageService);
-  private readonly fb = inject(FormBuilder);
-  private readonly consultations = inject(ConsultationService);
-  readonly today = this.localDate();
-  readonly consultationForm = this.fb.nonNullable.group({
-    name: ["", [Validators.required, Validators.maxLength(120)]],
-    phone: ["", [Validators.required, Validators.maxLength(40)]],
-    preferredDate: [""],
-    preferredTime: [""],
-  });
-  submitting = false;
-  requestSent = false;
-  requestError = false;
   ngAfterViewInit(): void {
     if (
       typeof IntersectionObserver === "undefined" ||
@@ -2147,7 +2092,7 @@ export class PublicPageComponent implements AfterViewInit {
     const sections = (
       this.host.nativeElement as HTMLElement
     ).querySelectorAll<HTMLElement>(
-      ".trust-strip, .section-grid, .services-section, .approach, .latest-articles, .faq-section, .contact-section",
+      ".section-grid, .services-section, .home-partners-section, .approach, .latest-articles, .faq-section, .booking-page.embedded",
     );
     sections.forEach((section) => {
       section.style.opacity = "0";
@@ -2171,27 +2116,15 @@ export class PublicPageComponent implements AfterViewInit {
   get ar(): boolean {
     return this.i18n.locale() === "ar";
   }
-  private localDate(): string {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  }
-  submitConsultation(): void {
-    if (this.consultationForm.invalid || this.submitting) return;
-    this.submitting = true;
-    this.requestError = false;
-    this.consultations.create(this.consultationForm.getRawValue()).subscribe({
-      next: () => {
-        this.requestSent = true;
-        this.submitting = false;
-        this.consultationForm.reset();
-      },
-      error: () => {
-        this.requestError = true;
-        this.submitting = false;
-      },
-    });
-  }
   readonly services = SERVICE_OFFERINGS;
+  readonly partners = [
+    { nameEn: 'Jadwa Investment', nameAr: 'جدوى للاستثمار', logo: 'assets/profile/partners/jadwa-investment.jpg' },
+    { nameEn: 'National Franchises', nameAr: 'الامتيازات الوطنية', logo: 'assets/profile/partners/national-franchises.jpg' },
+    { nameEn: 'National Center for Non-Profit Sector', nameAr: 'المركز الوطني لتنمية القطاع غير الربحي', logo: 'assets/profile/partners/nonprofit-center.jpg' },
+    { nameEn: 'Hawsabah', nameAr: 'حوسبة', logo: 'assets/profile/partners/hawsabah.jpg' },
+    { nameEn: 'SURE Global Tech', nameAr: 'شور العالمية للتقنية', logo: 'assets/profile/partners/sure-global-tech.jpg' },
+    { nameEn: 'ZOOD', nameAr: 'زود', logo: 'assets/profile/partners/zood.jpg' },
+  ];
   readonly mockArticles = [
     {
       id: "contract-review",

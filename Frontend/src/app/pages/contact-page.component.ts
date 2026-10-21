@@ -1,9 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { finalize } from 'rxjs';
 import { ApiService } from '../core/services/api.service';
 import { LanguageService } from '../core/services/language.service';
+import { ConsultationBookingPageComponent } from './consultation-booking-page.component';
 import { SiteFooterComponent } from './shared/site-footer.component';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
 
@@ -16,7 +15,7 @@ interface ContactSettings {
 @Component({
   selector: 'app-contact-page',
   standalone: true,
-  imports: [ReactiveFormsModule, SiteNavbarComponent, SiteFooterComponent],
+  imports: [SiteNavbarComponent, SiteFooterComponent, ConsultationBookingPageComponent],
   template: `
     <main class="contact-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <app-site-navbar />
@@ -96,38 +95,8 @@ interface ContactSettings {
             }
           </div>
 
-          <section class="message-panel" aria-labelledby="message-title">
-            @if (sent) {
-              <div class="sent-state" role="status" aria-live="polite">
-                <span class="sent-mark" aria-hidden="true">✓</span>
-                <p class="eyebrow">{{ ar ? 'تم الإرسال' : 'MESSAGE SENT' }}</p>
-                <h2>{{ ar ? 'شكراً لتواصلك معنا.' : 'Thank you for contacting us.' }}</h2>
-                <p>{{ ar ? 'وصلتنا رسالتك بنجاح، وسيتواصل معك فريقنا قريباً.' : 'Your message was received. Our team will be in touch soon.' }}</p>
-                <button type="button" class="send-button" (click)="sendAnother()">{{ ar ? 'إرسال رسالة أخرى' : 'Send another message' }} <span aria-hidden="true">↗</span></button>
-              </div>
-            } @else {
-              <div class="message-heading"><p class="eyebrow">{{ ar ? 'أرسل لنا رسالة' : 'SEND A MESSAGE' }}</p><h2 id="message-title">{{ ar ? 'كيف يمكننا مساعدتك؟' : 'How can we help?' }}</h2><p>{{ ar ? 'أرسل تفاصيل استفسارك وسنعاود التواصل معك.' : 'Share a few details and we will get back to you.' }}</p></div>
-              <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-                <label><span>{{ ar ? 'الاسم الكامل' : 'Full name' }} <b>*</b></span><input formControlName="name" autocomplete="name" [placeholder]="ar ? 'اكتب اسمك' : 'Your name'" /></label>
-                <label><span>{{ ar ? 'البريد الإلكتروني' : 'Email address' }} <b>*</b></span><input formControlName="email" type="email" autocomplete="email" [placeholder]="ar ? 'name@example.com' : 'name@example.com'" /></label>
-                <label><span>{{ ar ? 'رقم الهاتف' : 'Phone number' }} <small>{{ ar ? 'اختياري' : 'Optional' }}</small></span><input formControlName="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+966 5X XXX XXXX" /></label>
-                <label><span>{{ ar ? 'رسالتك' : 'Your message' }} <b>*</b></span><textarea formControlName="message" rows="5" [placeholder]="ar ? 'اكتب كيف يمكننا مساعدتك…' : 'Tell us how we can help…'"></textarea></label>
-                @if (form.touched && form.invalid) {
-                  <ul class="form-error" role="alert">
-                    @if (form.controls.name.errors?.['required']) { <li>{{ ar ? 'الاسم الكامل مطلوب.' : 'Full name is required.' }}</li> }
-                    @if (form.controls.name.errors?.['maxlength']) { <li>{{ ar ? 'يجب ألا يتجاوز الاسم 100 حرف.' : 'Name must be 100 characters or fewer.' }}</li> }
-                    @if (form.controls.email.errors?.['required']) { <li>{{ ar ? 'البريد الإلكتروني مطلوب.' : 'Email address is required.' }}</li> }
-                    @if (form.controls.email.errors?.['email']) { <li>{{ ar ? 'أدخل عنوان بريد إلكتروني صحيحاً.' : 'Enter a valid email address.' }}</li> }
-                    @if (form.controls.phone.errors?.['maxlength']) { <li>{{ ar ? 'يجب ألا يتجاوز رقم الهاتف 30 حرفاً.' : 'Phone number must be 30 characters or fewer.' }}</li> }
-                    @if (form.controls.message.errors?.['required']) { <li>{{ ar ? 'الرسالة مطلوبة.' : 'Message is required.' }}</li> }
-                    @if (form.controls.message.errors?.['maxlength']) { <li>{{ ar ? 'يجب ألا تتجاوز الرسالة 3000 حرف.' : 'Message must be 3,000 characters or fewer.' }}</li> }
-                  </ul>
-                }
-                @if (submitError) { <p class="form-error" role="alert">{{ submitError }}</p> }
-                <button class="send-button" type="submit" [disabled]="sending"><span>{{ sending ? (ar ? 'جارٍ إرسال الرسالة…' : 'Sending your message…') : (ar ? 'إرسال الرسالة' : 'Send message') }}</span><span aria-hidden="true">↗</span></button>
-                <p class="privacy-note">{{ ar ? 'نحافظ على خصوصية بياناتك ونستخدمها للرد على رسالتك.' : 'Your details are kept private and used only to respond to your message.' }}</p>
-              </form>
-            }
+          <section class="message-panel booking-form-panel" aria-label="Book a legal consultation">
+            <app-consultation-booking-page [embedded]="true" [formOnly]="true" />
           </section>
         </div>
       </section>
@@ -149,18 +118,8 @@ interface ContactSettings {
 export class ContactPageComponent {
   readonly i18n = inject(LanguageService);
   private readonly api = inject(ApiService);
-  private readonly fb = inject(FormBuilder);
   private readonly sanitizer = inject(DomSanitizer);
   settings: ContactSettings | null = null;
-  readonly form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
-    phone: ['', Validators.maxLength(30)],
-    message: ['', [Validators.required, Validators.maxLength(3000)]],
-  });
-  sending = false;
-  sent = false;
-  submitError = '';
 
   constructor() {
     this.api.get<{ settings: ContactSettings }>('/settings', { lang: this.i18n.locale() }).subscribe({
@@ -188,19 +147,5 @@ export class ContactPageComponent {
     const hour = Number(hourText);
     return new Intl.DateTimeFormat(this.ar ? 'ar' : 'en', { hour: 'numeric', minute: '2-digit' }).format(new Date(2026, 0, 1, hour, Number(minute || 0)));
   }
-  submit(): void {
-    if (this.form.invalid || this.sending) {
-      this.form.markAllAsTouched();
-      return;
-    }
-    this.sending = true;
-    this.submitError = '';
-    this.api.post<{ contactMessage: unknown }>('/contact', this.form.getRawValue()).pipe(finalize(() => this.sending = false)).subscribe({
-      next: () => { this.sent = true; this.form.reset(); },
-      error: (error: { error?: { message?: string } }) => {
-        this.submitError = error.error?.message || (this.ar ? 'تعذر إرسال رسالتك الآن. حاول مرة أخرى.' : 'Your message could not be sent. Please try again.');
-      },
-    });
-  }
-  sendAnother(): void { this.sent = false; this.submitError = ''; }
+
 }

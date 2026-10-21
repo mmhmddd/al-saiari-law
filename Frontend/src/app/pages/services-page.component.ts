@@ -55,12 +55,16 @@ interface PublicService {
                 <a class="service-image" [routerLink]="['/', i18n.locale(), 'services', service.slug]" [attr.aria-label]="(ar ? 'اعرف المزيد عن ' : 'Learn more about ') + service.title">
                   <img [src]="service.fallbackImage || service.image?.url || 'assets/brand/office.png'" [alt]="service.title" loading="lazy" />
                   <span class="service-image-index">{{ i + 1 }}</span>
+                  <span class="service-image-overlay">
+                    <strong>{{ service.title }}</strong>
+                    <span>{{ ar ? 'اعرف المزيد' : 'Learn more' }} <i aria-hidden="true">↗</i></span>
+                  </span>
                 </a>
                 <div class="service-copy">
                   <p class="service-kicker">{{ ar ? 'خدمة قانونية متخصصة' : 'SPECIALIST LEGAL SERVICE' }}</p>
                   <h3><a [routerLink]="['/', i18n.locale(), 'services', service.slug]">{{ service.title }}</a></h3>
                   <p class="service-description">{{ service.shortDescription }}</p>
-                  <a class="learn-link" [routerLink]="['/', i18n.locale(), 'services', service.slug]">{{ ar ? 'اعرف المزيد' : 'Learn more' }} <span aria-hidden="true">↗</span></a>
+                  <a class="learn-link" [routerLink]="['/', i18n.locale(), 'services', service.slug]">{{ ar ? 'اعرف المزيد عن الخدمة' : 'Learn more about this service' }} <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
             }
@@ -70,7 +74,7 @@ interface PublicService {
 
       <section class="services-cta">
         <p class="eyebrow">{{ ar ? 'خطوتك القادمة' : 'A CLEARER WAY FORWARD' }}</p>
-        <h2>{{ ar ? 'هل تحتاج إلى توجيه قانوني؟' : 'Looking for clear legal guidance?' }}</h2>
+        <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2>
         <p>{{ ar ? 'أخبرنا كيف يمكن لفريقنا القانوني مساعدتك.' : 'Tell us what you need and our legal team will help you find the right next step.' }}</p>
         <a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a>
       </section>
@@ -84,6 +88,26 @@ interface PublicService {
     .services-cta{position:relative;overflow:hidden;padding:clamp(60px,8vw,100px) 22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#302b22 0%,#1a1a19 54%,#111 100%);color:#fff;border-top:1px solid #c6a66b55}.services-cta h2{position:relative;margin:0 auto;font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.4}.services-cta>p:not(.eyebrow){max-width:600px;margin:12px auto 24px;color:#c9c9c9;font-size:16px;line-height:1.8}.services-cta>a{display:inline-flex;align-items:center;justify-content:center;gap:25px;min-height:49px;padding:0 19px;border:1px solid var(--gold);border-radius:6px;background:var(--gold);color:#171717;font-size:15px;font-weight:700;transition:background .2s ease,transform .2s ease}.services-cta>a:hover{transform:translateY(-2px);background:#d8bd8e}.services-cta>a span{font-size:18px}
     @media(max-width:700px){.services-hero{min-height:510px;padding:48px 22px 115px}.hero-content{padding-bottom:30px}.services-hero h1{font-size:42px}.services-hero .hero-content>p:not(.eyebrow){font-size:16px}.hero-current-service{inset-inline-end:22px;bottom:39px;max-width:55%}.hero-pagination{inset-inline-start:22px;bottom:51px}.hero-pagination button{width:13px}.hero-pagination button.active{width:28px}.services-content{padding:43px 18px 62px}.section-intro h2{font-size:29px}.service-grid{grid-template-columns:1fr;gap:17px}.service-image{height:250px}.service-copy{padding:20px}.service-copy h3{font-size:25px}.service-description{min-height:0}.services-cta{padding:52px 22px}.services-cta>p:not(.eyebrow){font-size:15px}}
     @media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide img,.service-card,.service-image img,.learn-link,.services-cta>a{transition:none!important}.hero-slide{opacity:0}.hero-slide.active{opacity:1}}
+  `,
+  `
+    .service-image{isolation:isolate;border-radius:12px}
+    .service-image-overlay{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:clamp(20px,3vw,30px);color:#fff;background:linear-gradient(0deg,#171614f2 0%,#171614c9 45%,#17161410 100%);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+    .service-image:hover .service-image-overlay,.service-image:focus-visible .service-image-overlay{transform:translateY(0)}
+    .service-image-overlay strong{font:400 clamp(23px,2.7vw,32px)/1.35 'Times New Roman',Georgia,serif}
+    .is-ar .service-image-overlay strong{font-family:'SFMada',Georgia,serif;font-weight:400;line-height:1.5}
+    .service-image-overlay>span{display:inline-flex;align-items:center;gap:11px;width:max-content;padding-bottom:5px;border-bottom:1px solid #d4bb8b;color:#f0dfbd;font-size:15px;font-weight:700}
+    .service-image-overlay i{font-style:normal}
+    .service-image:focus-visible{outline:3px solid #c6a66b;outline-offset:4px}
+    .service-copy h3{font-family:'Times New Roman',Georgia,serif;font-size:clamp(26px,2.7vw,36px);font-weight:400;line-height:1.35}
+    .is-ar .service-copy h3{font-family:'SFMada',Georgia,serif;font-weight:400;line-height:1.5}
+    .service-description{font-size:17px;line-height:1.95}
+    .learn-link{min-height:46px;gap:14px;margin-top:20px;padding:0 15px;border:1px solid #c6a66b;border-radius:7px;background:#f7f3e9;color:#68512f;font-size:15px;font-weight:700;text-decoration:none;transition:gap .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+    .learn-link:hover{gap:18px;background:#c6a66b;color:#171614;box-shadow:0 7px 18px #ad8c592e}
+    .learn-link span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e7ddc8;color:#725b36;font-size:17px}
+    .learn-link:focus-visible{outline:3px solid #ad8c59;outline-offset:3px}
+    @media(hover:none){.service-image-overlay{transform:translateY(0);padding:16px 18px;background:linear-gradient(0deg,#171614e8 0%,#171614a0 48%,transparent 100%)}.service-image-overlay strong{font-size:21px}.service-image-overlay>span{font-size:13px}}
+    @media(max-width:700px){.service-description{font-size:16px}.learn-link{min-height:44px}}
+    @media(prefers-reduced-motion:reduce){.service-image-overlay,.learn-link{transition:none}}
   `],
 })
 export class ServicesPageComponent implements OnInit, OnDestroy {

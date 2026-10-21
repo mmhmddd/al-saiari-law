@@ -11,11 +11,10 @@ import { LanguageService } from '../../core/services/language.service';
   template: `
     <section class="hero" [attr.dir]="ar ? 'rtl' : 'ltr'" aria-labelledby="home-title">
       <div class="hero-content">
-        <p class="hero-kicker"><span></span>{{ ar ? content.kickerAr : content.kickerEn }}</p>
         <h1 id="home-title">{{ ar ? content.titleAr : content.titleEn }}<em>{{ ar ? content.accentAr : content.accentEn }}</em></h1>
         <p class="hero-description">{{ ar ? content.descriptionAr : content.descriptionEn }}</p>
-        <div class="hero-actions"><a class="hero-primary" [routerLink]="['/', i18n.locale(), 'consultation']"><span class="button-copy">{{ ar ? content.primaryAr : content.primaryEn }}</span><span class="button-icon" aria-hidden="true">↗</span></a><a class="hero-secondary" href="#services">{{ ar ? content.secondaryAr : content.secondaryEn }}<span aria-hidden="true">↓</span></a></div>
-        <div class="hero-caption"><span>{{ ar ? 'الرياض، المملكة العربية السعودية' : 'Riyadh, Saudi Arabia' }}</span><i aria-hidden="true"></i><a href="tel:+966570907930" [attr.aria-label]="ar ? 'اتصل بنا على +966 57 090 7930' : 'Call us at +966 57 090 7930'">+966 57 090 7930</a></div>
+        <div class="hero-actions"><a class="hero-primary" [routerLink]="['/', i18n.locale(), 'consultation']"><span class="button-copy">{{ ar ? content.primaryAr : content.primaryEn }}</span><span class="button-icon" aria-hidden="true">↗</span></a><a class="hero-secondary" [routerLink]="['/', i18n.locale(), 'services']"><span class="button-copy">{{ ar ? content.secondaryAr : content.secondaryEn }}</span><span class="button-icon" aria-hidden="true">↗</span></a></div>
+        <div class="hero-caption"><span class="hero-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10.2c0 5.1-8 11-8 11s-8-5.9-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ ar ? 'الرياض، المملكة العربية السعودية' : 'Riyadh, Saudi Arabia' }}</span><i aria-hidden="true"></i><a class="hero-phone" href="tel:+966570907930" [attr.aria-label]="ar ? 'اتصل بنا على +966 57 090 7930' : 'Call us at +966 57 090 7930'">+966 57 090 7930</a><a class="hero-whatsapp" href="https://wa.me/966570907930" target="_blank" rel="noopener noreferrer" [attr.aria-label]="ar ? 'تواصل معنا عبر واتساب' : 'Contact us on WhatsApp'"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5a12 12 0 0 0-10.3 18.2L4 28l6.5-1.7A12 12 0 1 0 16 3.5Z"/><path d="M19.1 17.4c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a9 9 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.8-1-2.4-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.9 1.3 3.4 1.5 3.6 2.5 3.8 6 5.3a20 20 0 0 0 2 .7c.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.5Z"/></svg></a></div>
       </div>
       <div class="hero-art" role="img" [attr.aria-label]="ar ? 'ميزان العدالة والمستندات القانونية ومطرقة القاضي في مكتب محاماة' : 'Scales of justice, legal documents and a gavel in a law office'">
         <div class="art-image"></div>
@@ -23,9 +22,7 @@ import { LanguageService } from '../../core/services/language.service';
           <source src="assets/brand/legal-office-hero.mp4" type="video/mp4" />
         </video>
         <div class="art-shade"></div><div class="art-frame"></div>
-        <div class="art-brand"><img src="assets/brand/al-saiari-logo-transparent.png" alt="" /><span> ALSAIARI LAW</span></div>
-        <div class="art-seal" aria-hidden="true"><img src="assets/consultation-logo-watermark.png" alt="" /><span>LEGAL<br>COUNSEL</span></div>
-        <div class="art-note">COUNSEL · CLARITY · TRUST</div>
+        <div class="art-seal" aria-hidden="true"><img src="assets/consultation-logo-watermark.png" alt="" /></div>
       </div>
     </section>
   `,
@@ -44,20 +41,73 @@ import { LanguageService } from '../../core/services/language.service';
     .hero-art .art-shade{z-index:2}
     .hero-art .art-frame{z-index:4}
     .hero-art .art-brand,.hero-art .art-seal,.hero-art .art-note,.hero-art .art-index{z-index:3}
+    .hero-art .art-seal{width:190px;height:190px;top:35%;display:flex;gap:10px;padding:0;border:1px solid #e4d5b05c;border-radius:50%;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .hero-art .art-seal:before,.hero-art .art-seal:after{display:block;border:1px solid #e4d5b044;border-radius:50%}
+    .hero-art .art-seal:before{inset:10px}
+    .hero-art .art-seal:after{inset:-10px}
+    .hero-art .art-seal img{width:76px;height:76px;object-fit:contain;filter:none}
+    @media(max-width:800px){.hero-art .art-seal{width:145px;height:145px;top:31%}}
+    @media(max-width:600px){.hero-art .art-seal{width:105px;height:105px;top:23%}}
+    .hero-actions .hero-primary{min-height:58px;min-width:0;gap:24px;padding:10px 12px 10px 22px;border:1px solid #f5e5c2;background:linear-gradient(135deg,#f7f1e5,#dfc28d);color:#211d16;border-radius:8px;box-shadow:0 12px 32px #0004;font-weight:700;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+    .hero-actions .hero-primary:hover{transform:translateY(-3px);background:linear-gradient(135deg,#fff8e9,#e8d1a7);box-shadow:0 17px 38px #0005}
+    .hero-actions .hero-primary .button-icon{width:36px;height:36px;background:#272219;color:#e8d2a8;font-size:17px}
+    .hero-actions .hero-primary:hover .button-icon{transform:translate(2px,-2px);background:#171614;color:#f1dfbd}
+    .hero-actions .hero-secondary{min-height:54px;gap:13px;padding:7px 8px 7px 18px;border:1px solid #ffffff70;border-radius:8px;background:#ffffff0c;color:#fff;font-weight:600;backdrop-filter:blur(5px);transition:transform .22s ease,background .22s ease,border-color .22s ease}
+    .hero-actions .hero-secondary:hover{transform:translateY(-2px);gap:13px;border-color:#dfbe83;background:#ffffff18;color:#fff}
+    .hero-actions .hero-secondary span{width:36px;height:36px;border:1px solid #dfbe83a8;border-radius:6px;background:#ffffff0c;color:#dfbe83;font-size:19px}
+    .hero-actions .hero-secondary:hover span{border-color:#dfbe83;background:#dfbe8326;transform:translateY(2px)}
+    .hero-actions .hero-primary:focus-visible,.hero-actions .hero-secondary:focus-visible{outline:3px solid #dfbe83;outline-offset:4px}
+    @media(max-width:600px){.hero-actions .hero-primary{min-height:54px;padding-inline:16px;gap:14px;font-size:14px}.hero-actions .hero-secondary{min-height:50px;padding-inline-start:14px;font-size:13px}.hero-actions .hero-primary .button-icon,.hero-actions .hero-secondary span{width:32px;height:32px}}
+    @media(prefers-reduced-motion:reduce){.hero-actions .hero-primary,.hero-actions .hero-secondary{transition:none!important}}
     @keyframes art-drift{from{transform:scale(1.04)}to{transform:scale(1.13)}}
     @media(prefers-reduced-motion:reduce){.hero-art .art-video{display:none;animation:none}.hero-art .art-image{animation:none;transform:scale(1.06)}}
+  `, `
+    .hero h1{font-size:clamp(82px,9.2vw,136px);line-height:1.02}
+    .hero[dir=rtl] h1{font-size:clamp(72px,8vw,116px);line-height:1.22}
+    .hero-description,.hero[dir=rtl] .hero-description{max-width:700px;font-size:22px;line-height:1.9}
+    .hero-content,.hero[dir=rtl] .hero-content{width:min(900px,78%)}
+    .hero-art .art-video{filter:grayscale(1) contrast(1.08) brightness(.72)}
+    .hero-art .art-shade{background:linear-gradient(90deg,#11110ff2 0%,#11110fcf 38%,#11110f72 65%,#11110f25 100%)}
+    .hero[dir=rtl] .hero-art .art-shade{background:linear-gradient(270deg,#11110ff2 0%,#11110fcf 38%,#11110f72 65%,#11110f25 100%)}
+    .hero-content h1{color:#fffdf8;text-shadow:0 3px 30px #0003}
+    .hero-content h1 em{color:#d1b17c}
+    .hero-content .hero-description{color:#e1ded7;text-shadow:0 2px 16px #0005}
+    .hero-content .hero-caption{color:#ddd9d0;font-size:13px;letter-spacing:.02em;text-shadow:0 2px 12px #0004}
+    .hero-caption i{background:#d4c7ae99}
+    .hero-caption .hero-phone{color:#f0d9ae}
+    .hero-caption .hero-phone:hover{color:#fff8e9}
+    .hero-caption .hero-location{display:inline-flex;align-items:center;gap:7px}
+    .hero-location svg{width:17px;height:17px;flex:none;fill:none;stroke:#9b7843;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .hero-caption .hero-whatsapp{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1fae5a;color:#fff;box-shadow:0 4px 12px #0003;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+    .hero-caption .hero-whatsapp:hover{transform:translateY(-2px);background:#159447;box-shadow:0 7px 17px #1fae5a55}
+    .hero-whatsapp svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(225px,290px));gap:14px;max-width:594px}
+    .hero-actions .hero-primary,.hero-actions .hero-secondary{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 34px;align-items:center;justify-content:initial;gap:12px;width:100%;min-width:0;min-height:66px;padding:11px 16px;border:1px solid #bca375;border-radius:8px;font-size:16px;font-weight:700;text-align:center;white-space:normal}
+    .hero-actions .hero-primary{background:#25231f;color:#fff;box-shadow:0 8px 20px #28231824}
+    .hero-actions .hero-secondary{border-color:transparent;background:#ffffff12;color:#fff;box-shadow:none;backdrop-filter:none}
+    .hero-actions .hero-primary:hover,.hero-actions .hero-secondary:hover{transform:translateY(-2px);gap:12px;border-color:#927342;background:#e9d7b4;color:#24211b;box-shadow:0 12px 25px #28231825}
+    .hero-actions .hero-secondary:hover{border-color:transparent;background:#ffffff24;color:#fff;box-shadow:none}
+    .hero-actions .button-copy{display:block!important;width:auto!important;height:auto!important;background:none!important;color:inherit!important;font-size:16px!important;font-weight:700;line-height:1.45;text-align:center}
+    .hero-actions .hero-secondary .button-copy{border:0;border-radius:0;background:transparent;box-shadow:none}
+    .hero-actions .button-icon{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:#e3d0a8;color:#31291d;font-size:18px}
+    .hero-actions .hero-secondary .button-icon{border:0;background:#ffffff20;color:#f0d9ae}
+    .hero-actions .hero-primary:hover .button-icon,.hero-actions .hero-secondary:hover .button-icon{transform:none;background:#fff8e9;color:#302719}
+    .hero-actions .hero-primary:focus-visible,.hero-actions .hero-secondary:focus-visible{outline:3px solid #9b7843;outline-offset:4px}
+    @media(max-width:800px){.hero h1{font-size:clamp(76px,10vw,104px)}.hero[dir=rtl] h1{font-size:clamp(66px,9vw,88px)}.hero-description,.hero[dir=rtl] .hero-description{font-size:20px}.hero-art .art-video{filter:grayscale(1) contrast(1.08) brightness(.72)}.hero-art .art-shade{background:linear-gradient(90deg,#171613e8 0%,#171613bc 52%,#1716134b 100%),linear-gradient(0deg,#17161344,transparent 55%)}.hero[dir=rtl] .hero-art .art-shade{background:linear-gradient(270deg,#171613e8 0%,#171613bc 52%,#1716134b 100%),linear-gradient(0deg,#17161344,transparent 55%)}}
+    @media(max-width:600px){.hero{min-height:clamp(690px,calc(100svh - 72px),860px)}.hero-content,.hero[dir=rtl] .hero-content{width:100%;padding:60px 25px 82px}.hero h1{font-size:clamp(68px,16vw,94px)}.hero[dir=rtl] h1{font-size:clamp(60px,14vw,80px)}.hero-description,.hero[dir=rtl] .hero-description{font-size:18px;line-height:1.85;margin:24px 0 30px}.hero-actions{grid-template-columns:minmax(0,1fr);gap:10px;width:min(100%,380px)}.hero-actions .hero-primary,.hero-actions .hero-secondary{min-height:62px;font-size:16px}.hero-actions .button-copy{font-size:16px!important}.hero-caption{gap:9px;margin-top:24px;font-size:11px}.hero-caption .hero-whatsapp{width:32px;height:32px}.hero-art .art-video{object-position:57% center}.hero-art .art-shade{background:linear-gradient(90deg,#171613ed 0%,#171613c7 58%,#17161365 100%),linear-gradient(0deg,#17161355,transparent 55%)}.hero[dir=rtl] .hero-art .art-shade{background:linear-gradient(270deg,#171613ed 0%,#171613c7 58%,#17161365 100%),linear-gradient(0deg,#17161355,transparent 55%)}}
+    @media(max-width:380px){.hero-content,.hero[dir=rtl] .hero-content{padding-inline:18px}.hero h1{font-size:clamp(61px,15vw,76px)}.hero[dir=rtl] h1{font-size:clamp(54px,13vw,68px)}.hero-caption{gap:7px;font-size:10px}.hero-caption i{display:none}}
+    @media(prefers-reduced-motion:reduce){.hero-actions .hero-primary,.hero-actions .hero-secondary,.hero-caption .hero-whatsapp{transition:none!important}}
   `],
 })
 export class HomeHeroComponent {
   readonly i18n = inject(LanguageService);
   get ar(): boolean { return this.i18n.locale() === 'ar'; }
   readonly content = {
-    kickerAr: 'مكتب المحاماة والاستشارات القانونية', kickerEn: 'ALSAIARI · LAW & LEGAL CONSULTANCY',
     titleAr: 'رؤية قانونية', accentAr: 'تمنحك وضوحاً.',
     titleEn: 'Clear thinking.', accentEn: 'Confident steps.',
     descriptionAr: 'نساعدك على فهم موقفك القانوني ورؤية خياراتك بوضوح، عبر مشورة مهنية تراعي تفاصيلك وأهدافك.',
     descriptionEn: 'We help you understand your legal position and see your options clearly, with considered advice shaped around your details and goals.',
-    primaryAr: 'ناقش مسألتك معنا', primaryEn: 'Discuss your matter',
+    primaryAr: 'احجز استشارتك الأولى مجانًا', primaryEn: 'Book your first consultation free',
     secondaryAr: 'استكشف خدماتنا', secondaryEn: 'Explore our services',
   };
 }

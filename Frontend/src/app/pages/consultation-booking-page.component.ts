@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, Input, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { ApiService } from '../core/services/api.service';
@@ -9,7 +9,7 @@ import { SiteNavbarComponent } from './shared/site-navbar.component';
 import { SERVICE_OFFERINGS } from './service-catalog';
 
 interface PublicServiceOption { _id: string; title: string; }
-interface ServiceApiOption { _id?: string; id?: string; title?: string | { en?: string; ar?: string }; slug?: string | { en?: string; ar?: string }; }
+interface ServiceApiOption { _id?: string; id?: string; title?: string | { en?: string; ar?: string; zh?: string }; slug?: string | { en?: string; ar?: string; zh?: string }; }
 interface CreatedConsultation { _id?: string; }
 interface CalendarDay { value: string; number: number; label: string; disabled: boolean; selected: boolean; }
 
@@ -18,9 +18,10 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
   standalone: true,
   imports: [ReactiveFormsModule, SiteNavbarComponent, SiteFooterComponent],
   template: `
-    <main class="booking-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
-      <app-site-navbar />
-      <section class="booking-shell">
+    <div class="booking-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar" [class.embedded]="embedded" [class.form-only]="formOnly">
+      @if (!embedded) { <app-site-navbar /> }
+      <section class="booking-shell" [class.form-only-shell]="formOnly">
+        @if (!formOnly) {
         <div class="booking-intro">
           <p class="eyebrow">{{ ar ? 'استشارة قانونية' : 'LEGAL CONSULTATION' }}</p>
           <h1>{{ ar ? 'ابدأ بخطوة واضحة.' : 'Start with a clear next step.' }}</h1>
@@ -36,6 +37,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
           </div>
           <img class="booking-watermark" src="assets/consultation-logo-watermark.png" alt="" aria-hidden="true" />
         </div>
+        }
 
         <section class="booking-panel" aria-labelledby="booking-form-title">
           @if (submitted) {
@@ -44,6 +46,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
               <p class="eyebrow">{{ ar ? 'تم استلام طلبك' : 'REQUEST RECEIVED' }}</p>
               <h2>{{ ar ? 'شكراً لثقتك بنا.' : 'Thank you for reaching out.' }}</h2>
               <p>{{ ar ? 'وصل طلبك بنجاح. سيتواصل معك فريقنا قريباً لتأكيد الموعد والخطوات التالية.' : 'Your request has been sent. Our team will be in touch shortly to confirm your appointment and next steps.' }}</p>
+              @if (audioUploadFailed) { <p class="upload-warning" role="status">{{ ar ? 'تم استلام طلبك، لكن تعذر حفظ التسجيل الصوتي. يمكنك التواصل معنا لإرسال التفاصيل الصوتية.' : 'Your request was received, but the voice recording could not be saved. Please contact us to share those details.' }}</p> }
               @if (confirmationNumber) { <small>{{ ar ? 'رقم الطلب' : 'Request reference' }} · {{ confirmationNumber }}</small> }
               <button type="button" class="submit-button" (click)="startAnother()">{{ ar ? 'إرسال طلب آخر' : 'Send another request' }} <span aria-hidden="true">↗</span></button>
             </div>
@@ -117,6 +120,38 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
                   @if (loadingServices) { <small class="field-hint">{{ ar ? 'جارٍ تحميل الخدمات…' : 'Loading services…' }}</small> }
                   @else if (serviceLoadError) { <small class="field-hint">{{ serviceLoadMessage }} {{ ar ? 'يمكنك المتابعة دون اختيار خدمة.' : 'You can continue without selecting a service.' }}</small> }
                 </label>
+                <section class="dispute-fields" aria-labelledby="dispute-heading">
+                  <div class="dispute-heading"><strong id="dispute-heading">{{ ar ? 'معلومات النزاع' : 'Dispute details' }}</strong><small>{{ ar ? 'اختياري' : 'Optional' }}</small></div>
+                  <fieldset class="dispute-question">
+                    <legend>{{ ar ? 'هل يوجد نزاع قائم؟' : 'Is there an active dispute?' }}</legend>
+                    <label><input type="radio" formControlName="hasDispute" value="no" (change)="onDisputeChange()">{{ ar ? 'لا' : 'No' }}</label>
+                    <label><input type="radio" formControlName="hasDispute" value="yes" (change)="onDisputeChange()">{{ ar ? 'نعم' : 'Yes' }}</label>
+                  </fieldset>
+                  @if (form.controls.hasDispute.value === 'yes') {
+                    <label class="field">
+                      <span>{{ ar ? 'ما نوع النزاع؟' : 'What type of dispute is it?' }} <b>*</b></span>
+                      <select formControlName="disputeType" [attr.aria-invalid]="showError('disputeType')">
+                        <option value="">{{ ar ? 'اختر نوع النزاع' : 'Choose a dispute type' }}</option>
+                        <option value="commercial">{{ ar ? 'تجاري' : 'Commercial' }}</option>
+                        <option value="labor">{{ ar ? 'عمالي' : 'Employment' }}</option>
+                        <option value="real-estate">{{ ar ? 'عقاري' : 'Real estate' }}</option>
+                        <option value="family">{{ ar ? 'أحوال شخصية' : 'Family' }}</option>
+                        <option value="administrative">{{ ar ? 'إداري' : 'Administrative' }}</option>
+                        <option value="other">{{ ar ? 'أخرى' : 'Other' }}</option>
+                      </select>
+                      @if (showError('disputeType')) { <small class="field-error">{{ ar ? 'اختر نوع النزاع.' : 'Please choose a dispute type.' }}</small> }
+                    </label>
+                    <div class="voice-field">
+                      <div><strong>{{ ar ? 'صف النزاع بصوتك' : 'Describe the dispute by voice' }}</strong><small>{{ ar ? 'سجّل رسالة صوتية قصيرة ليتمكن فريقنا من فهم التفاصيل.' : 'Record a short voice note to help our team understand the details.' }}</small></div>
+                      @if (supportsVoiceRecording) {
+                        <button type="button" class="record-button" [class.is-recording]="isRecording" [disabled]="submitting" (click)="isRecording ? stopRecording() : startRecording()"><span class="record-dot" aria-hidden="true"></span>{{ isRecording ? (ar ? 'إيقاف التسجيل' : 'Stop recording') : (ar ? 'بدء التسجيل' : 'Start recording') }}</button>
+                      } @else { <small class="field-hint">{{ ar ? 'التسجيل الصوتي غير متاح في هذا المتصفح.' : 'Voice recording is not available in this browser.' }}</small> }
+                      @if (isRecording) { <p class="recording-status" role="status">{{ ar ? 'جارٍ التسجيل… اضغط إيقاف عند الانتهاء.' : 'Recording… Select stop when you are done.' }}</p> }
+                      @if (voiceError) { <p class="field-error" role="alert">{{ voiceError }}</p> }
+                      @if (recordingUrl) { <div class="recording-preview"><audio controls preload="metadata" [src]="recordingUrl"></audio><button type="button" class="remove-recording" [disabled]="submitting" (click)="clearRecording()">{{ ar ? 'حذف التسجيل' : 'Remove recording' }}</button></div> }
+                    </div>
+                  }
+                </section>
                 @if (form.touched && form.controls.preferredDate.invalid) { <p class="field-error" role="alert">{{ ar ? 'اختر تاريخاً للموعد.' : 'Select an appointment date.' }}</p> }
                 @if (form.touched && form.controls.preferredTime.invalid) { <p class="field-error" role="alert">{{ ar ? 'اختر وقتاً للموعد.' : 'Select an appointment time.' }}</p> }
                 @if (submitError) { <p class="submit-error" role="alert">{{ submitError }}</p> }
@@ -129,13 +164,14 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
           }
         </section>
       </section>
-      <app-site-footer />
-    </main>
+      @if (!embedded) { <app-site-footer /> }
+    </div>
   `,
   styles: [`
     :host{display:block;--ink:#171717;--muted:#747474;--line:#e5e5e5;--gold:#aa8e5d;color:var(--ink)}
-    .booking-page{min-height:100vh;background:#f5f5f4;font-family:var(--font)}
+    .booking-page{min-height:100vh;background:#f5f5f4;font-family:var(--font)}.booking-page.embedded{min-height:0}.booking-page.form-only{min-height:0;background:transparent}
     .booking-shell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,.9fr);gap:clamp(42px,7vw,100px);align-items:center;max-width:1380px;min-height:calc(100vh - 88px);margin:auto;padding:clamp(48px,7vw,96px) clamp(24px,7vw,100px);overflow:hidden}
+    .booking-page.embedded .booking-shell{min-height:0;padding-block:clamp(44px,6vw,76px)}.booking-shell.form-only-shell{display:block;min-height:0;max-width:none;padding:0;overflow:visible}.booking-page.embedded.form-only .booking-shell.form-only-shell{padding:0}.form-only .booking-panel{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}.form-only .booking-success{min-height:280px}
     .booking-intro{position:relative;isolation:isolate;max-width:650px}.eyebrow{margin:0 0 20px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.14em}.booking-intro h1{max-width:650px;margin:0;font-size:clamp(48px,5.5vw,74px);line-height:1.24;letter-spacing:-.035em}.is-ar .booking-intro h1{font-size:clamp(44px,5vw,66px);line-height:1.45;letter-spacing:0}.booking-lead{max-width:560px;margin:20px 0 36px;color:var(--muted);font-size:18px;line-height:1.9}.is-ar .booking-lead{font-size:20px;line-height:1.95}
     .booking-points{display:grid;border-top:1px solid var(--line)}.booking-points>div{display:flex;align-items:center;gap:18px;min-height:62px;border-bottom:1px solid var(--line)}.booking-points span{color:var(--gold);font-size:12px;letter-spacing:.08em}.booking-points p{margin:0;color:#494949;font-size:15px;line-height:1.7}.booking-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:26px;color:var(--muted);font-size:14px}.booking-contact a{display:inline-flex;gap:10px;color:#80683f;font-weight:700}.booking-contact a:hover{text-decoration:underline}.booking-watermark{position:absolute;z-index:-1;inset-inline-end:-35px;bottom:-30px;width:clamp(190px,22vw,300px);opacity:.035;pointer-events:none}
     .booking-panel{padding:clamp(26px,3.5vw,42px);background:#fff;border:1px solid #e6e6e4;border-radius:14px;box-shadow:0 25px 70px #0000000b}.panel-heading{margin-bottom:28px}.step-label{display:inline-flex;align-items:center;gap:10px;color:#8a7047;font-size:12px;font-weight:700;letter-spacing:.12em}.step-label i{width:28px;height:1px;background:#c8b48e}.panel-heading h2,.booking-success h2{margin:14px 0 7px;font-size:clamp(29px,3vw,38px);line-height:1.4}.panel-heading>p,.booking-success>p:not(.eyebrow){margin:0;color:var(--muted);font-size:16px;line-height:1.8}.is-ar .panel-heading h2,.is-ar .booking-success h2{line-height:1.55}
@@ -145,12 +181,16 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
     .booking-success{display:flex;flex-direction:column;align-items:flex-start;min-height:400px;justify-content:center}.success-icon{display:grid;place-items:center;width:54px;height:54px;margin-bottom:23px;border-radius:50%;background:#f2efe8;color:#8a7047;font-size:25px}.booking-success .eyebrow{margin-bottom:3px}.booking-success>p:not(.eyebrow){max-width:440px}.booking-success>small{margin-top:20px;color:#827b6e;font-size:12px;overflow-wrap:anywhere}.booking-success .submit-button{margin-top:28px}
     @keyframes fade-in{from{opacity:0}to{opacity:1}}@keyframes dialog-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
     @media(max-width:960px){.booking-shell{grid-template-columns:minmax(0,1fr) minmax(370px,.95fr);gap:34px;padding-inline:30px}.booking-intro h1{font-size:clamp(43px,5.5vw,60px)}}
-    @media(max-width:740px){.booking-shell{grid-template-columns:1fr;gap:34px;min-height:0;padding:46px 20px 64px}.booking-intro{max-width:none}.booking-intro h1{font-size:48px}.booking-page.is-ar .booking-intro h1{font-size:43px}.booking-lead{margin:15px 0 23px;font-size:16px}.booking-points>div{min-height:54px}.booking-watermark{width:145px;inset-inline-end:-25px;bottom:0}.booking-panel{padding:25px 20px;box-shadow:0 15px 45px #0000000a}.panel-heading h2{font-size:30px}.picker-dialog{padding:21px}.booking-success{min-height:320px}}
+    @media(max-width:740px){.booking-shell{grid-template-columns:1fr;gap:34px;min-height:0;padding:46px 20px 64px}.booking-page.embedded .booking-shell{padding:42px 20px}.booking-shell.form-only-shell{padding:0}.booking-intro{max-width:none}.booking-intro h1{font-size:48px}.booking-page.is-ar .booking-intro h1{font-size:43px}.booking-lead{margin:15px 0 23px;font-size:16px}.booking-points>div{min-height:54px}.booking-watermark{width:145px;inset-inline-end:-25px;bottom:0}.booking-panel{padding:25px 20px;box-shadow:0 15px 45px #0000000a}.form-only .booking-panel{padding:0;box-shadow:none}.panel-heading h2{font-size:30px}.picker-dialog{padding:21px}.booking-success{min-height:320px}}
     @media(max-width:380px){.booking-shell{padding-inline:15px}.booking-panel{padding:22px 16px}.booking-intro h1{font-size:41px}.time-options{grid-template-columns:repeat(2,minmax(0,1fr))}.picker-dialog{padding:17px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  `,
+  `.dispute-fields{display:grid;gap:14px;padding:17px;border:1px solid #e8e4dc;border-radius:10px;background:#faf9f6}.dispute-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.dispute-heading strong,.voice-field>div>strong{font-size:14px;color:#25231f}.dispute-heading small{color:#8a8377;font-size:12px}.dispute-question{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:0;padding:0;border:0}.dispute-question legend{width:100%;margin-bottom:7px;color:#48443d;font-size:13px;font-weight:650}.dispute-question label{display:inline-flex;align-items:center;gap:8px;color:#34322e;font-size:14px;cursor:pointer}.dispute-question input{width:16px;height:16px;min-height:0;margin:0;accent-color:#8d7046}.voice-field{display:grid;gap:12px;padding-top:13px;border-top:1px solid #e8e4dc}.voice-field>div:first-child{display:grid;gap:4px}.voice-field>div>small{color:#777168;font-size:12px;line-height:1.6}.record-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;width:max-content;padding:0 15px;border:1px solid #a04436;border-radius:7px;background:#fff;color:#7d3128;font:inherit;font-size:14px;font-weight:650;cursor:pointer}.record-button.is-recording{background:#a04436;color:#fff}.record-dot{width:10px;height:10px;border-radius:50%;background:#a04436}.record-button.is-recording .record-dot{background:#fff;animation:record-pulse 1s infinite alternate}.recording-status{margin:0;color:#9a3b31;font-size:13px}.recording-preview{display:grid;gap:9px}.recording-preview audio{width:100%;height:42px}.remove-recording{justify-self:start;padding:5px 0;border:0;background:none;color:#8a3d33;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}@keyframes record-pulse{to{opacity:.35;transform:scale(.75)}}@media(max-width:450px){.dispute-fields{padding:14px}.record-button{width:100%}}@media(prefers-reduced-motion:reduce){.record-dot{animation:none!important}}
   `],
 })
-export class ConsultationBookingPageComponent {
+export class ConsultationBookingPageComponent implements OnDestroy {
+  @Input() embedded = false;
+  @Input() formOnly = false;
   readonly i18n = inject(LanguageService);
   private readonly fb = inject(FormBuilder);
   private readonly api = inject(ApiService);
@@ -160,6 +200,8 @@ export class ConsultationBookingPageComponent {
     name: ['', [Validators.required, Validators.maxLength(100)]],
     phone: ['', [Validators.required, Validators.maxLength(30), Validators.pattern(/^[0-9+\-\s()]{6,30}$/)]],
     service: [''],
+    hasDispute: ['no', Validators.required],
+    disputeType: [''],
     preferredDate: ['', Validators.required],
     preferredTime: ['', Validators.required],
   });
@@ -172,7 +214,17 @@ export class ConsultationBookingPageComponent {
   serviceLoadMessage = '';
   submitting = false;
   submitted = false;
+  audioUploadFailed = false;
   submitError = '';
+  voiceError = '';
+  isRecording = false;
+  recordingUrl = '';
+  private disputeAudio: File | null = null;
+  private recordingDurationSeconds: number | null = null;
+  private mediaRecorder?: MediaRecorder;
+  private mediaStream?: MediaStream;
+  private recordedChunks: BlobPart[] = [];
+  private recordingStartedAt = 0;
   confirmationNumber = '';
   readonly timeSlots = Array.from({ length: 16 }, (_, index) => {
     const minutes = 9 * 60 + index * 30;
@@ -222,10 +274,10 @@ export class ConsultationBookingPageComponent {
   }
 
   get ar(): boolean { return this.i18n.locale() === 'ar'; }
-  get monthLabel(): string { return new Intl.DateTimeFormat(this.ar ? 'ar' : 'en', { month: 'long', year: 'numeric' }).format(this.displayedMonth); }
+  get monthLabel(): string { return new Intl.DateTimeFormat(this.i18n.locale() === 'ar' ? 'ar' : this.i18n.locale() === 'zh' ? 'zh-CN' : 'en', { month: 'long', year: 'numeric' }).format(this.displayedMonth); }
   get weekdayLabels(): string[] {
     const base = new Date(2026, 7, 2);
-    return Array.from({ length: 7 }, (_, index) => new Intl.DateTimeFormat(this.ar ? 'ar' : 'en', { weekday: 'short' }).format(new Date(base.getFullYear(), base.getMonth(), base.getDate() + index)));
+    return Array.from({ length: 7 }, (_, index) => new Intl.DateTimeFormat(this.i18n.locale() === 'ar' ? 'ar' : this.i18n.locale() === 'zh' ? 'zh-CN' : 'en', { weekday: 'short' }).format(new Date(base.getFullYear(), base.getMonth(), base.getDate() + index)));
   }
   get calendarDays(): Array<CalendarDay | null> {
     const year = this.displayedMonth.getFullYear();
@@ -237,7 +289,7 @@ export class ConsultationBookingPageComponent {
     for (let number = 1; number <= count; number++) {
       const value = this.localDate(new Date(year, month, number));
       const date = new Date(year, month, number);
-      days.push({ value, number, label: new Intl.DateTimeFormat(this.ar ? 'ar' : 'en', { dateStyle: 'full' }).format(date), disabled: value < this.today, selected: value === chosen });
+      days.push({ value, number, label: new Intl.DateTimeFormat(this.i18n.locale() === 'ar' ? 'ar' : this.i18n.locale() === 'zh' ? 'zh-CN' : 'en', { dateStyle: 'full' }).format(date), disabled: value < this.today, selected: value === chosen });
     }
     return days;
   }
@@ -249,9 +301,95 @@ export class ConsultationBookingPageComponent {
     const value = this.form.controls.preferredDate.value;
     return value ? this.formatDate(value) : '';
   }
-  showError(field: 'name' | 'phone'): boolean {
+  get supportsVoiceRecording(): boolean {
+    return typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
+  }
+  showError(field: 'name' | 'phone' | 'disputeType'): boolean {
     const control = this.form.controls[field];
     return control.invalid && (control.touched || control.dirty);
+  }
+  onDisputeChange(): void {
+    if (this.form.controls.hasDispute.value === 'yes') {
+      this.form.controls.disputeType.setValidators([Validators.required]);
+      this.form.controls.disputeType.updateValueAndValidity();
+    } else {
+      this.form.controls.disputeType.clearValidators();
+      this.form.controls.disputeType.reset('');
+      this.form.controls.disputeType.markAsUntouched();
+      this.form.controls.disputeType.updateValueAndValidity();
+      this.clearRecording();
+    }
+  }
+  async startRecording(): Promise<void> {
+    if (!this.supportsVoiceRecording || this.isRecording) return;
+    this.voiceError = '';
+    try {
+      const supportedMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+        .find((type) => MediaRecorder.isTypeSupported(type));
+      this.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      this.recordedChunks = [];
+      this.mediaRecorder = new MediaRecorder(this.mediaStream, supportedMime ? { mimeType: supportedMime } : undefined);
+      this.mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size) this.recordedChunks.push(event.data);
+      };
+      this.mediaRecorder.onstop = () => {
+        this.finishRecording();
+        this.stopMediaTracks();
+      };
+      this.recordingStartedAt = Date.now();
+      this.mediaRecorder.start();
+      this.isRecording = true;
+    } catch {
+      this.stopMediaTracks();
+      this.voiceError = this.ar
+        ? 'تعذر بدء التسجيل. اسمح للمتصفح باستخدام الميكروفون ثم حاول مرة أخرى.'
+        : 'Recording could not start. Allow microphone access and try again.';
+    }
+  }
+  stopRecording(): void {
+    if (this.mediaRecorder?.state === 'recording') this.mediaRecorder.stop();
+    this.isRecording = false;
+  }
+  clearRecording(): void {
+    if (this.mediaRecorder) {
+      this.mediaRecorder.onstop = null;
+      this.mediaRecorder.ondataavailable = null;
+      if (this.mediaRecorder.state === 'recording') this.mediaRecorder.stop();
+      this.mediaRecorder = undefined;
+    }
+    this.isRecording = false;
+    this.stopMediaTracks();
+    if (this.recordingUrl) URL.revokeObjectURL(this.recordingUrl);
+    this.recordingUrl = '';
+    this.disputeAudio = null;
+    this.recordingDurationSeconds = null;
+    this.recordedChunks = [];
+    this.voiceError = '';
+  }
+  private finishRecording(): void {
+    const mimeType = this.mediaRecorder?.mimeType || 'audio/webm';
+    const blob = new Blob(this.recordedChunks, { type: mimeType });
+    if (!blob.size) {
+      this.voiceError = this.ar ? 'لم يتم التقاط صوت. حاول التسجيل مرة أخرى.' : 'No audio was captured. Please record again.';
+      return;
+    }
+    if (blob.size > 10 * 1024 * 1024) {
+      this.voiceError = this.ar ? 'التسجيل أكبر من الحد المسموح (10 ميجابايت). أعد التسجيل لمدة أقصر.' : 'The recording exceeds 10MB. Please make a shorter recording.';
+      return;
+    }
+    const extension = mimeType.includes('mp4') ? 'mp4' : mimeType.includes('ogg') ? 'ogg' : 'webm';
+    this.disputeAudio = new File([blob], `dispute-recording-${Date.now()}.${extension}`, { type: mimeType.split(';')[0] });
+    this.recordingDurationSeconds = Math.max(1, Math.round((Date.now() - this.recordingStartedAt) / 1000));
+    if (this.recordingUrl) URL.revokeObjectURL(this.recordingUrl);
+    this.recordingUrl = URL.createObjectURL(blob);
+    this.recordedChunks = [];
+  }
+  private stopMediaTracks(): void {
+    this.mediaStream?.getTracks().forEach((track) => track.stop());
+    this.mediaStream = undefined;
+  }
+  ngOnDestroy(): void {
+    this.clearRecording();
   }
   changeMonth(amount: number): void {
     this.displayedMonth = new Date(this.displayedMonth.getFullYear(), this.displayedMonth.getMonth() + amount, 1);
@@ -268,19 +406,31 @@ export class ConsultationBookingPageComponent {
   }
   formatDate(value: string): string {
     const [year, month, day] = value.split('-').map(Number);
-    return new Intl.DateTimeFormat(this.ar ? 'ar' : 'en', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(year, month - 1, day));
+    return new Intl.DateTimeFormat(this.i18n.locale() === 'ar' ? 'ar' : this.i18n.locale() === 'zh' ? 'zh-CN' : 'en', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(year, month - 1, day));
   }
   formatTime(value: string): string {
     const [hour, minute] = value.split(':').map(Number);
-    return new Intl.DateTimeFormat(this.ar ? 'ar' : 'en', { hour: 'numeric', minute: '2-digit' }).format(new Date(2026, 0, 1, hour, minute));
+    return new Intl.DateTimeFormat(this.i18n.locale() === 'ar' ? 'ar' : this.i18n.locale() === 'zh' ? 'zh-CN' : 'en', { hour: 'numeric', minute: '2-digit' }).format(new Date(2026, 0, 1, hour, minute));
   }
   submit(): void {
+    this.submitError = '';
+    if (this.isRecording) {
+      this.submitError = this.ar ? 'أوقف التسجيل الصوتي قبل إرسال الطلب.' : 'Stop the voice recording before submitting.';
+      return;
+    }
     if (this.form.invalid || this.submitting) {
       this.form.markAllAsTouched();
+      this.submitError = this.ar
+        ? 'راجع الحقول المطلوبة بالأعلى، واختر تاريخ ووقت الموعد قبل الإرسال.'
+        : 'Please complete the required fields above, including an appointment date and time.';
+      if (typeof document !== 'undefined') {
+        setTimeout(() => {
+          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus({ preventScroll: true });
+        });
+      }
       return;
     }
     this.submitting = true;
-    this.submitError = '';
     const value = this.form.getRawValue();
     this.consultations.create({
       name: value.name.trim(),
@@ -288,11 +438,17 @@ export class ConsultationBookingPageComponent {
       service: value.service || null,
       preferredDate: value.preferredDate,
       preferredTime: value.preferredTime,
+      hasDispute: value.hasDispute as 'yes' | 'no',
+      disputeType: value.hasDispute === 'yes' ? value.disputeType : '',
+      disputeAudio: value.hasDispute === 'yes' ? this.disputeAudio : null,
+      audioDurationSeconds: value.hasDispute === 'yes' ? this.recordingDurationSeconds : null,
     }).pipe(finalize(() => this.submitting = false)).subscribe({
       next: (response) => {
         this.confirmationNumber = (response.data.consultation as CreatedConsultation | undefined)?._id ?? '';
+        this.audioUploadFailed = !!this.disputeAudio && response.data.audioSaved === false;
         this.submitted = true;
         this.form.reset();
+        this.clearRecording();
       },
       error: (error: { error?: { message?: string } }) => {
         this.submitError = error.error?.message || (this.ar
@@ -303,7 +459,10 @@ export class ConsultationBookingPageComponent {
   }
   startAnother(): void {
     this.submitted = false;
+    this.audioUploadFailed = false;
     this.confirmationNumber = '';
+    this.form.reset({ name: '', phone: '', service: '', hasDispute: 'no', disputeType: '', preferredDate: '', preferredTime: '' });
+    this.clearRecording();
     this.displayedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   }
   private localDate(date: Date): string {

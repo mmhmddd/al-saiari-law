@@ -3,7 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { StorageService } from './storage.service';
-import { Locale, TRANSLATIONS } from '../i18n/translations';
+import { CHINESE_TRANSLATIONS, Locale, TRANSLATIONS } from '../i18n/translations';
 import { SeoService } from './seo.service';
 
 @Injectable({ providedIn: 'root' })
@@ -23,7 +23,7 @@ export class LanguageService {
       .subscribe((event) => this.applyRouteLanguage(event.urlAfterRedirects));
   }
 
-  t(key: string): string { return TRANSLATIONS[key]?.[this.locale()] ?? key; }
+  t(key: string): string { return this.locale() === 'zh' ? CHINESE_TRANSLATIONS[key] ?? TRANSLATIONS[key]?.en ?? key : TRANSLATIONS[key]?.[this.locale()] ?? TRANSLATIONS[key]?.en ?? key; }
   errorMessage(error: unknown, fallback = 'error.generic'): string {
     const response = error && typeof error === 'object' ? error as { status?: number; error?: { message?: string; errors?: { field?: string; message?: string }[] } } : {};
     const status = response.status;
@@ -63,7 +63,7 @@ export class LanguageService {
     const currentUrl = this.router.url;
     const pathAndFragment = currentUrl.split('?')[0];
     const path = pathAndFragment.split('/').filter(Boolean);
-    if (path[0] === 'ar' || path[0] === 'en') path[0] = locale;
+    if (path[0] === 'ar' || path[0] === 'en' || path[0] === 'zh') path[0] = locale;
     else path.unshift(locale);
     const targetUrl = `/${path.join('/')}${currentUrl.slice(pathAndFragment.length)}`;
     // Update labels and text direction immediately; NavigationEnd confirms
@@ -73,7 +73,7 @@ export class LanguageService {
   }
   private applyRouteLanguage(url: string): void {
     const first = url.split(/[/?#]/).filter(Boolean)[0];
-    const locale: Locale = first === 'en' ? 'en' : 'ar';
+    const locale: Locale = first === 'en' || first === 'zh' ? first : 'ar';
     this.locale.set(locale);
     this.storage.set('language', locale);
     this.document.documentElement.lang = locale;

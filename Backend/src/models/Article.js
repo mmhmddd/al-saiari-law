@@ -49,14 +49,18 @@ const articleSchema = new mongoose.Schema(
 
 articleSchema.index({ 'slug.en': 1 }, { unique: true, sparse: true });
 articleSchema.index({ 'slug.ar': 1 }, { unique: true, sparse: true });
+articleSchema.index({ 'slug.zh': 1 }, { unique: true, sparse: true });
 articleSchema.index({ status: 1, publishedAt: -1 });
 articleSchema.index({
   'title.en': 'text',
   'title.ar': 'text',
+    'title.zh': 'text',
   'excerpt.en': 'text',
   'excerpt.ar': 'text',
+    'excerpt.zh': 'text',
   'content.en': 'text',
   'content.ar': 'text',
+    'content.zh': 'text',
 });
 
 module.exports = mongoose.model('Article', articleSchema);

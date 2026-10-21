@@ -31,7 +31,7 @@ function localizedStringSchema({ maxlength, required = false } = {}) {
   const schemaDef = {};
   SUPPORTED_LANGUAGES.forEach((lang) => {
     schemaDef[lang] = { ...fieldDef };
-    if (required) {
+    if (required && lang !== 'zh') {
       schemaDef[lang].required = [true, `${lang.toUpperCase()} value is required`];
     }
   });

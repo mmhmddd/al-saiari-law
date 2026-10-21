@@ -28,7 +28,7 @@ exports.getPublicServiceBySlug = catchAsync(async (req, res, next) => {
   const { slug } = req.params;
   const service = await Service.findOne({
     isActive: true,
-    $or: [{ 'slug.en': slug }, { 'slug.ar': slug }],
+    $or: [{ 'slug.en': slug }, { 'slug.ar': slug }, { 'slug.zh': slug }],
   });
   if (!service) return next(new AppError('Service not found.', 404));
   const localized = localizeDocument(service, req.lang);
@@ -97,9 +97,10 @@ exports.getAdminServiceById = catchAsync(async (req, res, next) => {
 exports.createService = catchAsync(async (req, res) => {
   const { title, shortDescription, description, icon, order, isActive, seo } = req.body;
 
-  const [slugEn, slugAr] = await Promise.all([
+  const [slugEn, slugAr, slugZh] = await Promise.all([
     generateUniqueSlug(Service, title.en, 'en'),
     generateUniqueSlug(Service, title.ar, 'ar'),
+    generateUniqueSlug(Service, title.zh || title.en, 'zh'),
   ]);
 
   let image = { url: null, publicId: null };
@@ -109,7 +110,7 @@ exports.createService = catchAsync(async (req, res) => {
 
   const service = await Service.create({
     title,
-    slug: { en: slugEn, ar: slugAr },
+    slug: { en: slugEn, ar: slugAr, zh: slugZh },
     shortDescription,
     description,
     image,
@@ -141,15 +142,21 @@ exports.updateService = catchAsync(async (req, res, next) => {
       service.slug.ar = await generateUniqueSlug(Service, title.ar, 'ar', service._id);
       service.title.ar = title.ar;
     }
+    if (title.zh !== undefined && title.zh !== service.title.zh) {
+      service.slug.zh = await generateUniqueSlug(Service, title.zh || title.en, 'zh', service._id);
+      service.title.zh = title.zh;
+    }
   }
 
   if (shortDescription) {
     if (shortDescription.en !== undefined) service.shortDescription.en = shortDescription.en;
     if (shortDescription.ar !== undefined) service.shortDescription.ar = shortDescription.ar;
+    if (shortDescription.zh !== undefined) service.shortDescription.zh = shortDescription.zh;
   }
   if (description) {
     if (description.en !== undefined) service.description.en = description.en;
     if (description.ar !== undefined) service.description.ar = description.ar;
+    if (description.zh !== undefined) service.description.zh = description.zh;
   }
   if (icon !== undefined) service.icon = icon;
   if (order !== undefined) service.order = order;
@@ -158,10 +165,12 @@ exports.updateService = catchAsync(async (req, res, next) => {
     if (seo.metaTitle) {
       if (seo.metaTitle.en !== undefined) service.seo.metaTitle.en = seo.metaTitle.en;
       if (seo.metaTitle.ar !== undefined) service.seo.metaTitle.ar = seo.metaTitle.ar;
+      if (seo.metaTitle.zh !== undefined) service.seo.metaTitle.zh = seo.metaTitle.zh;
     }
     if (seo.metaDescription) {
       if (seo.metaDescription.en !== undefined) service.seo.metaDescription.en = seo.metaDescription.en;
       if (seo.metaDescription.ar !== undefined) service.seo.metaDescription.ar = seo.metaDescription.ar;
+      if (seo.metaDescription.zh !== undefined) service.seo.metaDescription.zh = seo.metaDescription.zh;
     }
   }
 

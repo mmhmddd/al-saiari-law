@@ -3,6 +3,10 @@ const AppError = require('../utils/AppError');
 
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
+const ALLOWED_AUDIO_MIME_TYPES = new Set([
+  'audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/x-wav', 'audio/aac',
+]);
+const MAX_AUDIO_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
 
 const storage = multer.memoryStorage();
 
@@ -46,4 +50,32 @@ function uploadSingleImage(fieldName) {
   };
 }
 
-module.exports = { uploadSingleImage };
+function uploadSingleAudio(fieldName) {
+  const handler = multer({
+    storage,
+    limits: { fileSize: MAX_AUDIO_FILE_SIZE_BYTES },
+    fileFilter(req, file, cb) {
+      const mimeType = file.mimetype.split(';')[0].trim().toLowerCase();
+      if (!ALLOWED_AUDIO_MIME_TYPES.has(mimeType)) {
+        return cb(new AppError('Please upload a supported audio recording.', 400));
+      }
+      file.mimetype = mimeType;
+      return cb(null, true);
+    },
+  }).single(fieldName);
+
+  return (req, res, next) => {
+    handler(req, res, (err) => {
+      if (err instanceof multer.MulterError) {
+        if (err.code === 'LIMIT_FILE_SIZE') {
+          return next(new AppError('Audio recording is too large. Maximum size is 10MB.', 400));
+        }
+        return next(new AppError(`Upload error: ${err.message}`, 400));
+      }
+      if (err) return next(err);
+      return next();
+    });
+  };
+}
+
+module.exports = { uploadSingleImage, uploadSingleAudio };

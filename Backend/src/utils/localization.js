@@ -8,7 +8,7 @@ const mongoose = require('mongoose');
  * safely — controllers should never inline this logic themselves.
  */
 
-const SUPPORTED_LANGUAGES = ['en', 'ar'];
+const SUPPORTED_LANGUAGES = ['en', 'ar', 'zh'];
 const DEFAULT_LANGUAGE = 'en';
 
 /**

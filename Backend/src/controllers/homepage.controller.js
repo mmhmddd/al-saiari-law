@@ -49,14 +49,17 @@ exports.updateHomepage = catchAsync(async (req, res) => {
     if (hero.title) {
       if (hero.title.en !== undefined) homepage.hero.title.en = hero.title.en;
       if (hero.title.ar !== undefined) homepage.hero.title.ar = hero.title.ar;
+      if (hero.title.zh !== undefined) homepage.hero.title.zh = hero.title.zh;
     }
     if (hero.subtitle) {
       if (hero.subtitle.en !== undefined) homepage.hero.subtitle.en = hero.subtitle.en;
       if (hero.subtitle.ar !== undefined) homepage.hero.subtitle.ar = hero.subtitle.ar;
+      if (hero.subtitle.zh !== undefined) homepage.hero.subtitle.zh = hero.subtitle.zh;
     }
     if (hero.buttonText) {
       if (hero.buttonText.en !== undefined) homepage.hero.buttonText.en = hero.buttonText.en;
       if (hero.buttonText.ar !== undefined) homepage.hero.buttonText.ar = hero.buttonText.ar;
+      if (hero.buttonText.zh !== undefined) homepage.hero.buttonText.zh = hero.buttonText.zh;
     }
     if (hero.buttonLink !== undefined) homepage.hero.buttonLink = hero.buttonLink;
   }
@@ -65,10 +68,12 @@ exports.updateHomepage = catchAsync(async (req, res) => {
     if (about.title) {
       if (about.title.en !== undefined) homepage.about.title.en = about.title.en;
       if (about.title.ar !== undefined) homepage.about.title.ar = about.title.ar;
+      if (about.title.zh !== undefined) homepage.about.title.zh = about.title.zh;
     }
     if (about.description) {
       if (about.description.en !== undefined) homepage.about.description.en = about.description.en;
       if (about.description.ar !== undefined) homepage.about.description.ar = about.description.ar;
+      if (about.description.zh !== undefined) homepage.about.description.zh = about.description.zh;
     }
   }
 
@@ -78,14 +83,17 @@ exports.updateHomepage = catchAsync(async (req, res) => {
     if (cta.title) {
       if (cta.title.en !== undefined) homepage.cta.title.en = cta.title.en;
       if (cta.title.ar !== undefined) homepage.cta.title.ar = cta.title.ar;
+      if (cta.title.zh !== undefined) homepage.cta.title.zh = cta.title.zh;
     }
     if (cta.description) {
       if (cta.description.en !== undefined) homepage.cta.description.en = cta.description.en;
       if (cta.description.ar !== undefined) homepage.cta.description.ar = cta.description.ar;
+      if (cta.description.zh !== undefined) homepage.cta.description.zh = cta.description.zh;
     }
     if (cta.buttonText) {
       if (cta.buttonText.en !== undefined) homepage.cta.buttonText.en = cta.buttonText.en;
       if (cta.buttonText.ar !== undefined) homepage.cta.buttonText.ar = cta.buttonText.ar;
+      if (cta.buttonText.zh !== undefined) homepage.cta.buttonText.zh = cta.buttonText.zh;
     }
     if (cta.buttonLink !== undefined) homepage.cta.buttonLink = cta.buttonLink;
   }

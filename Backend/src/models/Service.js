@@ -37,13 +37,16 @@ const serviceSchema = new mongoose.Schema(
 
 serviceSchema.index({ 'slug.en': 1 }, { unique: true, sparse: true });
 serviceSchema.index({ 'slug.ar': 1 }, { unique: true, sparse: true });
+serviceSchema.index({ 'slug.zh': 1 }, { unique: true, sparse: true });
 serviceSchema.index({ order: 1 });
 serviceSchema.index({ isActive: 1 });
 serviceSchema.index({
   'title.en': 'text',
   'title.ar': 'text',
+    'title.zh': 'text',
   'shortDescription.en': 'text',
   'shortDescription.ar': 'text',
+    'shortDescription.zh': 'text',
 });
 
 module.exports = mongoose.model('Service', serviceSchema);
