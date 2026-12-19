@@ -1,6 +1,6 @@
-# Al Saiari Law Firm — Backend (CMS & REST API)
+# Tadeed Law — Backend (CMS & REST API)
 
-Production-ready backend for the Al Saiari Law Firm website and admin CMS. Built with Node.js, Express, MongoDB/Mongoose, JWT authentication, Cloudinary for media, and Gmail SMTP for transactional email. Fully bilingual (English/Arabic). Designed to be consumed by an Angular 17 frontend.
+Production-ready backend for the Tadeed Law website and admin CMS. Built with Node.js, Express, MongoDB/Mongoose, JWT authentication, Cloudinary for media, and Gmail SMTP for transactional email. Fully bilingual (English/Arabic). Designed to be consumed by an Angular 17 frontend.
 
 ## 1. Project Overview
 
@@ -179,15 +179,23 @@ npm start
 
 Deploy the frontend and backend as two Vercel projects from this repository:
 
-1. Create the frontend project with **Root Directory** `Frontend`. Keep the build command `npm run build` and output directory `dist/al-saiari/browser` (these are also set in `Frontend/vercel.json`). Production builds use the production API URL in `Frontend/src/environments/environment.prod.ts`.
+1. Create the frontend project with **Root Directory** `Frontend`. Keep the build command `npm run build` and output directory `dist/tadeed/browser` (these are also set in `Frontend/vercel.json`). Production builds use the production API URL in `Frontend/src/environments/environment.prod.ts`.
 2. Create the backend project with **Root Directory** `Backend`. `Backend/api/index.js` exposes the Express app as a Vercel Function and `Backend/vercel.json` routes requests to it.
 3. Add the variables from `Backend/.env.example` to the backend project's Vercel environment settings. Set `MONGODB_URI`, `JWT_SECRET`, `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` at minimum. Add Cloudinary credentials for image uploads and SMTP credentials for email notifications.
-4. Set `CLIENT_URL` to `https://al-saiari-law.vercel.app`. To support preview deployments, add their exact origins as a comma-separated `CLIENT_URLS` value.
+4. Set `CLIENT_URL` to `https://tadeedlaw.com`. To support preview deployments, add their exact origins as a comma-separated `CLIENT_URLS` value.
 5. Redeploy both projects after changing environment variables.
 
 The MongoDB Atlas network access rules must allow connections from Vercel. The API's health endpoint is `/api/health`.
 
 ## 11. Admin Seed & Migration
+
+After deploying the Tadeed Law rebrand, update existing CMS content once with:
+
+```bash
+npm run rebrand:site
+```
+
+This replaces old firm-name references in stored homepage, service, article, notification, and site-settings text, sets the site name and logo URL, and keeps existing slugs intact. It uses the configured MongoDB connection and is safe to re-run.
 
 Create the first admin account (reads `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` from `.env`):
 

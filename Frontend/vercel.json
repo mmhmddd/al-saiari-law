@@ -1,7 +1,7 @@
 {
   "version": 2,
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/al-saiari/browser",
+  "outputDirectory": "dist/tadeed/browser",
   "rewrites": [
     {
       "source": "/(.*)",

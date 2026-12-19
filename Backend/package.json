@@ -1,7 +1,7 @@
 {
-  "name": "al-saiari-law-backend",
+  "name": "tadeed-law-backend",
   "version": "1.0.0",
-  "description": "Production-ready CMS & REST API backend for Al Saiari Law Firm website (Node.js, Express, MongoDB, Angular 17 compatible)",
+  "description": "Production-ready CMS & REST API backend for Tadeed Law website (Node.js, Express, MongoDB, Angular 17 compatible)",
   "main": "src/server.js",
   "type": "commonjs",
   "scripts": {
@@ -10,7 +10,8 @@
     "seed:admin": "node src/scripts/seedAdmin.js",
     "seed:articles": "node src/scripts/seedArticles.js",
     "seed:articles:new": "node src/scripts/seedNewArticles.js",
-    "migrate:i18n": "node src/scripts/migrateI18n.js"
+    "migrate:i18n": "node src/scripts/migrateI18n.js",
+    "rebrand:site": "node src/scripts/rebrandSite.js"
   },
   "keywords": [
     "law-firm",

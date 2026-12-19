@@ -1,4 +1,5 @@
 import { Component, Input, OnDestroy, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { ApiService } from '../core/services/api.service';
@@ -8,7 +9,7 @@ import { SiteFooterComponent } from './shared/site-footer.component';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
 import { SERVICE_OFFERINGS } from './service-catalog';
 
-interface PublicServiceOption { _id: string; title: string; }
+interface PublicServiceOption { _id: string; title: string; slug: string; }
 interface ServiceApiOption { _id?: string; id?: string; title?: string | { en?: string; ar?: string; zh?: string }; slug?: string | { en?: string; ar?: string; zh?: string }; }
 interface CreatedConsultation { _id?: string; }
 interface CalendarDay { value: string; number: number; label: string; disabled: boolean; selected: boolean; }
@@ -25,7 +26,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
         <div class="booking-intro">
           <p class="eyebrow">{{ ar ? 'استشارة قانونية' : 'LEGAL CONSULTATION' }}</p>
           <h1>{{ ar ? 'ابدأ بخطوة واضحة.' : 'Start with a clear next step.' }}</h1>
-          <p class="booking-lead">{{ ar ? 'اختر الموعد المناسب، وأخبرنا كيف يمكننا مساعدتك. سيتواصل معك فريقنا لتأكيد التفاصيل.' : 'Choose a preferred time and tell us how we can help. Our team will contact you to confirm the details.' }}</p>
+          <p class="booking-lead">{{ ar ? '\u0627\u062E\u062A\u0631 \u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A\u0629 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u062D\u062F\u062F \u0627\u0644\u064A\u0648\u0645 \u0648\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u064A\u0646 \u0648\u0623\u062E\u0628\u0631\u0646\u0627 \u0628\u0628\u064A\u0627\u0646\u0627\u062A\u0643.' : (i18n.locale() === 'zh' ? '\u8bf7\u5148\u9009\u62e9\u6cd5\u5f8b\u670d\u52a1\uff0c\u7136\u540e\u9009\u62e9\u65e5\u671f\u548c\u65f6\u95f4\u5e76\u586b\u5199\u60a8\u7684\u8054\u7cfb\u65b9\u5f0f\u3002' : 'Choose a legal service first, then select a date and time and share your details.') }}</p>
           <div class="booking-points">
             <div><p>{{ ar ? 'اختر اليوم والوقت المناسبين' : 'Choose a day and time that works for you' }}</p></div>
             <div><p>{{ ar ? 'أخبرنا ببيانات التواصل والخدمة' : 'Share your contact details and legal service' }}</p></div>
@@ -35,7 +36,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
             <span>{{ ar ? 'تفضل التواصل مباشرة؟' : 'Prefer to speak with us?' }}</span>
             <a href="https://wa.me/966570907930" target="_blank" rel="noopener noreferrer">{{ ar ? 'تواصل عبر واتساب' : 'Message us on WhatsApp' }} <span aria-hidden="true">↗</span></a>
           </div>
-          <img class="booking-watermark" src="assets/consultation-logo-watermark.png" alt="" aria-hidden="true" />
+          <img class="booking-watermark" src="assets/brand/tadeed-law-logo.png" alt="" aria-hidden="true" />
         </div>
         }
 
@@ -51,9 +52,24 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
               <button type="button" class="submit-button" (click)="startAnother()">{{ ar ? 'إرسال طلب آخر' : 'Send another request' }} <span aria-hidden="true">↗</span></button>
             </div>
           } @else {
+            @if (!serviceStepComplete) {
+              <section class="service-step" aria-labelledby="booking-form-title">
+                <span class="step-label">{{ ar ? '\u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0645\u0646 \u062E\u0637\u0648\u062A\u064A\u0646' : (i18n.locale() === 'zh' ? '\u7b2c\u4e00\u6b65' : 'STEP 1 OF 2') }}</span>
+                <h2 id="booking-form-title">{{ ar ? '\u0627\u062E\u062A\u0631 \u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A\u0629' : (i18n.locale() === 'zh' ? '\u9009\u62e9\u6cd5\u5f8b\u670d\u52a1' : 'Choose a legal service') }}</h2>
+                <p>{{ ar ? '\u0627\u062E\u062A\u0631 \u0645\u062C\u0627\u0644 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0630\u064A \u062A\u062D\u062A\u0627\u062C\u0647 \u0644\u0644\u0645\u062A\u0627\u0628\u0639\u0629.' : (i18n.locale() === 'zh' ? '\u8bf7\u9009\u62e9\u60a8\u9700\u8981\u7684\u6cd5\u5f8b\u670d\u52a1\u3002' : 'Select the area of legal support you need to continue.') }}</p>
+                <label class="service-step-field" for="booking-service-choice">{{ ar ? '\u0646\u0648\u0639 \u0627\u0644\u062E\u062F\u0645\u0629' : (i18n.locale() === 'zh' ? '\u670d\u52a1\u7c7b\u578b' : 'Legal service type') }}</label>
+                <select id="booking-service-choice" class="service-step-select" [value]="form.controls.service.value" [disabled]="loadingServices" (change)="selectService($any($event.target).value)">
+                  <option value="">{{ loadingServices ? (ar ? '\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u062E\u062F\u0645\u0627\u062A...' : (i18n.locale() === 'zh' ? '\u52a0\u8f7d\u670d\u52a1...' : 'Loading services...')) : (ar ? '\u0627\u062E\u062A\u0631 \u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A\u0629' : (i18n.locale() === 'zh' ? '\u8bf7\u9009\u62e9\u670d\u52a1' : 'Select a legal service')) }}</option>
+                  @for (service of services; track service._id) { <option [value]="service._id">{{ service.title }}</option> }
+                </select>
+                @if (serviceLoadError) { <small class="field-hint">{{ serviceLoadMessage }}</small> }
+                <button type="button" class="submit-button continue-button" [disabled]="loadingServices || !form.controls.service.value" (click)="continueToForm()">{{ ar ? '\u0627\u0644\u062A\u0627\u0644\u064A' : (i18n.locale() === 'zh' ? '\u7ee7\u7eed' : 'Continue') }} <span aria-hidden="true">&#8599;</span></button>
+              </section>
+            } @else {
             <div class="panel-heading">
               <h2 id="booking-form-title">{{ ar ? 'احجز موعد استشارتك' : 'Book your consultation' }}</h2>
             </div>
+            <div class="selected-service-summary"><span>{{ ar ? '\u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u062E\u062A\u0627\u0631\u0629' : (i18n.locale() === 'zh' ? '\u5df2\u9009\u670d\u52a1' : 'Selected service') }}</span><strong>{{ selectedServiceTitle }}</strong><button type="button" (click)="serviceStepComplete = false">{{ ar ? '\u062A\u063A\u064A\u064A\u0631' : (i18n.locale() === 'zh' ? '\u66f4\u6539' : 'Change') }}</button></div>
 
             <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
               <section class="appointment-picker" [attr.aria-label]="ar ? 'اختيار الموعد' : 'Choose an appointment'">
@@ -99,8 +115,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
                 }
               </section>
 
-              @if (form.controls.preferredDate.value && form.controls.preferredTime.value) {
-                <div class="details-divider"><strong>{{ ar ? 'بيانات التواصل والخدمة القانونية' : 'Your details and legal service' }}</strong></div>
+              <div class="details-divider"><strong>{{ ar ? 'بيانات التواصل والخدمة القانونية' : 'Your details and legal service' }}</strong></div>
                 <label class="field">
                   <span>{{ ar ? 'الاسم الكامل' : 'Full name' }} <b>*</b></span>
                   <input formControlName="name" autocomplete="name" [attr.placeholder]="ar ? 'اكتب اسمك الكامل' : 'Enter your full name'" [attr.aria-invalid]="showError('name')" />
@@ -110,15 +125,6 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
                   <span>{{ ar ? 'رقم الجوال' : 'Phone number' }} <b>*</b></span>
                   <input formControlName="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+966 5X XXX XXXX" [attr.aria-invalid]="showError('phone')" />
                   @if (showError('phone')) { <small class="field-error">{{ ar ? 'أدخل رقم جوال صحيحاً مع رمز الدولة.' : 'Enter a valid phone number with country code.' }}</small> }
-                </label>
-                <label class="field">
-                  <span>{{ ar ? 'الخدمة القانونية' : 'Legal service' }} <small>{{ ar ? 'اختياري' : 'Optional' }}</small></span>
-                  <select formControlName="service">
-                    <option value="">{{ ar ? 'اختر الخدمة الأقرب لاحتياجك' : 'Choose the service you need' }}</option>
-                    @for (service of services; track service._id) { <option [value]="service._id">{{ service.title }}</option> }
-                  </select>
-                  @if (loadingServices) { <small class="field-hint">{{ ar ? 'جارٍ تحميل الخدمات…' : 'Loading services…' }}</small> }
-                  @else if (serviceLoadError) { <small class="field-hint">{{ serviceLoadMessage }} {{ ar ? 'يمكنك المتابعة دون اختيار خدمة.' : 'You can continue without selecting a service.' }}</small> }
                 </label>
                 <section class="dispute-fields" aria-labelledby="dispute-heading">
                   <div class="dispute-heading"><strong id="dispute-heading">{{ ar ? 'معلومات النزاع' : 'Dispute details' }}</strong><small>{{ ar ? 'اختياري' : 'Optional' }}</small></div>
@@ -159,24 +165,23 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
                   <span>{{ submitting ? (ar ? 'جارٍ إرسال الطلب…' : 'Sending your request…') : (ar ? 'احجز استشارتك الآن' : 'Book your consultation') }}</span><span aria-hidden="true">↗</span>
                 </button>
                 <p class="privacy-note">{{ ar ? 'ستُستخدم بياناتك للتواصل معك بشأن هذا الطلب فقط.' : 'Your details will only be used to follow up on this request.' }}</p>
-              }
             </form>
+            }
           }
         </section>
       </section>
       @if (!embedded) { <app-site-footer /> }
     </div>
   `,
-  styles: [`
-    :host{display:block;--ink:#171717;--muted:#747474;--line:#e5e5e5;--gold:#aa8e5d;color:var(--ink)}
+  styles: [`:host{display:block;--ink:#171717;--muted:#747474;--line:#e5e5e5;--gold:#a77d50;color:var(--ink)}
     .booking-page{min-height:100vh;background:#f5f5f4;font-family:var(--font)}.booking-page.embedded{min-height:0}.booking-page.form-only{min-height:0;background:transparent}
     .booking-shell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,.9fr);gap:clamp(42px,7vw,100px);align-items:center;max-width:1380px;min-height:calc(100vh - 88px);margin:auto;padding:clamp(48px,7vw,96px) clamp(24px,7vw,100px);overflow:hidden}
     .booking-page.embedded .booking-shell{min-height:0;padding-block:clamp(44px,6vw,76px)}.booking-shell.form-only-shell{display:block;min-height:0;max-width:none;padding:0;overflow:visible}.booking-page.embedded.form-only .booking-shell.form-only-shell{padding:0}.form-only .booking-panel{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}.form-only .booking-success{min-height:280px}
     .booking-intro{position:relative;isolation:isolate;max-width:650px}.eyebrow{margin:0 0 20px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.14em}.booking-intro h1{max-width:650px;margin:0;font-size:clamp(48px,5.5vw,74px);line-height:1.24;letter-spacing:-.035em}.is-ar .booking-intro h1{font-size:clamp(44px,5vw,66px);line-height:1.45;letter-spacing:0}.booking-lead{max-width:560px;margin:20px 0 36px;color:var(--muted);font-size:18px;line-height:1.9}.is-ar .booking-lead{font-size:20px;line-height:1.95}
     .booking-points{display:grid;border-top:1px solid var(--line)}.booking-points>div{display:flex;align-items:center;gap:18px;min-height:62px;border-bottom:1px solid var(--line)}.booking-points span{color:var(--gold);font-size:12px;letter-spacing:.08em}.booking-points p{margin:0;color:#494949;font-size:15px;line-height:1.7}.booking-contact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:26px;color:var(--muted);font-size:14px}.booking-contact a{display:inline-flex;gap:10px;color:#80683f;font-weight:700}.booking-contact a:hover{text-decoration:underline}.booking-watermark{position:absolute;z-index:-1;inset-inline-end:-35px;bottom:-30px;width:clamp(190px,22vw,300px);opacity:.035;pointer-events:none}
-    .booking-panel{padding:clamp(26px,3.5vw,42px);background:#fff;border:1px solid #e6e6e4;border-radius:14px;box-shadow:0 25px 70px #0000000b}.panel-heading{margin-bottom:28px}.step-label{display:inline-flex;align-items:center;gap:10px;color:#8a7047;font-size:12px;font-weight:700;letter-spacing:.12em}.step-label i{width:28px;height:1px;background:#c8b48e}.panel-heading h2,.booking-success h2{margin:14px 0 7px;font-size:clamp(29px,3vw,38px);line-height:1.4}.panel-heading>p,.booking-success>p:not(.eyebrow){margin:0;color:var(--muted);font-size:16px;line-height:1.8}.is-ar .panel-heading h2,.is-ar .booking-success h2{line-height:1.55}
-    form{display:grid;gap:17px}.appointment-picker{display:grid;gap:12px}.picker-step{display:flex;align-items:center;gap:13px;margin-top:3px}.picker-step>span,.details-divider>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3f0e9;color:#8a7047;font-size:12px;font-weight:700}.picker-step>div{display:grid;gap:1px}.picker-step strong{font-size:15px}.picker-step small{color:#898989;font-size:12px}.time-step{margin-top:9px}.picker-trigger{display:flex;align-items:center;gap:13px;width:100%;min-height:55px;padding:0 13px;border:1px solid #dedede;border-radius:7px;background:#fff;color:#222;text-align:start;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}.picker-trigger:hover:not(:disabled){border-color:#b79d70;box-shadow:0 0 0 3px #aa8e5d14}.picker-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:5px;background:#f3f0e9;color:#8a7047}.picker-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.picker-value{flex:1;font-size:15px;font-weight:600}.picker-value.placeholder{color:#999;font-weight:400}.picker-chevron{color:#8c8c8c;font-size:20px}.picker-disabled{opacity:.55;cursor:not-allowed}.details-divider{display:flex;align-items:center;gap:11px;margin:7px 0 0;padding-top:17px;border-top:1px solid #ececec}.details-divider strong{font-size:14px}
-    .field{display:grid;gap:7px;min-width:0}.field>span{display:flex;align-items:center;gap:7px;color:#333;font-size:14px;font-weight:700}.field>span b{color:#9c574d}.field>span small{margin-inline-start:auto;color:#999;font-size:11px;font-weight:400}input,select{width:100%;height:51px;padding:0 13px;border:1px solid #dedede;border-radius:7px;background:#fcfcfc;color:#252525;font:inherit;font-size:15px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}input::placeholder{color:#aaa}input:focus,select:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px #aa8e5d1c}input[aria-invalid=true]{border-color:#a04436}.field-hint{color:#8b857a;font-size:12px}.field-error,.submit-error{color:#a04436;font-size:13px}.submit-error{margin:0;padding:11px 13px;background:#faf2f0;border-inline-start:2px solid #a04436;line-height:1.6}.submit-button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;min-height:55px;margin-top:3px;padding:0 17px;border:1px solid #171717;border-radius:7px;background:#171717;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}.submit-button:hover:not(:disabled){transform:translateY(-2px);background:#343434;border-color:#343434}.submit-button:disabled{opacity:.48;cursor:not-allowed}.submit-button>span:last-child{color:#d6bf96;font-size:19px}.privacy-note{margin:0;color:#898989;font-size:12px;line-height:1.65;text-align:center}
+    .booking-panel{padding:clamp(26px,3.5vw,42px);background:#fff;border:1px solid #e6e6e4;border-radius:14px;box-shadow:0 25px 70px #0000000b}.panel-heading{margin-bottom:28px}.service-step{display:grid;gap:14px}.service-step h2{margin:0;font-size:clamp(29px,3vw,38px);line-height:1.4}.service-step>p{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.8}.service-step-field{margin-top:7px;font-size:13px;font-weight:700;color:#393630}.service-step-select{width:100%;min-height:54px;padding:0 14px;border:1px solid #d8d5ce;border-radius:8px;background:#fff;color:#292722;font:inherit;font-size:15px}.service-step-select:focus-visible{outline:3px solid #a77d5033;border-color:#a77d50}.service-step-select:disabled{background:#f7f6f3;color:#777}.continue-button{margin-top:9px}.selected-service-summary{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:-12px 0 23px;padding:12px 14px;border:1px solid #e8e1d4;border-radius:8px;background:#faf8f3}.selected-service-summary>span{color:#777168;font-size:12px}.selected-service-summary strong{flex:1;font-size:14px}.selected-service-summary button{padding:4px 0;border:0;background:transparent;color:#80683f;font:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}.step-label{display:inline-flex;align-items:center;gap:10px;color:#8a7047;font-size:12px;font-weight:700;letter-spacing:.12em}.step-label i{width:28px;height:1px;background:#c8b48e}.panel-heading h2,.booking-success h2{margin:14px 0 7px;font-size:clamp(29px,3vw,38px);line-height:1.4}.panel-heading>p,.booking-success>p:not(.eyebrow){margin:0;color:var(--muted);font-size:16px;line-height:1.8}.is-ar .panel-heading h2,.is-ar .booking-success h2{line-height:1.55}
+    form{display:grid;gap:17px}.appointment-picker{display:grid;gap:12px}.picker-step{display:flex;align-items:center;gap:13px;margin-top:3px}.picker-step>span,.details-divider>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3f0e9;color:#8a7047;font-size:12px;font-weight:700}.picker-step>div{display:grid;gap:1px}.picker-step strong{font-size:15px}.picker-step small{color:#898989;font-size:12px}.time-step{margin-top:9px}.picker-trigger{display:flex;align-items:center;gap:13px;width:100%;min-height:55px;padding:0 13px;border:1px solid #dedede;border-radius:7px;background:#fff;color:#222;text-align:start;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}.picker-trigger:hover:not(:disabled){border-color:#b79d70;box-shadow:0 0 0 3px #a77d5014}.picker-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:5px;background:#f3f0e9;color:#8a7047}.picker-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.picker-value{flex:1;font-size:15px;font-weight:600}.picker-value.placeholder{color:#999;font-weight:400}.picker-chevron{color:#8c8c8c;font-size:20px}.picker-disabled{opacity:.55;cursor:not-allowed}.details-divider{display:flex;align-items:center;gap:11px;margin:7px 0 0;padding-top:17px;border-top:1px solid #ececec}.details-divider strong{font-size:14px}
+    .field{display:grid;gap:7px;min-width:0}.field>span{display:flex;align-items:center;gap:7px;color:#333;font-size:14px;font-weight:700}.field>span b{color:#9c574d}.field>span small{margin-inline-start:auto;color:#999;font-size:11px;font-weight:400}input,select{width:100%;height:51px;padding:0 13px;border:1px solid #dedede;border-radius:7px;background:#fcfcfc;color:#252525;font:inherit;font-size:15px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}input::placeholder{color:#aaa}input:focus,select:focus{outline:0;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px #a77d501c}input[aria-invalid=true]{border-color:#a04436}.field-hint{color:#8b857a;font-size:12px}.field-error,.submit-error{color:#a04436;font-size:13px}.submit-error{margin:0;padding:11px 13px;background:#faf2f0;border-inline-start:2px solid #a04436;line-height:1.6}.submit-button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;min-height:55px;margin-top:3px;padding:0 17px;border:1px solid #171717;border-radius:7px;background:#171717;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}.submit-button:hover:not(:disabled){transform:translateY(-2px);background:#343434;border-color:#343434}.submit-button:disabled{opacity:.48;cursor:not-allowed}.submit-button>span:last-child{color:#d6bf96;font-size:19px}.privacy-note{margin:0;color:#898989;font-size:12px;line-height:1.65;text-align:center}
     .dialog-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#11111175;backdrop-filter:blur(4px);animation:fade-in .18s ease}.picker-dialog{width:min(430px,100%);padding:25px;background:#fff;border:1px solid #e7e4dd;border-radius:14px;box-shadow:0 28px 90px #0003;animation:dialog-in .2s ease}.dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.dialog-heading small{color:#947749;font-size:10px;font-weight:700;letter-spacing:.13em}.dialog-heading h3{margin:5px 0 0;font-size:22px}.dialog-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid #e8e8e8;border-radius:50%;background:#fff;color:#555;font-size:23px;line-height:1}.dialog-close:hover{background:#f2f2f2}.calendar-nav{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;margin:23px 0 13px}.calendar-nav strong{text-align:center;font-size:15px}.calendar-nav button{width:36px;height:36px;border:1px solid #e7e7e7;border-radius:6px;background:#fff;color:#252525;font-size:22px}.calendar-nav button:hover:not(:disabled){border-color:var(--gold);color:#8a7047}.calendar-nav button:disabled{opacity:.35;cursor:not-allowed}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekday{display:grid;place-items:center;height:34px;color:#888;font-size:11px;font-weight:700}.calendar-day,.calendar-empty{display:grid;place-items:center;aspect-ratio:1;border:0;border-radius:8px;background:transparent;color:#292929;font:inherit;font-size:14px}.calendar-day:not(:disabled):hover{background:#f2eee6;color:#715a35}.calendar-day.selected{background:#1d1d1d;color:#fff;font-weight:700}.calendar-day:disabled{color:#c7c7c7;cursor:not-allowed}.dialog-hint{margin:18px 0 0;padding-top:14px;border-top:1px solid #ededed;color:#838383;font-size:12px;line-height:1.7}.time-dialog{max-width:390px}.time-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:22px}.time-options button{min-height:43px;border:1px solid #e4e4e4;border-radius:7px;background:#fff;color:#333;font:inherit;font-size:14px}.time-options button:hover{border-color:var(--gold);background:#faf8f3}.time-options button.selected{border-color:#171717;background:#171717;color:#fff}
     .booking-success{display:flex;flex-direction:column;align-items:flex-start;min-height:400px;justify-content:center}.success-icon{display:grid;place-items:center;width:54px;height:54px;margin-bottom:23px;border-radius:50%;background:#f2efe8;color:#8a7047;font-size:25px}.booking-success .eyebrow{margin-bottom:3px}.booking-success>p:not(.eyebrow){max-width:440px}.booking-success>small{margin-top:20px;color:#827b6e;font-size:12px;overflow-wrap:anywhere}.booking-success .submit-button{margin-top:28px}
     @keyframes fade-in{from{opacity:0}to{opacity:1}}@keyframes dialog-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -186,20 +191,41 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   `,
   `.dispute-fields{display:grid;gap:14px;padding:17px;border:1px solid #e8e4dc;border-radius:10px;background:#faf9f6}.dispute-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.dispute-heading strong,.voice-field>div>strong{font-size:14px;color:#25231f}.dispute-heading small{color:#8a8377;font-size:12px}.dispute-question{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:0;padding:0;border:0}.dispute-question legend{width:100%;margin-bottom:7px;color:#48443d;font-size:13px;font-weight:650}.dispute-question label{display:inline-flex;align-items:center;gap:8px;color:#34322e;font-size:14px;cursor:pointer}.dispute-question input{width:16px;height:16px;min-height:0;margin:0;accent-color:#8d7046}.voice-field{display:grid;gap:12px;padding-top:13px;border-top:1px solid #e8e4dc}.voice-field>div:first-child{display:grid;gap:4px}.voice-field>div>small{color:#777168;font-size:12px;line-height:1.6}.record-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;width:max-content;padding:0 15px;border:1px solid #a04436;border-radius:7px;background:#fff;color:#7d3128;font:inherit;font-size:14px;font-weight:650;cursor:pointer}.record-button.is-recording{background:#a04436;color:#fff}.record-dot{width:10px;height:10px;border-radius:50%;background:#a04436}.record-button.is-recording .record-dot{background:#fff;animation:record-pulse 1s infinite alternate}.recording-status{margin:0;color:#9a3b31;font-size:13px}.recording-preview{display:grid;gap:9px}.recording-preview audio{width:100%;height:42px}.remove-recording{justify-self:start;padding:5px 0;border:0;background:none;color:#8a3d33;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}@keyframes record-pulse{to{opacity:.35;transform:scale(.75)}}@media(max-width:450px){.dispute-fields{padding:14px}.record-button{width:100%}}@media(prefers-reduced-motion:reduce){.record-dot{animation:none!important}}
-  `],
+  `,
+    `.booking-page:not(.embedded):not(.form-only){background:#f1eee8}
+    .booking-page:not(.embedded):not(.form-only) .booking-shell{position:relative;isolation:isolate;background:#f1eee8;border-bottom:1px solid #ddd5c7}
+    .booking-page:not(.embedded):not(.form-only) .booking-intro{max-width:720px;padding:clamp(32px,4vw,54px);border:1px solid #39362f;border-radius:16px;background:#1d1c19;box-shadow:0 22px 58px #17161420;color:#fff}
+    .booking-page:not(.embedded):not(.form-only) .booking-intro>.eyebrow{color:#d8bc86}
+    .booking-page:not(.embedded):not(.form-only) .booking-intro h1{color:#fbf8f1}
+    .booking-page:not(.embedded):not(.form-only) .booking-lead{color:#d0ccc4}
+    .booking-page:not(.embedded):not(.form-only) .booking-points{border-top-color:#ffffff26}
+    .booking-page:not(.embedded):not(.form-only) .booking-points>div{border-bottom-color:#ffffff26}
+    .booking-page:not(.embedded):not(.form-only) .booking-points p{color:#e4e0d8}
+    .booking-page:not(.embedded):not(.form-only) .booking-contact{color:#cbc6bc}
+    .booking-page:not(.embedded):not(.form-only) .booking-contact a{color:#e2c68d}
+    .booking-page:not(.embedded):not(.form-only) .booking-watermark{filter:brightness(0) invert(1);opacity:.055}
+    .booking-page:not(.embedded):not(.form-only) .booking-panel{border:1px solid #e1d9cb;border-radius:16px;background:#fffdf8;box-shadow:0 18px 48px #231d1010}
+    .booking-page:not(.embedded):not(.form-only) .service-step-select,.booking-page:not(.embedded):not(.form-only) input,.booking-page:not(.embedded):not(.form-only) select{border-color:#d9d2c6;background:#fff;color:#25231f}
+    .booking-page:not(.embedded):not(.form-only) .selected-service-summary{border-color:#e5ddcf;background:#f7f3eb}
+    .booking-page:not(.embedded):not(.form-only) .details-divider{border-top-color:#e5ded2}
+    @media(max-width:900px){.booking-page:not(.embedded):not(.form-only) .booking-shell{grid-template-columns:1fr;gap:28px;max-width:820px;min-height:0;padding:46px 28px 58px}.booking-page:not(.embedded):not(.form-only) .booking-intro{max-width:none}}
+    @media(max-width:740px){.booking-page:not(.embedded):not(.form-only) .booking-shell{gap:20px;padding:30px 18px 42px}.booking-page:not(.embedded):not(.form-only) .booking-intro{padding:27px 22px;border-radius:12px}.booking-page:not(.embedded):not(.form-only) .booking-panel{padding:24px 19px;border-radius:12px}}
+    @media(max-width:380px){.booking-page:not(.embedded):not(.form-only) .booking-shell{padding-inline:14px}.booking-page:not(.embedded):not(.form-only) .booking-intro{padding:23px 18px}.booking-page:not(.embedded):not(.form-only) .booking-panel{padding:21px 15px}}`
+  ],
 })
 export class ConsultationBookingPageComponent implements OnDestroy {
   @Input() embedded = false;
   @Input() formOnly = false;
   readonly i18n = inject(LanguageService);
   private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
   private readonly api = inject(ApiService);
   private readonly consultations = inject(ConsultationService);
   readonly today = this.localDate(new Date());
   readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
     phone: ['', [Validators.required, Validators.maxLength(30), Validators.pattern(/^[0-9+\-\s()]{6,30}$/)]],
-    service: [''],
+    service: ['', Validators.required],
     hasDispute: ['no', Validators.required],
     disputeType: [''],
     preferredDate: ['', Validators.required],
@@ -207,6 +233,7 @@ export class ConsultationBookingPageComponent implements OnDestroy {
   });
   calendarOpen = false;
   timeOpen = false;
+  serviceStepComplete = false;
   private displayedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   services: PublicServiceOption[] = [];
   loadingServices = true;
@@ -232,6 +259,7 @@ export class ConsultationBookingPageComponent implements OnDestroy {
   });
 
   constructor() {
+    const requestedService = this.route.snapshot.queryParamMap.get('service');
     this.api.get<{ items?: ServiceApiOption[] } | ServiceApiOption[]>('/services').subscribe({
       next: (response) => {
         // Public API versions may return localized strings or bilingual
@@ -243,9 +271,11 @@ export class ConsultationBookingPageComponent implements OnDestroy {
             ? item.title
             : item.title?.[this.i18n.locale()] ?? item.title?.en ?? item.title?.ar ?? '';
           const label = title.trim() || this.catalogTitle(item.slug);
-          return id && label ? [{ _id: id, title: label }] : [];
+          const slug = typeof item.slug === 'string' ? item.slug : item.slug?.en ?? item.slug?.ar ?? item.slug?.zh ?? '';
+          return id && label ? [{ _id: id, title: label, slug }] : [];
         });
         if (!this.services.length) this.services = this.catalogFallbackServices();
+        this.preselectRequestedService(requestedService);
         this.loadingServices = false;
         this.serviceLoadError = false;
         if (this.serviceLoadError) this.serviceLoadMessage = this.ar
@@ -254,16 +284,24 @@ export class ConsultationBookingPageComponent implements OnDestroy {
       },
       error: () => {
         this.services = this.catalogFallbackServices();
+        this.preselectRequestedService(requestedService);
         this.loadingServices = false;
         this.serviceLoadError = false;
       },
     });
   }
 
+  private preselectRequestedService(slug: string | null): void {
+    if (!slug) return;
+    const selected = this.services.find((service) => service.slug === slug || service._id === slug);
+    if (selected) this.form.controls.service.setValue(selected._id);
+  }
+
   private catalogFallbackServices(): PublicServiceOption[] {
     return SERVICE_OFFERINGS.map((offering) => ({
       _id: offering.id,
       title: this.ar ? offering.ar : offering.en,
+      slug: offering.id,
     }));
   }
 
@@ -274,6 +312,9 @@ export class ConsultationBookingPageComponent implements OnDestroy {
   }
 
   get ar(): boolean { return this.i18n.locale() === 'ar'; }
+  get selectedServiceTitle(): string { return this.services.find((service) => service._id === this.form.controls.service.value)?.title ?? ''; }
+  selectService(id: string): void { this.form.controls.service.setValue(id); }
+  continueToForm(): void { if (this.form.controls.service.value) this.serviceStepComplete = true; }
   get monthLabel(): string { return new Intl.DateTimeFormat(this.i18n.locale() === 'ar' ? 'ar' : this.i18n.locale() === 'zh' ? 'zh-CN' : 'en', { month: 'long', year: 'numeric' }).format(this.displayedMonth); }
   get weekdayLabels(): string[] {
     const base = new Date(2026, 7, 2);
@@ -459,6 +500,7 @@ export class ConsultationBookingPageComponent implements OnDestroy {
   }
   startAnother(): void {
     this.submitted = false;
+    this.serviceStepComplete = false;
     this.audioUploadFailed = false;
     this.confirmationNumber = '';
     this.form.reset({ name: '', phone: '', service: '', hasDispute: 'no', disputeType: '', preferredDate: '', preferredTime: '' });

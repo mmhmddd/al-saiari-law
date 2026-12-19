@@ -1,0 +1,194 @@
+.resource-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+  gap: 20px;
+  padding: 4px 0 8px;
+}
+
+/* Keep the rich-text cursor and alignment in the direction of the text being typed. */
+.cms-rich-editor {
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+
+.resource-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line, #e7e5df);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  box-shadow: 0 5px 18px #1d2a2410;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px #1d2a2418;
+}
+
+.resource-card-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #f0eee8;
+}
+
+.resource-card-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resource-image-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: radial-gradient(circle at 80% 20%, #d9c49c, transparent 42%), linear-gradient(135deg, #273d36, #152620);
+  color: #ead7ae;
+}
+
+.resource-image-placeholder span {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid #ead7ae88;
+  border-radius: 50%;
+  font-size: 26px;
+}
+
+.resource-card-status {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  padding: 5px 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px #0002;
+}
+
+.resource-card-content {
+  display: flex;
+  min-height: 220px;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.resource-card-meta {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted, #727873);
+  font-size: 12px;
+}
+
+.resource-card-meta > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-card-content h2 {
+  display: -webkit-box;
+  min-height: 52px;
+  margin: 10px 0 6px;
+  overflow: hidden;
+  color: var(--ink, #202820);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.resource-card-content p {
+  display: -webkit-box;
+  min-height: 60px;
+  margin: 0 0 18px;
+  overflow: hidden;
+  color: var(--muted, #68716b);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.resource-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, #e7e5df);
+}
+
+.resource-action {
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--line, #e1dfd8);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #27342d);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.resource-action:hover:not(:disabled) {
+  border-color: #bd9a5d;
+  background: #f8f4eb;
+}
+
+.resource-action:focus-visible {
+  outline: 3px solid #bd9a5d66;
+  outline-offset: 2px;
+}
+
+.resource-action:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+.resource-action-view,
+.resource-action-edit {
+  border-color: #d8c49d;
+  color: #705729;
+}
+
+.resource-action-delete {
+  border-color: #eed0cc;
+  color: #9a4038;
+}
+
+.resource-action-delete:hover:not(:disabled) {
+  border-color: #d99a92;
+  background: #fff1ef;
+}
+
+@media (max-width: 600px) {
+  .resource-card-grid { grid-template-columns: 1fr; gap: 14px; }
+  .resource-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+  .resource-card-image { height: 100%; min-height: 205px; }
+  .resource-card-content { min-height: 0; padding: 13px; }
+  .resource-card-content h2 { min-height: 0; font-size: 16px; }
+  .resource-card-content p { min-height: 0; margin-bottom: 12px; }
+  .resource-card-status { top: 8px; inset-inline-start: 7px; padding: 4px 7px; font-size: 10px; }
+  .resource-card-meta time { display: none; }
+  .resource-card-actions { gap: 6px; padding-top: 10px; }
+  .resource-action { min-height: 35px; padding: 6px; font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+  .resource-card { grid-template-columns: 88px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resource-card, .resource-action { transition: none; }
+}

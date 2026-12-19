@@ -24,6 +24,7 @@ adminRouter.get('/', articleController.getAdminArticles);
 adminRouter.post('/', uploadSingleImage('featuredImage'), createArticleValidator, validate, articleController.createArticle);
 adminRouter.post('/upload-content-image', uploadSingleImage('image'), articleController.uploadContentImage);
 adminRouter.get('/:id', idParamValidator, validate, articleController.getAdminArticleById);
+adminRouter.put('/:id/image', uploadSingleImage('image'), idParamValidator, validate, articleController.updateFeaturedImage);
 adminRouter.put('/:id', uploadSingleImage('featuredImage'), updateArticleValidator, validate, articleController.updateArticle);
 adminRouter.delete('/:id', idParamValidator, validate, articleController.deleteArticle);
 adminRouter.patch('/:id/status', statusValidator, validate, articleController.updateArticleStatus);

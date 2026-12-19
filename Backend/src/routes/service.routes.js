@@ -27,6 +27,7 @@ adminRouter.post('/', uploadSingleImage('image'), createServiceValidator, valida
 // Reorder must be declared before /:id routes to avoid "reorder" being parsed as an id
 adminRouter.patch('/reorder', reorderValidator, validate, serviceController.reorderServices);
 adminRouter.get('/:id', idParamValidator, validate, serviceController.getAdminServiceById);
+adminRouter.put('/:id/image', uploadSingleImage('image'), idParamValidator, validate, serviceController.updateServiceImage);
 adminRouter.put('/:id', uploadSingleImage('image'), updateServiceValidator, validate, serviceController.updateService);
 adminRouter.delete('/:id', idParamValidator, validate, serviceController.deleteService);
 adminRouter.patch('/:id/status', statusValidator, validate, serviceController.updateServiceStatus);

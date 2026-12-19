@@ -25,7 +25,7 @@ export class SeoService {
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ name: 'robots', content: isPrivate ? 'noindex, nofollow' : 'index, follow, max-image-preview:large' });
-    this.meta.updateTag({ property: 'og:site_name', content: 'شركة السياري للمحاماة | Al Saiari Law Firm' });
+    this.meta.updateTag({ property: 'og:site_name', content: 'Tadeed Law' });
     this.meta.updateTag({ property: 'og:locale', content: this.doc.documentElement.lang === 'en' ? 'en_US' : 'ar_SA' });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
@@ -65,23 +65,23 @@ export class SeoService {
     const isHome = new RegExp(`^/${locale}/?$`).test(path);
     const page = path.replace(new RegExp(`^/${locale}/?`), '').split('/')[0];
     const pages: Record<string, { title: string; description: string; keywords: string[] }> = locale === 'ar' ? {
-      home: { title: 'شركة السياري للمحاماة والاستشارات القانونية | السعودية', description: 'خدمات قانونية للأفراد والمنشآت في المملكة العربية السعودية. مشورة عملية في العقود، تأسيس الشركات، التقاضي والملكية الفكرية.', keywords: ['محاماة السعودية', 'استشارات قانونية', 'محامي شركات', 'العقود التجارية'] },
-      about: { title: 'من نحن | شركة السياري للمحاماة والاستشارات القانونية', description: 'تعرف على شركة السياري للمحاماة، وفريقها ونهجها في تقديم المشورة القانونية للأفراد وقطاع الأعمال في السعودية.', keywords: ['شركة محاماة سعودية', 'مكتب محاماة', 'استشارات قانونية السعودية'] },
-      services: { title: 'الخدمات القانونية | شركة السياري للمحاماة', description: 'استكشف خدمات السياري القانونية في التقاضي، العقود التجارية، تأسيس الشركات، الاستثمار، الامتياز التجاري والملكية الفكرية.', keywords: ['خدمات قانونية السعودية', 'تقاضي', 'عقود تجارية', 'تأسيس شركات'] },
-      articles: { title: 'المقالات والرؤى القانونية | شركة السياري للمحاماة', description: 'اقرأ مقالات قانونية عملية للأفراد والمنشآت حول الأعمال والأنظمة في المملكة العربية السعودية.', keywords: ['مقالات قانونية', 'القانون السعودي', 'قانون الأعمال'] },
-      consultation: { title: 'حجز استشارة قانونية | شركة السياري للمحاماة', description: 'اطلب استشارة قانونية خاصة من شركة السياري. شارك بياناتك والوقت المناسب وسيتواصل معك الفريق لتأكيد الموعد.', keywords: ['حجز استشارة قانونية', 'استشارات قانونية السعودية'] },
-      contact: { title: 'تواصل معنا | شركة السياري للمحاماة والاستشارات', description: 'تواصل مع شركة السياري للمحاماة والاستشارات القانونية في المملكة العربية السعودية للاستفسارات والمواعيد.', keywords: ['التواصل مع محامي', 'شركة السياري للمحاماة'] },
+      home: { title: 'Tadeed Law | السعودية', description: 'خدمات قانونية للأفراد والمنشآت في المملكة العربية السعودية. مشورة عملية في العقود، تأسيس الشركات، التقاضي والملكية الفكرية.', keywords: ['محاماة السعودية', 'استشارات قانونية', 'محامي شركات', 'العقود التجارية'] },
+      about: { title: 'من نحن | Tadeed Law', description: 'تعرف على Tadeed Law، وفريقها ونهجها في تقديم المشورة القانونية للأفراد وقطاع الأعمال في السعودية.', keywords: ['شركة محاماة سعودية', 'مكتب محاماة', 'استشارات قانونية السعودية'] },
+      services: { title: 'الخدمات القانونية | Tadeed Law', description: 'استكشف خدمات Tadeed Law القانونية في التقاضي، العقود التجارية، تأسيس الشركات، الاستثمار، الامتياز التجاري والملكية الفكرية.', keywords: ['خدمات قانونية السعودية', 'تقاضي', 'عقود تجارية', 'تأسيس شركات'] },
+      articles: { title: 'المقالات والرؤى القانونية | Tadeed Law', description: 'اقرأ مقالات قانونية عملية للأفراد والمنشآت حول الأعمال والأنظمة في المملكة العربية السعودية.', keywords: ['مقالات قانونية', 'القانون السعودي', 'قانون الأعمال'] },
+      consultation: { title: 'حجز استشارة قانونية | Tadeed Law', description: 'اطلب استشارة قانونية خاصة من Tadeed Law. شارك بياناتك والوقت المناسب وسيتواصل معك الفريق لتأكيد الموعد.', keywords: ['حجز استشارة قانونية', 'استشارات قانونية السعودية'] },
+      contact: { title: 'تواصل معنا | Tadeed Law', description: 'تواصل مع Tadeed Law في المملكة العربية السعودية للاستفسارات والمواعيد.', keywords: ['التواصل مع محامي', 'Tadeed Law'] },
     } : {
-      home: { title: 'Al Saiari Law Firm | Legal Counsel in Saudi Arabia', description: 'Legal services for individuals and businesses in Saudi Arabia, with practical counsel on contracts, company formation, disputes and intellectual property.', keywords: ['Saudi law firm', 'legal counsel Saudi Arabia', 'commercial contracts', 'company formation'] },
-      about: { title: 'About Us | Al Saiari Law Firm', description: 'Meet Al Saiari Law Firm and learn about our approach to practical legal counsel for individuals and businesses in Saudi Arabia.', keywords: ['Saudi law firm', 'Al Saiari Law Firm', 'legal counsel'] },
-      services: { title: 'Legal Services in Saudi Arabia | Al Saiari Law Firm', description: 'Explore legal services for litigation, commercial contracts, company formation, investment, franchising and intellectual property.', keywords: ['legal services Saudi Arabia', 'commercial law', 'litigation', 'company formation'] },
-      articles: { title: 'Legal Articles & Insights | Al Saiari Law Firm', description: 'Read practical legal insights for individuals and businesses on commercial matters and Saudi law.', keywords: ['Saudi legal articles', 'business law insights', 'Saudi commercial law'] },
-      consultation: { title: 'Book a Legal Consultation | Al Saiari Law Firm', description: 'Request a private legal consultation with Al Saiari Law Firm. Share your details and preferred time for our team to confirm.', keywords: ['book legal consultation Saudi Arabia', 'legal advice'] },
-      contact: { title: 'Contact Al Saiari Law Firm | Saudi Arabia', description: 'Contact Al Saiari Law Firm in Saudi Arabia for legal enquiries, office details and consultation appointments.', keywords: ['contact Saudi law firm', 'Al Saiari Law Firm contact'] },
+      home: { title: 'Tadeed Law | Legal Counsel in Saudi Arabia', description: 'Legal services for individuals and businesses in Saudi Arabia, with practical counsel on contracts, company formation, disputes and intellectual property.', keywords: ['Saudi law firm', 'legal counsel Saudi Arabia', 'commercial contracts', 'company formation'] },
+      about: { title: 'About Us | Tadeed Law', description: 'Meet Tadeed Law and learn about our approach to practical legal counsel for individuals and businesses in Saudi Arabia.', keywords: ['Saudi law firm', 'Tadeed Law', 'legal counsel'] },
+      services: { title: 'Legal Services in Saudi Arabia | Tadeed Law', description: 'Explore legal services for litigation, commercial contracts, company formation, investment, franchising and intellectual property.', keywords: ['legal services Saudi Arabia', 'commercial law', 'litigation', 'company formation'] },
+      articles: { title: 'Legal Articles & Insights | Tadeed Law', description: 'Read practical legal insights for individuals and businesses on commercial matters and Saudi law.', keywords: ['Saudi legal articles', 'business law insights', 'Saudi commercial law'] },
+      consultation: { title: 'Book a Legal Consultation | Tadeed Law', description: 'Request a private legal consultation with Tadeed Law. Share your details and preferred time for our team to confirm.', keywords: ['book legal consultation Saudi Arabia', 'legal advice'] },
+      contact: { title: 'Contact Tadeed Law | Saudi Arabia', description: 'Contact Tadeed Law in Saudi Arabia for legal enquiries, office details and consultation appointments.', keywords: ['contact Saudi law firm', 'Tadeed Law contact'] },
     };
     const current = isPrivate
-      ? (locale === 'ar' ? { title: 'بوابة العملاء | شركة السياري للمحاماة', description: 'بوابة آمنة لإدارة الحساب والخدمات.' } : { title: 'Client Portal | Al Saiari Law Firm', description: 'Secure account and service management portal.' })
-      : (pages[page] || (locale === 'ar' ? { title: 'الخدمات القانونية | شركة السياري للمحاماة', description: 'خدمات قانونية للأفراد والمنشآت في المملكة العربية السعودية.' } : { title: 'Legal Services | Al Saiari Law Firm', description: 'Legal services for individuals and businesses in Saudi Arabia.' }));
+      ? (locale === 'ar' ? { title: 'بوابة العملاء | Tadeed Law', description: 'بوابة آمنة لإدارة الحساب والخدمات.' } : { title: 'Client Portal | Tadeed Law', description: 'Secure account and service management portal.' })
+      : (pages[page] || (locale === 'ar' ? { title: 'الخدمات القانونية | Tadeed Law', description: 'خدمات قانونية للأفراد والمنشآت في المملكة العربية السعودية.' } : { title: 'Legal Services | Tadeed Law', description: 'Legal services for individuals and businesses in Saudi Arabia.' }));
 
     this.doc.documentElement.lang = locale;
     this.doc.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
@@ -97,7 +97,7 @@ export class SeoService {
       this.meta.removeTag('name="keywords"');
     }
     this.meta.updateTag({ property: 'og:locale', content: locale === 'ar' ? 'ar_SA' : locale === 'zh' ? 'zh_CN' : 'en_US' });
-    this.meta.updateTag({ property: 'og:site_name', content: 'شركة السياري للمحاماة | Al Saiari Law Firm' });
+    this.meta.updateTag({ property: 'og:site_name', content: 'Tadeed Law' });
     this.meta.updateTag({ property: 'og:title', content: pageTitle });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
@@ -124,10 +124,10 @@ export class SeoService {
       this.structuredData.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'LegalService',
-        name: 'Al Saiari Law Firm',
-        alternateName: 'مكتب الساعي للمحاماة والاستشارات القانونية',
+        name: 'Tadeed Law',
+        alternateName: 'Tadeed Law',
         url: new URL(`/${locale}`, environment.publicSiteUrl).toString(),
-        logo: new URL('/assets/brand/al-saiari-logo.png', environment.publicSiteUrl).toString(),
+        logo: new URL('/assets/brand/tadeed-law-logo.png', environment.publicSiteUrl).toString(),
         image: new URL('/assets/brand/social-cover.jpg', environment.publicSiteUrl).toString(),
         description,
         availableLanguage: ['Arabic', 'English'],

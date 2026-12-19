@@ -1,5 +1,5 @@
 {
-  "name": "al-saiari-law-frontend",
+  "name": "tadeed-law-frontend",
   "version": "1.0.0",
   "private": true,
   "scripts": { "start": "ng serve", "build": "ng build", "watch": "ng build --watch --configuration development" },

@@ -114,7 +114,7 @@ exports.createArticle = catchAsync(async (req, res) => {
 
   let featuredImage = { url: null, publicId: null };
   if (req.file) {
-    featuredImage = await cloudinaryService.uploadImage(req.file.buffer, { folder: 'al-saiari-law/articles' });
+    featuredImage = await cloudinaryService.uploadImage(req.file.buffer, { folder: 'tadeed-law/articles' });
   }
 
   const finalStatus = status || 'draft';
@@ -231,7 +231,7 @@ exports.updateArticle = catchAsync(async (req, res, next) => {
 
   if (req.file) {
     const newImage = await cloudinaryService.replaceImage(req.file.buffer, article.featuredImage?.publicId, {
-      folder: 'al-saiari-law/articles',
+      folder: 'tadeed-law/articles',
     });
     article.featuredImage = newImage;
   }
@@ -239,6 +239,21 @@ exports.updateArticle = catchAsync(async (req, res, next) => {
   await article.save();
 
   return success(res, { message: 'Article updated successfully', data: { article } });
+});
+
+/**
+ * PUT /api/admin/articles/:id/image
+ * Replaces only the featured image without validating unrelated article fields.
+ */
+exports.updateFeaturedImage = catchAsync(async (req, res, next) => {
+  if (!req.file) return next(new AppError('Please choose an image to upload.', 400));
+  const article = await Article.findById(req.params.id);
+  if (!article) return next(new AppError('Article not found.', 404));
+  article.featuredImage = await cloudinaryService.replaceImage(req.file.buffer, article.featuredImage?.publicId, {
+    folder: 'tadeed-law/articles',
+  });
+  await article.save();
+  return success(res, { message: 'Article image updated successfully', data: { article } });
 });
 
 /**
@@ -287,7 +302,7 @@ exports.uploadContentImage = catchAsync(async (req, res, next) => {
   if (!req.file) return next(new AppError('No image file provided.', 400));
 
   const uploaded = await cloudinaryService.uploadImage(req.file.buffer, {
-    folder: 'al-saiari-law/articles/content',
+    folder: 'tadeed-law/articles/content',
   });
 
   return success(res, {

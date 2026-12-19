@@ -11,8 +11,8 @@ const SINGLETON_FILTER = { singletonKey: 'site_settings' };
 // when the singleton is first created or still contains blank defaults.
 const PUBLIC_SITE_DEFAULTS = {
   siteName: {
-    en: 'ALSAIARI LAW FIRM',
-    ar: 'شركة السياري للمحاماة والاستشارات القانونية',
+    en: 'TADEED LAW',
+    ar: 'Tadeed Law',
   },
   contact: {
     address: {
@@ -24,8 +24,8 @@ const PUBLIC_SITE_DEFAULTS = {
   },
   seo: {
     defaultTitle: {
-      en: 'Al Saiari Law Firm | Saudi Arabia',
-      ar: 'شركة السياري للمحاماة والاستشارات القانونية | السعودية',
+      en: 'Tadeed Law | Saudi Arabia',
+      ar: 'Tadeed Law | السعودية',
     },
     defaultDescription: {
       en: 'Legal services for individuals and businesses in Saudi Arabia, delivered with practical insight and professional care.',
@@ -142,7 +142,7 @@ exports.updateSettings = catchAsync(async (req, res) => {
 
   if (req.file) {
     const newLogo = await cloudinaryService.replaceImage(req.file.buffer, settings.logo?.publicId, {
-      folder: 'al-saiari-law/settings',
+      folder: 'tadeed-law/settings',
     });
     settings.logo = newLogo;
   }

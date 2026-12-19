@@ -30,13 +30,6 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
 
       <section appScrollReveal class="about section-grid" id="about">
         <div class="about-copy">
-          <p class="eyebrow">
-            {{
-              ar
-                ? "شركة السياري محامون ومستشارون"
-                : "AL SAIARI LAWYERS & LEGAL CONSULTANTS"
-            }}
-          </p>
           <h2>
             {{
               ar
@@ -57,7 +50,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
           >
         </div>
         <div class="about-aside">
-          <div class="seal" aria-hidden="true"><img src="assets/consultation-logo-watermark.png" alt="" /><i></i></div>
+          <div class="seal" aria-hidden="true"><img src="assets/brand/tadeed-law-logo.png" alt="" /><i></i></div>
           <p>
             {{
               ar
@@ -65,26 +58,14 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
                 : "Measured legal thinking. A relationship built on trust."
             }}
           </p>
-          <small>AL SAIARI LAW FIRM</small>
+          <small>TADEED LAW</small>
         </div>
         <figure class="about-photo">
           <img
-            src="assets/brand/office.png"
-            [alt]="
-              ar
-                ? 'مكتب شركة السياري للمحاماة والاستشارات القانونية'
-                : 'Al Saiari Law office'
-            "
+            src="assets/brand/about-saudi-law.jpg"
+            [alt]="ar ? '\u0645\u062D\u0627\u0645 \u0633\u0639\u0648\u062F\u064A \u0628\u0627\u0644\u0632\u064A \u0627\u0644\u062A\u0642\u0644\u064A\u062F\u064A \u0641\u064A \u0645\u0643\u062A\u0628\u0647' : 'Saudi professional in traditional dress at an office desk'"
             loading="lazy"
           />
-          <div class="about-photo-brand">
-            <img src="assets/brand/al-saiari-logo-transparent.png" alt="شركة السياري للمحاماة ALSAIARI LAW FIRM" />
-          </div>
-          <figcaption>
-            <a href="/assets/profile/al-saiari-profile.pdf" download="al-saiari-profile.pdf"
-              >{{ ar ? "تحميل الملف التعريفي" : "Download firm profile" }}<span aria-hidden="true">↓</span></a
-            >
-          </figcaption>
         </figure>
       </section>
 
@@ -354,7 +335,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         --black: #141414;
         --paper: #f7f6f3;
         --white: #fff;
-        --brass: #ad8c59;
+        --brass: #a77d50;
         --soft: #dedbd4;
         --serif: "Times New Roman", Georgia, serif;
         color: var(--black);
@@ -472,7 +453,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .is-ar .approach h2,
       .is-ar .body-copy {
         max-width: 560px;
-        color: #white;
+        color: #fff;
         font-size: 32px;
         line-height: 1.95;
         margin: 27px 0;
@@ -517,7 +498,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         inset: -7px;
         border-color: #d7d2c8;
       }
-      .seal img { width: 58px; height: 58px; object-fit: contain; filter: brightness(0) saturate(100%) sepia(35%) saturate(700%) hue-rotate(5deg) brightness(82%); }
+      .seal img { width: 78px; height: 52px; padding: 6px; border-radius: 4px; background: #fff; object-fit: contain; filter: none; box-shadow: 0 4px 14px #17161420; }
       .seal i {
         position: absolute;
         width: 5px;
@@ -1019,15 +1000,15 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         padding: 12px 14px;
         background: #fff;
         border: 1px solid #dfe4df;
-        color: #172823;
+        color: #292929;
         border-radius: 8px;
         color-scheme: light;
         transition: border-color .2s ease, box-shadow .2s ease;
       }
       .consultation-form input:focus {
         outline: none;
-        border-color: #aa8e5d;
-        box-shadow: 0 0 0 4px #aa8e5d20;
+        border-color: #a77d50;
+        box-shadow: 0 0 0 4px #a77d5020;
       }
       .consultation-form input::placeholder {
         color: #939b95;
@@ -1107,7 +1088,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         bottom: 22px;
         inset-inline: 0;
         height: 1px;
-        background: #ad8c59;
+        background: #a77d50;
         transform: scaleX(0);
         transform-origin: center;
         transition: transform 0.22s ease;
@@ -1349,7 +1330,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         width: 100%;
         height: auto;
         object-fit: contain;
-        filter: brightness(0) invert(1);
+        filter: none;
       }
       .about-photo:hover > img {
         transform: scale(1.04);
@@ -1373,7 +1354,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         min-height: 58px;
         padding: 14px 24px;
         border-radius: 999px;
-        border: 1px solid #b8955d;
+        border: 1px solid #a77d50;
         background: #1c1a16;
         color: white;
         font-size: 18px;
@@ -2049,7 +2030,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .home-partners-section{padding:clamp(42px,5vw,68px) clamp(20px,7.7vw,116px) 20px;background:#fff}
       .home-partners-copy{max-width:780px;margin:0 auto 18px;text-align:center}
       .home-partners-copy .eyebrow{margin:0 0 9px;color:#967648;font-size:12px;font-weight:700;letter-spacing:.15em}
-      .home-partners-copy h2{margin:0 0 8px;color:#172823;font-size:clamp(34px,4.5vw,54px);font-weight:700;line-height:1.3}
+      .home-partners-copy h2{margin:0 0 8px;color:#292929;font-size:clamp(34px,4.5vw,54px);font-weight:700;line-height:1.3}
       .home-partners-copy>p:not(.eyebrow){margin:0 auto;color:#6d6a63;font-size:clamp(16px,1.6vw,20px);line-height:1.8}
       .home-partners-copy>span{display:inline-flex;align-items:center;gap:10px;margin-top:10px;color:#8c7248;font-size:13px;font-weight:700}
       .home-partners-copy>span:before{content:'';width:26px;height:1px;background:#b0905d}
@@ -2066,7 +2047,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     `,
     `
       .site .featured-service{border:1px solid #c6a66b66;border-radius:14px;background:#fff;color:#1c1a16;box-shadow:0 8px 24px #1716140a;transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
-      .site .featured-service:hover{transform:translateY(-4px);border-color:#ad8c59;background:#fff;box-shadow:0 18px 38px #17161418}
+      .site .featured-service:hover{transform:translateY(-4px);border-color:#a77d50;background:#fff;box-shadow:0 18px 38px #17161418}
       .site .featured-service .feature-copy{background:#fff}
       .site .featured-service .feature-copy>span{color:#987646}
       .site .featured-service .feature-copy h3{color:#1d1b17}
@@ -2077,6 +2058,38 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .site .featured-service .feature-arrow{color:#987646}
       @media(prefers-reduced-motion:reduce){.site .featured-service{transition:none;transform:none}}
     `,
+    `.site .contact-section{position:relative;isolation:isolate;display:grid;justify-items:center;gap:0;padding:clamp(80px,10vw,145px) 22px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#3a3428 0%,#191919 58%);color:#fff;text-align:center}.site .contact-section .section-index,.site .contact-section .eyebrow,.site .contact-section h2,.site .contact-section>p:not(.eyebrow),.site .contact-section .contact-button{position:relative;z-index:1}.site .contact-section .contact-orbit{z-index:-1;inset-inline-start:5%;top:50%;transform:translateY(-50%)}.site .contact-section .contact-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:14px 23px;border-radius:7px;background:#f1eee7;color:#191919}.site .contact-section .contact-button:hover{background:#d6c8ae;transform:translateY(-2px)}@media(max-width:640px){.site .contact-section{padding:62px 20px}.site .contact-section h2{font-size:clamp(34px,9vw,48px)}.site .contact-section .contact-orbit{inset-inline-start:auto;inset-inline-end:-48px;top:auto;bottom:-85px;transform:none;opacity:.65}}
+    .site .about-copy h2,.site.is-ar .about-copy h2{color:#201e1a}
+    .site .about-photo{min-height:0;aspect-ratio:1.5 / 1;border-radius:30px}
+    .site .about-photo:after{background:linear-gradient(180deg,#07111408 5%,#07111412 70%,#07111425 100%)}
+    .site .about-photo img{object-position:center;filter:brightness(.9) saturate(.9)}
+    @media(max-width:620px){.site .about-photo{aspect-ratio:1.3 / 1;border-radius:22px}}`
+    ,`
+      .site .services-section{background:#f0eee9}
+      .site .services-section .section-heading{align-items:flex-end;gap:clamp(24px,5vw,72px);margin-bottom:42px}
+      .site .services-section .section-heading>div{max-width:760px}
+      .site .services-section .section-heading .eyebrow{margin:0 0 14px;color:#987646;font-size:12px;font-weight:700;letter-spacing:.12em}
+      .site .services-section .section-heading h2{max-width:820px;margin:0;color:#1d1b17;font-size:clamp(50px,6vw,78px);font-weight:700;line-height:1.14;letter-spacing:-.035em}
+      .site.is-ar .services-section .section-heading h2{color:#1d1b17;font-size:clamp(44px,5.3vw,68px);line-height:1.4;letter-spacing:0}
+      .site .services-section .section-heading>p{max-width:360px;margin:0 0 6px;color:#5e5a52;font-size:17px;line-height:1.85}
+      .site .services-section .featured-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;border:0}
+      .site .services-section .featured-service{overflow:hidden;border:1px solid #e2dbcf;border-radius:14px;background:#fff;box-shadow:0 10px 28px #1716140c;transform:translateY(0)}
+      .site .services-section .featured-service:hover{transform:translateY(-5px);border-color:#c6a66b;background:#fff;box-shadow:0 18px 38px #17161418}
+      .site .services-section .feature-image{height:clamp(220px,22vw,300px);filter:brightness(.93) saturate(.88)}
+      .site .services-section .featured-service:hover .feature-image{filter:brightness(1) saturate(1)}
+      .site .services-section .feature-copy{display:flex;min-height:280px;flex-direction:column;align-items:flex-start;padding:24px 25px 26px;background:#fff}
+      .site .services-section .feature-copy>span{color:#92713d;font-size:10px;font-weight:700;letter-spacing:.1em}
+      .site .services-section .feature-copy h3{min-height:2.55em;margin:12px 0 10px;color:#1d1b17;font-size:clamp(23px,2.1vw,30px);font-weight:700;line-height:1.35}
+      .site.is-ar .services-section .feature-copy h3{font-size:clamp(22px,2vw,28px);line-height:1.5}
+      .site .services-section .feature-copy p{flex:1;min-height:5.2em;margin:0;color:#625f58;font-size:14px;line-height:1.85}
+      .site .services-section .feature-copy .feature-cta{min-height:42px;margin-top:18px;border-color:#d5c29e;border-radius:7px;background:#f7f3eb;color:#5b4829;font-size:14px}
+      .site .services-section .featured-service:hover .feature-copy .feature-cta{border-color:#c5a56b;background:#c5a56b;color:#211d16}
+      .site .services-section .feature-arrow{display:none}
+      .site .services-section .all-services-link{margin-top:30px;border-radius:7px;background:#1d1b17}
+      @media(max-width:850px){.site .services-section .section-heading{align-items:flex-start;flex-direction:column;gap:18px}.site .services-section .section-heading>p{max-width:600px}.site .services-section .feature-copy{min-height:300px}}
+      @media(max-width:620px){.site .services-section .section-heading h2{font-size:clamp(43px,11vw,58px)}.site.is-ar .services-section .section-heading h2{font-size:clamp(39px,10vw,52px)}.site .services-section .featured-services{grid-template-columns:1fr;gap:17px}.site .services-section .feature-image{height:clamp(205px,64vw,270px)}.site .services-section .feature-copy{min-height:0;padding:21px}.site .services-section .feature-copy h3{min-height:0;font-size:25px}.site .services-section .feature-copy p{min-height:0}.site .services-section .all-services-link{width:100%;justify-content:center}}
+      @media(prefers-reduced-motion:reduce){.site .services-section .featured-service{transition:none}}
+    `
   ],
 })
 export class PublicPageComponent implements AfterViewInit {

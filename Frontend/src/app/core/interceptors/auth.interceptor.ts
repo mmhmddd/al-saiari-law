@@ -7,8 +7,11 @@ import { LanguageService } from '../services/language.service';
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const storage = inject(StorageService); const token = storage.get('token');
   const i18n = inject(LanguageService);
-  const headers = request.headers;
-  return next(request.clone({ headers: token ? headers.set('Authorization', `Bearer ${token}`) : headers }))
+  const publicAuthRequest = /\/auth\/(?:login|register|forgot-password|reset-password)(?:\/|$)/.test(request.url);
+  const headers = token && !publicAuthRequest
+    ? request.headers.set('Authorization', `Bearer ${token}`)
+    : request.headers;
+  return next(request.clone({ headers }))
     .pipe(catchError((error: HttpErrorResponse) => {
       if (error.status === 401 && token) { storage.clear(); inject(Router).navigate(['/ar/login']); }
       const body = error.error && typeof error.error === 'object' ? error.error : {};

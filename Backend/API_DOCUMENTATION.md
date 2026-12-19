@@ -1,4 +1,4 @@
-# API Documentation — Al Saiari Law Firm Backend
+# API Documentation — Tadeed Law Backend
 
 Base URL: `http://localhost:5000` (or your configured `PORT`)
 All endpoints are prefixed with `/api`.
@@ -351,14 +351,14 @@ Returns the singleton settings document, flattened + localized (`siteName`, `con
 Body (all optional, merged per-section):
 ```json
 {
-  "siteName": { "en": "Al Saiari Law Firm", "ar": "مكتب السياري للمحاماة" },
+  "siteName": { "en": "Tadeed Law", "ar": "Tadeed Law" },
   "contact": {
     "address": { "en": "Cairo, Egypt", "ar": "القاهرة، مصر" },
     "phones": [
       { "label": { "en": "Main Office", "ar": "المكتب الرئيسي" }, "number": "+20..." },
       { "label": { "en": "WhatsApp", "ar": "واتساب" }, "number": "+20..." }
     ],
-    "email": "info@alsaiari.com",
+    "email": "info@example.com",
     "whatsapp": "+20..."
   },
   "workingHours": [

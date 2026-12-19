@@ -114,7 +114,7 @@ exports.updateHeroImage = catchAsync(async (req, res, next) => {
   }
 
   const newImage = await cloudinaryService.replaceImage(req.file.buffer, homepage.hero?.image?.publicId, {
-    folder: 'al-saiari-law/homepage',
+    folder: 'tadeed-law/homepage',
   });
   homepage.hero.image = newImage;
   await homepage.save();
@@ -133,7 +133,7 @@ exports.updateAboutImage = catchAsync(async (req, res, next) => {
   }
 
   const newImage = await cloudinaryService.replaceImage(req.file.buffer, homepage.about?.image?.publicId, {
-    folder: 'al-saiari-law/homepage',
+    folder: 'tadeed-law/homepage',
   });
   homepage.about.image = newImage;
   await homepage.save();

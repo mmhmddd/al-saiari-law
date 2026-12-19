@@ -6,6 +6,7 @@ const { generateUniqueSlug } = require('../utils/generateSlug');
 const cloudinaryService = require('../services/cloudinary.service');
 const { localizeDocument } = require('../utils/localization');
 const ensureWebsiteServices = require('../services/website-service-seed.service');
+const { sanitizeArticleHtml } = require('../utils/sanitizeHtml');
 
 /**
  * GET /api/services (public — active only)
@@ -105,14 +106,17 @@ exports.createService = catchAsync(async (req, res) => {
 
   let image = { url: null, publicId: null };
   if (req.file) {
-    image = await cloudinaryService.uploadImage(req.file.buffer, { folder: 'al-saiari-law/services' });
+    image = await cloudinaryService.uploadImage(req.file.buffer, { folder: 'tadeed-law/services' });
   }
 
+  const safeDescription = Object.fromEntries(['en', 'ar', 'zh'].map((language) => [
+    language, sanitizeArticleHtml(description?.[language] || ''),
+  ]));
   const service = await Service.create({
     title,
     slug: { en: slugEn, ar: slugAr, zh: slugZh },
     shortDescription,
-    description,
+    description: safeDescription,
     image,
     icon,
     order,
@@ -154,9 +158,9 @@ exports.updateService = catchAsync(async (req, res, next) => {
     if (shortDescription.zh !== undefined) service.shortDescription.zh = shortDescription.zh;
   }
   if (description) {
-    if (description.en !== undefined) service.description.en = description.en;
-    if (description.ar !== undefined) service.description.ar = description.ar;
-    if (description.zh !== undefined) service.description.zh = description.zh;
+    if (description.en !== undefined) service.description.en = sanitizeArticleHtml(description.en);
+    if (description.ar !== undefined) service.description.ar = sanitizeArticleHtml(description.ar);
+    if (description.zh !== undefined) service.description.zh = sanitizeArticleHtml(description.zh);
   }
   if (icon !== undefined) service.icon = icon;
   if (order !== undefined) service.order = order;
@@ -176,7 +180,7 @@ exports.updateService = catchAsync(async (req, res, next) => {
 
   if (req.file) {
     const newImage = await cloudinaryService.replaceImage(req.file.buffer, service.image?.publicId, {
-      folder: 'al-saiari-law/services',
+      folder: 'tadeed-law/services',
     });
     service.image = newImage;
   }
@@ -184,6 +188,21 @@ exports.updateService = catchAsync(async (req, res, next) => {
   await service.save();
 
   return success(res, { message: 'Service updated successfully', data: { service } });
+});
+
+/**
+ * PUT /api/admin/services/:id/image
+ * Replaces only the service image without validating unrelated service fields.
+ */
+exports.updateServiceImage = catchAsync(async (req, res, next) => {
+  if (!req.file) return next(new AppError('Please choose an image to upload.', 400));
+  const service = await Service.findById(req.params.id);
+  if (!service) return next(new AppError('Service not found.', 404));
+  service.image = await cloudinaryService.replaceImage(req.file.buffer, service.image?.publicId, {
+    folder: 'tadeed-law/services',
+  });
+  await service.save();
+  return success(res, { message: 'Service image updated successfully', data: { service } });
 });
 
 /**
