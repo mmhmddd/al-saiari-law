@@ -18,7 +18,7 @@ interface PublicSiteSettings {
       <div class="footer-main">
         <div class="footer-brand-block">
           <a class="footer-brand" [routerLink]="['/', i18n.locale()]" [attr.aria-label]="ar ? 'العودة إلى الصفحة الرئيسية' : 'Tadeed Law home'">
-            <img src="/assets/brand/tadeed-law-logo-light.png" alt="Tadeed Law" />
+            <img src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" />
           </a>
           <p>{{ ar ? 'رأي قانوني واضح، وتمثيل مهني يضع احتياجاتك أولاً.' : 'Clear legal counsel and considered representation, shaped around your needs.' }}</p>
           <span class="footer-location">{{ settings?.contact?.address || (ar ? 'الرياض · المملكة العربية السعودية' : 'Riyadh · Kingdom of Saudi Arabia') }}</span>
@@ -81,20 +81,72 @@ interface PublicSiteSettings {
 
       <div class="footer-bottom">
         <small>© {{ year }} TADEED LAW. {{ ar ? 'جميع الحقوق محفوظة.' : 'All rights reserved.' }}</small>
-        <span>{{ ar ? 'المحتوى المنشور لأغراض التوعية العامة ولا يُعد استشارة قانونية.' : 'Website information is general and does not constitute legal advice.' }}</span>
+        <span class="footer-note">{{ ar ? 'المحتوى المنشور لأغراض التوعية العامة ولا يُعد استشارة قانونية.' : 'Website information is general and does not constitute legal advice.' }}</span>
+        <a class="footer-login" [routerLink]="['/', i18n.locale(), 'login']">{{ ar ? 'تسجيل الدخول' : 'Log in' }}</a>
       </div>
     </footer>
   `,
   styles: [`
-    :host{display:block}.site-footer{position:relative;overflow:hidden;padding:clamp(52px,6vw,82px) clamp(24px,8vw,120px) 0;border-top:1px solid #a77d5066;background:radial-gradient(ellipse at 12% 0%,#302719 0%,#1b1915 32%,#141310 72%);color:#f0eee8}.footer-main{display:grid;grid-template-columns:minmax(240px,1.35fr) minmax(150px,.7fr) minmax(230px,.95fr);gap:clamp(35px,7vw,100px);max-width:1440px;margin:0 auto;padding-bottom:48px}.footer-brand{display:inline-flex;align-items:center}.footer-brand img{display:block;width:230px;height:92px;object-fit:contain;filter:none;opacity:1}.footer-brand-block>p{max-width:390px;margin:18px 0 16px;color:#d0cdc5;font-size:16px;line-height:1.9}.footer-location{color:#c0bbb0;font-size:14px;line-height:1.7}.footer-links,.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:13px}.site-footer h2{margin:7px 0 11px;color:#fff;font-family:inherit;font-size:19px;font-weight:700;line-height:1.5}.footer-links>a,.footer-contact-link,.footer-consultation,.footer-phone,.footer-email{color:#dedbd4;font-size:15px;text-decoration:none;transition:color .2s ease,transform .2s ease}.footer-links>a:hover,.footer-contact-link:hover,.footer-consultation:hover,.footer-phone:hover,.footer-email:hover{color:#f0d39d}.footer-socials>a.whatsapp-social{border-color:#25d36688;background:#25d366;color:#102416}.footer-socials>a.whatsapp-social svg{width:22px;height:22px}.footer-socials>a.whatsapp-social:hover{border-color:#39e078;background:#39e078;color:#102416}.footer-socials>a{box-shadow:0 5px 16px #0002}.footer-brand{filter:drop-shadow(0 3px 14px #fff2)}.footer-contact-link{display:flex;align-items:center;gap:14px;width:100%;max-width:340px;min-height:72px;padding:12px 14px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;transition:border-color .2s ease,background .2s ease,transform .2s ease}.footer-contact-link:hover{transform:translateY(-2px);border-color:#25d36688;background:#25d3660d}.contact-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #a77d506e;border-radius:50%;color:#d8be8f}.contact-icon svg{display:block;width:23px;height:23px;fill:currentColor}.whatsapp-contact-icon{border-color:#25d36666;background:#25d36618;color:#25d366}.footer-contact-link span:last-child{display:grid;gap:5px;min-width:0}.footer-contact-link small{color:#c4bdaF;font-size:13px}.footer-contact-link strong{display:block;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:400;line-height:1.5;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:normal;white-space:nowrap}.footer-phone{font-family:Arial,Helvetica,sans-serif!important;font-weight:400!important;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;letter-spacing:normal}.footer-hours{display:grid;gap:8px;margin-top:5px;color:#c3beb4;font-size:13px}.footer-hours>strong{color:#f5f2eb;font-size:14px}.footer-hours>span{display:flex;gap:13px}.footer-hours b{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}.footer-hours b{color:#eee9dd;font-weight:600}.footer-consultation{display:inline-flex;align-items:center;gap:18px;margin-top:4px;padding-bottom:5px;border-bottom:1px solid #a77d50}.footer-consultation span{color:#d8be8f}.footer-socials{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px;color:#d0ccc3;font-size:14px}.footer-socials a{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff48;border-radius:50%;color:#f4f0e7;font:700 9px Arial,sans-serif;text-decoration:none;transition:background .2s ease,border-color .2s ease}.footer-socials a:hover{background:#a77d50;border-color:#a77d50}.footer-socials a svg{display:block;width:20px;height:20px;fill:currentColor}.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;max-width:1440px;margin:0 auto;padding:22px 0;border-top:1px solid #ffffff24;color:#bbb6ac}.footer-bottom small,.footer-bottom>span{font-size:13px;line-height:1.8}.footer-bottom small{letter-spacing:.04em}
-    @media(max-width:800px){.footer-main{grid-template-columns:1fr 1fr;gap:38px}.footer-brand-block{grid-column:1/-1}.footer-brand-block>p{max-width:500px}.footer-contact{grid-column:2;grid-row:2}.footer-links{grid-column:1;grid-row:2}}
-    @media(max-width:560px){.site-footer{padding:40px 22px 0}.footer-main{grid-template-columns:1fr;gap:30px;padding-bottom:34px}.footer-brand-block,.footer-links,.footer-contact{grid-column:1;grid-row:auto}.site-footer .footer-brand img{width:min(220px,72vw);height:82px}.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}.footer-links h2{grid-column:1/-1}.footer-links>a{font-size:14px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:8px;padding:16px 0}}
-    @media(max-width:800px){.footer-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}.footer-main>*{min-width:0}}
-    @media(max-width:560px){.site-footer{padding-inline:clamp(16px,5vw,22px)}.footer-main{grid-template-columns:minmax(0,1fr);gap:26px}.footer-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:11px}.footer-contact{min-width:0}.footer-contact-link{max-width:100%}.footer-contact-link strong,.footer-phone,.footer-email{max-width:100%;overflow-wrap:anywhere}.footer-hours>span{justify-content:space-between;gap:8px}.footer-bottom{min-width:0}.footer-bottom small,.footer-bottom>span{overflow-wrap:anywhere}}
-    @media(max-width:380px){.site-footer{padding-inline:16px}.site-footer .footer-brand img{width:min(190px,74vw);height:72px}.footer-brand-block>p{font-size:15px}.footer-links{column-gap:9px}.footer-links>a{font-size:13px}.footer-socials{gap:9px}.footer-socials>a{width:38px;height:38px}}
-    @media(prefers-reduced-motion:reduce){.footer-links>a,.footer-contact-link,.footer-consultation,.footer-socials a{transition:none}}
+    :host{display:block}
+    .site-footer{background:var(--charcoal);color:var(--on-dark);padding:72px 0 0}
+    .footer-main{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(260px,1.25fr) minmax(150px,.65fr) minmax(240px,1fr);gap:56px}
+    .footer-brand{display:inline-block}
+    .footer-brand img{display:block;height:40px;width:auto}
+    .footer-brand-block>p{margin:24px 0 10px;color:var(--on-dark-muted);font-size:17px;line-height:1.9;max-width:34ch}
+    .footer-location{display:block;color:var(--on-dark-muted);font-size:14px;line-height:1.8}
+    .footer-links h2,.footer-contact h2{margin:0 0 18px;color:var(--on-dark-muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:1.6}
+    .footer-links a{display:block;padding:6px 0;color:var(--on-dark);font-size:16px;line-height:1.7;opacity:.86;text-decoration:none;transition:opacity .18s ease,color .18s ease}
+    .footer-links a:hover{opacity:1;color:#D8BE93}
+    .footer-contact a,.footer-contact span{color:var(--on-dark);font-size:16px;line-height:1.7;text-decoration:none}
+    .footer-contact-link{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .footer-contact-link small{display:block;color:var(--on-dark-muted);font-size:12px;letter-spacing:.06em}
+    .footer-contact-link strong{display:block;font-weight:400;direction:ltr;text-align:start}
+    .contact-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--rule-inv)}
+    .contact-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+    .whatsapp-contact-icon svg path:first-child{fill:none;stroke:currentColor}
+    .whatsapp-contact-icon svg path:last-child{fill:currentColor;stroke:none}
+    .footer-phone{display:block;padding:3px 0;opacity:.86}
+    .footer-phone:hover,.footer-email:hover{color:#D8BE93}
+    .footer-email{display:block;padding:3px 0;opacity:.86;overflow-wrap:anywhere}
+    .footer-hours{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule-inv)}
+    .footer-hours strong{display:block;margin-bottom:6px;color:var(--on-dark-muted);font-size:12px;letter-spacing:.06em;font-weight:400}
+    .footer-hours span{display:flex;justify-content:space-between;gap:12px;color:var(--on-dark-muted);font-size:14px;padding:2px 0}
+    .footer-hours b{font-weight:400;color:var(--on-dark);direction:ltr}
+    .footer-consultation{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:22px;padding:0 22px;border:1px solid rgba(237,228,211,.4);color:var(--on-dark);font-size:16px;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+    .footer-consultation:hover{background:rgba(237,228,211,.08);border-color:var(--on-dark)}
+    .footer-socials{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+    .footer-socials>span{color:var(--on-dark-muted);font-size:12px;letter-spacing:.06em;margin-inline-end:2px}
+    .footer-socials a{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule-inv);color:var(--on-dark);transition:border-color .18s ease,background .18s ease}
+    .footer-socials a:hover{border-color:var(--on-dark);background:rgba(237,228,211,.08)}
+    .footer-socials svg{width:17px;height:17px;fill:currentColor}
+    .footer-socials svg[stroke]{fill:none}
+    .footer-bottom{width:100%;max-width:var(--container);margin:56px auto 0;padding:20px var(--gutter);border-top:1px solid var(--rule-inv);display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--on-dark-muted);font-size:12px;line-height:1.8}
+    .footer-note{max-width:60ch}
+    .footer-login{color:var(--on-dark-muted);text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;transition:color .18s ease,border-color .18s ease}
+    .footer-login:hover{color:var(--on-dark);border-color:var(--rule-inv)}
+    @media(max-width:900px){
+      .footer-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+      .footer-brand-block{grid-column:1/-1}
+      .footer-contact{grid-column:2;grid-row:2}
+      .footer-links{grid-column:1;grid-row:2}
+      .footer-brand-block>p{max-width:46ch}
+    }
+    @media(max-width:700px){
+      .site-footer{padding:48px 0 0}
+      .footer-main{padding:0 20px;grid-template-columns:minmax(0,1fr);gap:30px}
+      .footer-brand-block,.footer-links,.footer-contact{grid-column:1;grid-row:auto}
+      .footer-brand img{height:34px}
+      .footer-brand-block>p{font-size:16px}
+      .footer-links{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:4px}
+      .footer-links h2{grid-column:1/-1}
+      .footer-links a{font-size:15px}
+      .footer-consultation{width:100%;justify-content:center}
+      .footer-bottom{margin-top:36px;padding:18px 20px;flex-direction:column;align-items:flex-start;gap:10px}
+    }
+    @media(prefers-reduced-motion:reduce){.footer-links a,.footer-consultation,.footer-socials a,.footer-login{transition:none!important}}
   `],
 })
+
 export class SiteFooterComponent {
   readonly i18n = inject(LanguageService);
   private readonly api = inject(ApiService);
