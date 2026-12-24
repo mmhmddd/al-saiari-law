@@ -3,6 +3,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { languageGuard } from './core/guards/language.guard';
+import { CONSULTATION_ROUTE } from './core/public-routes';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'ar' },
@@ -18,7 +19,7 @@ export const routes: Routes = [
       { path: 'services/:slug', loadComponent: () => import('./pages/service-detail-page.component').then((m) => m.ServiceDetailPageComponent) },
       { path: 'articles', loadComponent: () => import('./pages/articles-page.component').then((m) => m.ArticlesPageComponent) },
       { path: 'articles/:slug', loadComponent: () => import('./pages/article-detail-page.component').then((m) => m.ArticleDetailPageComponent) },
-      { path: 'consultation', loadComponent: () => import('./pages/consultation-booking-page.component').then((m) => m.ConsultationBookingPageComponent) },
+      { path: CONSULTATION_ROUTE, loadComponent: () => import('./pages/consultation-booking-page.component').then((m) => m.ConsultationBookingPageComponent) },
       { path: 'contact', loadComponent: () => import('./pages/contact-page.component').then((m) => m.ContactPageComponent) },
       { path: 'login', canActivate: [guestGuard], data: { mode: 'login' }, loadComponent: () => import('./features/auth/pages/login/login-page.component').then((m) => m.LoginPageComponent) },
       { path: 'register', canActivate: [guestGuard], data: { mode: 'register' }, loadComponent: () => import('./features/auth/pages/register/register-page.component').then((m) => m.RegisterPageComponent) },

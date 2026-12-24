@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
+import { consultationLink } from '../../core/public-routes';
 
 @Component({
   selector: 'app-home-hero',
@@ -23,7 +24,7 @@ import { LanguageService } from '../../core/services/language.service';
           <div class="hero-side">
             <p class="hero-lede">{{ ar ? content.descriptionAr : content.descriptionEn }}</p>
             <div class="hero-actions">
-              <a class="btn btn--block" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? content.primaryAr : content.primaryEn }}</a>
+              <a class="btn btn--block" [routerLink]="consultationRoute">{{ ar ? content.primaryAr : content.primaryEn }}</a>
               <a class="btn btn--ghost btn--block" [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? content.secondaryAr : content.secondaryEn }}</a>
             </div>
           </div>
@@ -106,6 +107,9 @@ import { LanguageService } from '../../core/services/language.service';
   `],
 })
 export class HomeHeroComponent {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   get ar(): boolean { return this.i18n.locale() === 'ar'; }
   readonly content = {
@@ -115,8 +119,8 @@ export class HomeHeroComponent {
     accentEn: 'at every step.',
     descriptionAr: 'نقرأ ملفك بعناية، ونشرح خياراتك بوضوح، ونمضي معك حتى آخر توقيع. عقود محكمة، ومنازعات تُدار بخطة، وقرارات على أساس قانوني سليم.',
     descriptionEn: 'We read your file closely, explain your options plainly, and stay with you to the last signature. Sound contracts, disputes managed to a plan, and decisions on a firm legal footing.',
-    primaryAr: 'احجز استشارة',
-    primaryEn: 'Book a consultation',
+    primaryAr: 'احجز استشارة مجانية',
+    primaryEn: 'Book a free consultation',
     secondaryAr: 'خدماتنا',
     secondaryEn: 'Our services',
   };

@@ -7,6 +7,7 @@ import { SiteFooterComponent } from "./shared/site-footer.component";
 import { RouterLink } from "@angular/router";
 import { SERVICE_OFFERINGS } from "./service-catalog";
 import { FirmStatsComponent } from "./shared/firm-stats.component";
+import { consultationLink } from '../core/public-routes';
 
 @Component({
   standalone: true,
@@ -62,18 +63,21 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
           <ol class="service-list">
             @for (service of services; track service.id; let i = $index) {
               <li>
-                <a [routerLink]="['/', i18n.locale(), 'services', service.id]">
+                <div class="service-row">
                   <span class="num" aria-hidden="true">{{ i + 1 < 10 ? '0' + (i + 1) : (i + 1) }}</span>
-                  <span class="service-text">
-                    <span class="service-name">{{ ar ? service.ar : service.en }}</span>
+                  <div class="service-text">
+                    <a class="service-name" [routerLink]="['/', i18n.locale(), 'services', service.id]">{{ ar ? service.ar : service.en }}</a>
                     <span class="service-desc">{{ ar ? service.descAr : service.descEn }}</span>
-                    <span class="more">{{ ar ? 'المزيد' : 'Read more' }}<span aria-hidden="true">↗</span></span>
-                  </span>
-                </a>
+                    <div class="service-actions">
+                      <a class="btn btn--sm" [routerLink]="consultationRoute">{{ ar ? 'احجز الخدمة' : 'Book this service' }}</a>
+                      <a class="more" [routerLink]="['/', i18n.locale(), 'services', service.id]">{{ ar ? 'اعرف المزيد' : 'Learn more' }}<span aria-hidden="true">↗</span></a>
+                    </div>
+                  </div>
+                </div>
               </li>
             }
           </ol>
-          <a class="btn btn--ghost" [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? 'جميع الخدمات' : 'All services' }}</a>
+          <a class="btn btn--ghost services-all" [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? 'جميع الخدمات' : 'All services' }}</a>
         </div>
       </section>
 
@@ -109,7 +113,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
             <img class="vision-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" loading="lazy" width="1071" height="176" />
           </div>
           <div class="vision-cta">
-            <a class="btn" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
+            <a class="btn" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
           </div>
         </div>
       </section>
@@ -171,7 +175,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
         <div class="faq-list">
           <details>
             <summary>{{ ar ? "كيف أبدأ بطلب استشارة؟" : "How do I request a consultation?" }}<span>+</span></summary>
-            <p>{{ ar ? "ابدأ بمشاركة نبذة واضحة عن المسألة والنتيجة التي تسعى إليها، مع أي مواعيد أو مستندات أساسية ذات صلة. يساعدنا ذلك على فهم احتياجك وتوجيهك إلى الخطوة التالية، ثم يمكن ترتيب موعد لمناقشة التفاصيل ونطاق العمل المتوقع." : "Start by sharing a clear outline of the matter, the outcome you are seeking, and any relevant deadlines or key documents. This helps us understand what you need and guide you to the next step. You can then arrange a consultation to discuss the details and the proposed scope of work." }} <a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? "اطلب استشارة" : "Request a consultation" }}</a>.</p>
+            <p>{{ ar ? "ابدأ بمشاركة نبذة واضحة عن المسألة والنتيجة التي تسعى إليها، مع أي مواعيد أو مستندات أساسية ذات صلة. يساعدنا ذلك على فهم احتياجك وتوجيهك إلى الخطوة التالية، ثم يمكن ترتيب موعد لمناقشة التفاصيل ونطاق العمل المتوقع." : "Start by sharing a clear outline of the matter, the outcome you are seeking, and any relevant deadlines or key documents. This helps us understand what you need and guide you to the next step. You can then arrange a consultation to discuss the details and the proposed scope of work." }} <a [routerLink]="consultationRoute">{{ ar ? "اطلب استشارة" : "Request a consultation" }}</a>.</p>
           </details>
           <details>
             <summary>{{ ar ? "هل يمكنني معرفة الخيارات المتاحة قبل اتخاذ قرار؟" : "Can I understand my options before deciding?" }}<span>+</span></summary>
@@ -247,15 +251,17 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .services .tw-rule{margin-top:40px}
     .service-list{list-style:none;margin:0;padding:0;columns:2;column-gap:64px}
     .service-list li{break-inside:avoid}
-    .service-list a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
-    .service-list a:hover .service-name{color:var(--gold)}
+    .service-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:24px 0;border-bottom:1px solid var(--rule)}
     .num{color:var(--muted);font-size:14px;line-height:1.9;letter-spacing:.06em;padding-top:3px}
     .service-text{display:block;min-width:0}
-    .service-name{display:block;color:var(--ink);font-size:24px;line-height:1.6;transition:color .18s ease}
+    .service-name{display:inline-block;color:var(--ink);font-size:24px;line-height:1.6;text-decoration:none;transition:color .18s ease}
+    .service-name:hover{color:var(--gold)}
     .service-desc{display:block;margin-top:6px;color:var(--muted);font-size:15px;line-height:1.85}
-    .more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding-bottom:3px;border-bottom:1px solid var(--ink);color:var(--ink);font-size:15px;line-height:1.6;transition:border-color .18s ease,color .18s ease}
-    .service-list a:hover .more{color:var(--gold);border-color:var(--gold)}
-    .services .btn{margin-top:40px}
+    .service-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:18px}
+    .service-actions .btn{min-height:42px;padding:0 18px;font-size:14px}
+    .more{display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;border-bottom:1px solid var(--ink);color:var(--ink);font-size:15px;line-height:1.6;text-decoration:none;transition:border-color .18s ease,color .18s ease}
+    .more:hover{color:var(--gold);border-color:var(--gold)}
+    .services-all{margin-top:40px}
 
     /* ---------- partners ---------- */
     .partners{padding:96px 0 0}
@@ -367,6 +373,9 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
   `],
 })
 export class PublicPageComponent implements AfterViewInit {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   private readonly host = inject(ElementRef<HTMLElement>);
   private revealObserver?: IntersectionObserver;
   readonly i18n = inject(LanguageService);

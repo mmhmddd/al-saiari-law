@@ -4,6 +4,7 @@ import { LanguageService } from '../core/services/language.service';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
 import { SiteFooterComponent } from './shared/site-footer.component';
 import { FirmStatsComponent } from './shared/firm-stats.component';
+import { consultationLink } from '../core/public-routes';
 
 @Component({
   selector: 'app-about-page',
@@ -112,7 +113,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
           <p class="eyebrow">{{ ar ? 'التزامنا تجاهك' : 'OUR COMMITMENT' }}</p>
           <h2 id="commitment-heading">{{ ar ? 'نبدأ بالاستماع، ثم نرسم الطريق معك.' : 'We listen first, then find the way forward with you.' }}</h2>
           <p>{{ ar ? 'نحرص على فهم الوقائع والسياق والأهداف قبل تقديم الرأي، ثم نوضح الخيارات والاعتبارات والخطوة التالية بلغة مباشرة.' : 'We take time to understand the facts, context, and objectives before advising. Then we explain the available options, relevant considerations, and next steps in clear language.' }}</p>
-          <a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'تعرّف على طريقة عملنا' : 'Discuss your matter with us' }} <span aria-hidden="true">↗</span></a>
+          <a [routerLink]="consultationRoute">{{ ar ? 'تعرّف على طريقة عملنا' : 'Discuss your matter with us' }} <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -121,7 +122,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
       <section class="about-cta">
         <p class="eyebrow">{{ ar ? 'خطوتك التالية تبدأ بحوار' : 'YOUR NEXT STEP STARTS WITH A CONVERSATION' }}</p>
         <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2>
-        <a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'تواصل معنا' : 'Talk to our team' }} <span aria-hidden="true">↗</span></a>
+        <a [routerLink]="consultationRoute">{{ ar ? 'تواصل معنا' : 'Talk to our team' }} <span aria-hidden="true">↗</span></a>
       </section>
     </main>
     <app-site-footer />
@@ -215,6 +216,9 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
   `],
 })
 export class AboutPageComponent {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   readonly partners = [
     { nameEn: 'Jadwa Investment', nameAr: 'جدوى للاستثمار', logo: 'assets/profile/partners/jadwa-investment.png' },

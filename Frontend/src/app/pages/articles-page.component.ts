@@ -6,6 +6,7 @@ import { LanguageService } from '../core/services/language.service';
 import { SeoService } from '../core/services/seo.service';
 import { SiteFooterComponent } from './shared/site-footer.component';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
+import { consultationLink } from '../core/public-routes';
 
 interface PublicArticle {
   title: string;
@@ -60,7 +61,7 @@ interface PublicArticle {
           <p class="tw-label on-dark"><span>{{ ar ? 'خطوتك القادمة' : 'Next step' }}</span><span class="lat">CONSULTATION</span><i aria-hidden="true"></i></p>
           <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا.' : 'Book your first consultation free.' }}</h2>
           <p>{{ ar ? 'أخبرنا بما تحتاجه، وسنوضح لك الخطوة القانونية التالية.' : 'Tell us what you need and our legal team will point you to the right next step.' }}</p>
-          <a class="btn" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
+          <a class="btn" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
         </div>
       </section>
 
@@ -76,6 +77,9 @@ interface PublicArticle {
   `],
 })
 export class ArticlesPageComponent {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   private readonly api = inject(ApiService);
   private readonly seo = inject(SeoService);

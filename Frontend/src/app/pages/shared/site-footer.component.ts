@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { ApiService } from '../../core/services/api.service';
+import { consultationLink } from '../../core/public-routes';
 
 interface PublicSiteSettings {
   contact?: { address?: string; email?: string; whatsapp?: string; phones?: { number: string; label?: string }[] };
@@ -55,7 +56,7 @@ interface PublicSiteSettings {
               }
             </div>
           }
-          <a class="footer-consultation" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارتك' : 'Request a consultation' }} <span aria-hidden="true">↗</span></a>
+          <a class="footer-consultation" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارتك' : 'Request a consultation' }} <span aria-hidden="true">↗</span></a>
           <div class="footer-socials">
             <span>{{ ar ? 'تابع وتواصل' : 'Connect with us' }}</span>
             @for (social of activeSocialLinks; track social.platform) {
@@ -148,6 +149,9 @@ interface PublicSiteSettings {
 })
 
 export class SiteFooterComponent {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   private readonly api = inject(ApiService);
   readonly year = new Date().getFullYear();

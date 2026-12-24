@@ -8,6 +8,7 @@ import { SiteNavbarComponent } from './shared/site-navbar.component';
 import { SERVICE_OFFERINGS } from './service-catalog';
 import { getServiceArticle, ServiceArticle } from './service-content';
 import { catchError, map, of, switchMap } from 'rxjs';
+import { consultationLink } from '../core/public-routes';
 
 interface PublicArticleCard {
   title: string;
@@ -48,7 +49,7 @@ interface PublicServiceDetail {
             <p class="eyebrow">{{ ar ? 'خدمة قانونية متخصصة' : 'SPECIALIST LEGAL SERVICE' }}</p>
             <h1>{{ service.title }}</h1>
             <p class="service-summary">{{ service.shortDescription }}</p>
-            <a class="book-link" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a>
+            <a class="book-link" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a>
           </div>
         </header>
         <section class="detail-content">
@@ -100,7 +101,7 @@ interface PublicServiceDetail {
                   <span class="related-service-copy"><strong>{{ ar ? related.ar : related.en }}</strong><small>{{ ar ? related.descAr : related.descEn }}</small><span class="card-arrow" aria-hidden="true">↗</span></span>
                 </a>
               }
-              <a class="sidebar-contact" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'ناقش احتياجك القانوني' : 'Discuss your legal needs' }} <span aria-hidden="true">↗</span></a>
+              <a class="sidebar-contact" [routerLink]="consultationRoute">{{ ar ? 'ناقش احتياجك القانوني' : 'Discuss your legal needs' }} <span aria-hidden="true">↗</span></a>
             </aside>
           </div>
           @if (relatedArticles.length) {
@@ -116,7 +117,7 @@ interface PublicServiceDetail {
               </div>
             </section>
           }
-          <aside class="detail-cta"><div><p class="eyebrow">{{ ar ? 'هل تحتاج إلى مساعدة؟' : 'NEED LEGAL SUPPORT?' }}</p><h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2></div><a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز موعد استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a></aside>
+          <aside class="detail-cta"><div><p class="eyebrow">{{ ar ? 'هل تحتاج إلى مساعدة؟' : 'NEED LEGAL SUPPORT?' }}</p><h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2></div><a [routerLink]="consultationRoute">{{ ar ? 'احجز موعد استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a></aside>
         </section>
       } @else {
         <section class="detail-state not-found"><p class="eyebrow">{{ ar ? 'الخدمة غير متاحة' : 'SERVICE UNAVAILABLE' }}</p><h1>{{ ar ? 'لم نتمكن من العثور على هذه الخدمة.' : 'We could not find this service.' }}</h1><a [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? 'العودة إلى الخدمات' : 'Back to legal services' }}</a></section>
@@ -135,6 +136,9 @@ interface PublicServiceDetail {
   ],
 })
 export class ServiceDetailPageComponent {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(ApiService);

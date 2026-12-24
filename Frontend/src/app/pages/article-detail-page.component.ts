@@ -6,6 +6,7 @@ import { LanguageService } from '../core/services/language.service';
 import { SeoService } from '../core/services/seo.service';
 import { SiteFooterComponent } from './shared/site-footer.component';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
+import { consultationLink } from '../core/public-routes';
 
 interface PublicArticle {
   title: string;
@@ -60,7 +61,7 @@ interface PublicArticle {
           </div>
           <section class="consultation-cta">
             <div><p>{{ ar ? 'هل تحتاج إلى توجيه قانوني؟' : 'NEED LEGAL GUIDANCE?' }}</p><h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2><span>{{ ar ? 'ناقش تفاصيل مسألتك بسرية مع فريقنا القانوني.' : 'Discuss your matter confidentially with our legal team.' }}</span></div>
-            <a [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارتك' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a>
+            <a [routerLink]="consultationRoute">{{ ar ? 'احجز استشارتك' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a>
           </section>
           <a class="back-link-bottom" [routerLink]="['/', i18n.locale(), 'articles']">{{ ar ? 'العودة إلى جميع المقالات' : 'Back to all articles' }} <span aria-hidden="true">↗</span></a>
         </article>
@@ -86,6 +87,9 @@ interface PublicArticle {
   ],
 })
 export class ArticleDetailPageComponent {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   private readonly api = inject(ApiService);
   private readonly seo = inject(SeoService);

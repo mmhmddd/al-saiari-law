@@ -5,6 +5,7 @@ import { LanguageService } from '../core/services/language.service';
 import { SiteFooterComponent } from './shared/site-footer.component';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
 import { SERVICE_OFFERINGS } from './service-catalog';
+import { consultationLink } from '../core/public-routes';
 
 interface PublicService {
   _id?: string;
@@ -43,13 +44,16 @@ interface PublicService {
             <ul class="page-list">
               @for (service of services; track service.slug; let i = $index) {
                 <li [id]="service.id || service.slug">
-                  <a [routerLink]="['/', i18n.locale(), 'services', service.slug]">
+                  <a class="row-main" [routerLink]="['/', i18n.locale(), 'services', service.slug]">
                     <span>
                       <span class="name">{{ service.title }}</span>
                       <span class="desc">{{ service.shortDescription }}</span>
                     </span>
-                    <span class="more">{{ ar ? 'اعرف المزيد' : 'Learn more' }}<span aria-hidden="true"> ↗</span></span>
                   </a>
+                  <div class="row-actions">
+                    <a class="btn btn--sm" [routerLink]="consultationRoute">{{ ar ? 'احجز الخدمة' : 'Book this service' }}</a>
+                    <a class="more" [routerLink]="['/', i18n.locale(), 'services', service.slug]">{{ ar ? 'اعرف المزيد' : 'Learn more' }}<span aria-hidden="true"> ↗</span></a>
+                  </div>
                 </li>
               }
             </ul>
@@ -62,7 +66,7 @@ interface PublicService {
           <p class="tw-label on-dark"><span>{{ ar ? 'خطوتك القادمة' : 'Next step' }}</span><span class="lat">CONSULTATION</span><i aria-hidden="true"></i></p>
           <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا.' : 'Book your first consultation free.' }}</h2>
           <p>{{ ar ? 'أخبرنا بما تحتاجه، وسنوضح لك الخطوة القانونية التالية.' : 'Tell us what you need and our legal team will point you to the right next step.' }}</p>
-          <a class="btn" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
+          <a class="btn" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
         </div>
       </section>
 
@@ -73,10 +77,25 @@ interface PublicService {
     :host{display:block;background:var(--sand)}
     .wrap{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
     .services-state{margin:0;color:var(--muted);font-size:17px;line-height:1.9}
+    /* each row carries the row link plus its two actions */
+    .page-list>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+    .page-list>li>a.row-main{display:block;padding:24px 0}
+    .row-actions{display:flex;align-items:center;gap:10px 22px;justify-content:flex-end}
+    .row-actions .btn{display:inline-flex;min-height:42px;padding:0 18px;font-size:14px;line-height:1.4;text-decoration:none;border:1px solid var(--charcoal);background:var(--charcoal);color:var(--on-dark)}
+    .row-actions .more{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:15px;text-decoration:none;padding-bottom:3px;border-bottom:1px solid var(--ink);white-space:nowrap}
+    .row-actions .more:hover{color:var(--gold);border-color:var(--gold)}
+    @media(max-width:900px){
+      .page-list>li{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:18px}
+      .page-list>li>a.row-main{padding:22px 0 14px}
+      .row-actions{justify-content:flex-start;flex-wrap:wrap}
+    }
     .tw-label.on-dark,.tw-label.on-dark .lat{color:var(--on-dark-muted)}
     @media(max-width:700px){.wrap{padding:0 20px}}
   `],
 })export class ServicesPageComponent implements OnInit, OnDestroy {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   private readonly api = inject(ApiService);
   services: PublicService[] = [];

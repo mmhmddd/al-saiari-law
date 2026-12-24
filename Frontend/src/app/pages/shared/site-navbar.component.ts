@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { SERVICE_OFFERINGS } from '../service-catalog';
+import { consultationLink } from '../../core/public-routes';
 
 @Component({
   selector: 'app-site-navbar',
@@ -29,7 +30,7 @@ import { SERVICE_OFFERINGS } from '../service-catalog';
           </div>
           <a [routerLink]="['/', i18n.locale(), 'about']" routerLinkActive="active" (click)="closeMenus()">{{ ar ? 'من نحن' : 'About us' }}</a>
           <a [routerLink]="['/', i18n.locale(), 'articles']" routerLinkActive="active" (click)="closeMenus()">{{ ar ? 'المدونات' : 'Blog' }}</a>
-          <a [routerLink]="['/', i18n.locale(), 'consultation']" routerLinkActive="active" (click)="closeMenus()">{{ ar ? 'استشارة' : 'Consultation' }}</a>
+          <a [routerLink]="consultationRoute" routerLinkActive="active" (click)="closeMenus()">{{ ar ? 'استشارة' : 'Consultation' }}</a>
         </nav>
 
         <div class="head-actions">
@@ -119,6 +120,9 @@ import { SERVICE_OFFERINGS } from '../service-catalog';
   `],
 })
 export class SiteNavbarComponent {
+  /** Router link to the consultation page, built from the shared route constant. */
+  get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
+
   readonly i18n = inject(LanguageService);
   private readonly router = inject(Router);
   readonly services = SERVICE_OFFERINGS;
