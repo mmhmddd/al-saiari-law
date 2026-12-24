@@ -130,7 +130,7 @@ export class AdminResourcePageComponent implements OnInit, OnDestroy {
   private readonly statValues=signal<Record<string,string>>({consultations:'—',articles:'—',services:'—',users:'—'});
   readonly stats=computed(()=>[{key:'consultations',path:API.consultations,label:this.i18n.t('dashboard.consultations'),value:this.statValues()['consultations'],note:this.label('live')},{key:'articles',path:API.articles,label:this.i18n.t('dashboard.articles'),value:this.statValues()['articles'],note:this.label('live')},{key:'services',path:API.services,label:this.i18n.t('dashboard.services'),value:this.statValues()['services'],note:this.label('live')},{key:'users',path:API.users,label:this.i18n.t('dashboard.users'),value:this.statValues()['users'],note:this.label('live')}]);
   analyticsDays=30; analyticsLoading=false; analyticsError=''; private analyticsDaily:{_id:string;count:number}[]=[]; private analyticsStatuses:{_id:string;count:number}[]=[];
-  analyticsLoaded=false; private readonly notices=inject(NotificationService); readonly unread=this.notices.unreadCount;
+  analyticsLoaded=false; readonly unread=this.notices.unreadCount;
   get trendMax():number{return Math.max(1,...this.trendBuckets.map(bucket=>bucket.count))}
   get trendSeries():{x:number;y:number;count:number;label:string}[]{const buckets=this.trendBuckets;if(!buckets.length)return [];const max=Math.max(1,...buckets.map(bucket=>bucket.count));const step=buckets.length>1?600/(buckets.length-1):0;return buckets.map((bucket,index)=>({x:Number((index*step).toFixed(1)),y:Number((92-(bucket.count/max)*84).toFixed(1)),count:bucket.count,label:bucket.label}))}
   get trendLine():string{return this.trendSeries.map(point=>`${point.x},${point.y}`).join(' ')}
