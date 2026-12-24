@@ -226,7 +226,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .about-copy{grid-column:1/span 7}
     .about-portrait{grid-column:9/span 4;margin:0}
-    .about-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.02)}
+    .about-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 6%}
     .about-portrait figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;border-top:1px solid var(--rule);margin-top:16px}
     .portrait-name{color:var(--ink);font-size:16px;line-height:1.7}
     .portrait-role{color:var(--muted);font-size:14px;line-height:1.7}
@@ -247,8 +247,8 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .service-text{display:block;min-width:0}
     .service-name{display:block;color:var(--ink);font-size:24px;line-height:1.6;transition:color .18s ease}
     .service-desc{display:block;margin-top:6px;color:var(--muted);font-size:15px;line-height:1.85}
-    .more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding-bottom:3px;border-bottom:1px solid var(--rule-strong);color:var(--gold);font-size:14px;line-height:1.6;transition:border-color .18s ease,color .18s ease}
-    .service-list a:hover .more{color:var(--ink);border-color:var(--ink)}
+    .more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding-bottom:3px;border-bottom:1px solid var(--ink);color:var(--ink);font-size:15px;line-height:1.6;transition:border-color .18s ease,color .18s ease}
+    .service-list a:hover .more{color:var(--gold);border-color:var(--gold)}
     .services .btn{margin-top:40px}
 
     /* ---------- partners ---------- */
@@ -257,13 +257,13 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .partner-track{list-style:none;display:flex;align-items:center;gap:72px;width:max-content;margin:0;padding:34px 0;animation:partner-slide 42s linear infinite}
     .partner-viewport:hover .partner-track{animation-play-state:paused}
     .partner-track li{display:grid;place-items:center;min-width:150px}
-    .partner-track img{display:block;max-width:150px;max-height:52px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:opacity .2s ease}
-    .partner-track img:hover{opacity:1}
+    .partner-track img{display:block;max-width:170px;min-height:44px;max-height:64px;object-fit:contain;transition:opacity .2s ease}
+    .partner-track img:hover{opacity:.75}
     @keyframes partner-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
     @media(prefers-reduced-motion:reduce){.partner-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:40px}.partner-viewport{-webkit-mask-image:none;mask-image:none}}
 
     /* ---------- vision band ---------- */
-    .vision{margin-top:96px;background:var(--charcoal);color:var(--on-dark);padding:80px 0}
+    .vision{margin-top:96px;background:var(--charcoal);color:var(--on-dark);padding:88px 0}
     .tw-label.on-dark,.tw-label.on-dark .lat{color:var(--on-dark-muted)}
     .vision-head h2{color:var(--on-dark)}
     .vision-head hr{margin:40px 0 0;height:1px;border:0;background:var(--rule-inv)}
@@ -286,8 +286,8 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .article-list{list-style:none;margin:0;padding:0}
     .article-list li{border-bottom:1px solid var(--rule)}
     .article-list button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:32px;width:100%;padding:26px 0;border:0;background:none;font-family:inherit;text-align:start;cursor:pointer}
-    .article-more{display:inline-flex;align-items:center;gap:8px;flex:none;padding-bottom:3px;border-bottom:1px solid var(--rule-strong);color:var(--gold);font-size:14px;line-height:1.6;transition:color .18s ease,border-color .18s ease}
-    .article-list button:hover .article-more{color:var(--ink);border-color:var(--ink)}
+    .article-more{display:inline-flex;align-items:center;gap:8px;flex:none;padding-bottom:3px;border-bottom:1px solid var(--ink);color:var(--ink);font-size:15px;line-height:1.6;transition:color .18s ease,border-color .18s ease}
+    .article-list button:hover .article-more{color:var(--gold);border-color:var(--gold)}
     .article-title{color:var(--ink);font-size:24px;line-height:1.6;transition:color .18s ease}
     .article-list button:hover .article-title{color:var(--gold)}
     .article-meta{flex:none;color:var(--muted);font-size:14px;line-height:1.8;white-space:nowrap}
@@ -346,7 +346,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .vision-cta .btn{width:100%}
       .partner-track{gap:40px;padding:26px 0}
       .partner-track li{min-width:110px}
-      .partner-track img{max-width:110px;max-height:42px}
+      .partner-track img{max-width:126px;min-height:40px;max-height:52px}
       .article-title{font-size:20px}
       .article-meta{white-space:normal}
       .vision-copy .lead{font-size:20px}
@@ -397,12 +397,12 @@ export class PublicPageComponent implements AfterViewInit {
   }
   readonly services = SERVICE_OFFERINGS;
   readonly partners = [
-    { nameEn: 'Jadwa Investment', nameAr: 'جدوى للاستثمار', logo: 'assets/profile/partners/jadwa-investment.jpg' },
-    { nameEn: 'National Franchises', nameAr: 'الامتيازات الوطنية', logo: 'assets/profile/partners/national-franchises.jpg' },
-    { nameEn: 'National Center for Non-Profit Sector', nameAr: 'المركز الوطني لتنمية القطاع غير الربحي', logo: 'assets/profile/partners/nonprofit-center.jpg' },
-    { nameEn: 'Hawsabah', nameAr: 'حوسبة', logo: 'assets/profile/partners/hawsabah.jpg' },
-    { nameEn: 'SURE Global Tech', nameAr: 'شور العالمية للتقنية', logo: 'assets/profile/partners/sure-global-tech.jpg' },
-    { nameEn: 'ZOOD', nameAr: 'زود', logo: 'assets/profile/partners/zood.jpg' },
+    { nameEn: 'Jadwa Investment', nameAr: 'جدوى للاستثمار', logo: 'assets/profile/partners/jadwa-investment.png' },
+    { nameEn: 'National Franchises', nameAr: 'الامتيازات الوطنية', logo: 'assets/profile/partners/national-franchises.png' },
+    { nameEn: 'National Center for Non-Profit Sector', nameAr: 'المركز الوطني لتنمية القطاع غير الربحي', logo: 'assets/profile/partners/nonprofit-center.png' },
+    { nameEn: 'Hawsabah', nameAr: 'حوسبة', logo: 'assets/profile/partners/hawsabah.png' },
+    { nameEn: 'SURE Global Tech', nameAr: 'شور العالمية للتقنية', logo: 'assets/profile/partners/sure-global-tech.png' },
+    { nameEn: 'ZOOD', nameAr: 'زود', logo: 'assets/profile/partners/zood.png' },
   ];
   readonly mockArticles = [
     {

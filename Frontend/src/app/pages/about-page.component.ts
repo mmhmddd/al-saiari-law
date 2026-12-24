@@ -30,10 +30,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
           <p>{{ ar ? 'Tadeed Law شركة سعودية مرخصة تقدم خدمات قانونية متكاملة للشركات والمؤسسات والأفراد. يجمع فريقنا خبرة في القانون التجاري، وحوكمة الشركات، والعقود، وتسوية المنازعات، والامتثال التنظيمي.' : 'Tadeed Law is a licensed Saudi law firm providing integrated legal services to businesses, organizations, and individuals. Our team advises on commercial law, corporate governance, contracts, disputes, and regulatory compliance.' }}</p>
           <p>{{ ar ? 'نعمل بفهم عميق لبيئة الأعمال المحلية والدولية، وبمنهج يقوم على الدقة والشفافية وسرعة الاستجابة، لحماية مصالح عملائنا ومساندتهم في تحقيق أهدافهم.' : 'With a grounded understanding of local and international business environments, we work with precision, transparency, and responsiveness to protect our clients’ interests and help them achieve their objectives.' }}</p>
         </div>
-        <figure class="overview-visual">
-          <img src="assets/brand/about-saudi-law.jpg" [alt]="ar ? '\u0645\u064a\u0632\u0627\u0646 \u0627\u0644\u0639\u062f\u0627\u0644\u0629 \u0648\u0643\u062a\u0627\u0628 \u0642\u0627\u0646\u0648\u0646 \u0648\u0639\u0644\u0645 \u0627\u0644\u0645\u0645\u0644\u0643\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629' : 'Scales of justice, a law book, and the Saudi flag'" loading="lazy" />
-          <figcaption><span>TADEED</span><span>{{ ar ? 'خبرة قانونية برؤية عملية' : 'EXPERIENCE WITH A PRACTICAL VIEW' }}</span></figcaption>
-        </figure>
+      
       </section>
 
       <app-firm-stats />
@@ -147,13 +144,10 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
     .firm-overview{width:100%;max-width:var(--container);margin:88px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .section-marker{grid-column:1/span 12;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;letter-spacing:.1em;margin-bottom:26px}
     .section-marker i{display:block;width:34px;height:1px;background:var(--gold)}
-    .overview-copy{grid-column:1/span 7}
+    .overview-copy{grid-column:1/span 12;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
     .overview-copy h2{margin:16px 0 0;color:var(--ink);font-size:clamp(34px,3.9vw,50px);line-height:1.4}
-    .overview-copy p{margin:18px 0 0;color:var(--body);font-size:17px;line-height:1.9;max-width:64ch}
-    .overview-visual{grid-column:9/span 4;margin:0}
-    .overview-visual img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.02)}
-    .overview-visual figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-
+    .overview-copy p{margin:18px 0 0;color:var(--body);font-size:18px;line-height:1.95;max-width:70ch}
+            
     /* partners */
     .about-partners-section{width:100%;max-width:var(--container);margin:88px auto 0;padding:0 var(--gutter)}
     .partners-copy h2{margin:16px 0 0;color:var(--ink);font-size:clamp(30px,3.4vw,44px);line-height:1.4}
@@ -164,8 +158,8 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
     .partners-visual:hover .about-partners-track{animation-play-state:paused}
     .about-partners-sequence{display:flex;align-items:center;gap:72px;padding:32px 36px}
     .about-partner-tile{display:grid;place-items:center;min-width:140px;margin:0}
-    .about-partner-tile img{display:block;max-width:140px;max-height:50px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:opacity .2s ease}
-    .about-partner-tile img:hover{opacity:1}
+    .about-partner-tile img{display:block;max-width:160px;min-height:42px;max-height:60px;object-fit:contain;transition:opacity .2s ease}
+    .about-partner-tile img:hover{opacity:.75}
     @keyframes partner-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
     /* purpose */
@@ -203,7 +197,6 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
 
     @media(max-width:900px){
       .overview-copy{grid-column:1/span 12}
-      .overview-visual{grid-column:1/span 12;margin-top:32px;max-width:340px}
       .purpose-grid,.values-grid,.goals-grid{grid-template-columns:minmax(0,1fr);gap:0}
       .purpose-card{padding-bottom:24px;border-bottom:1px solid var(--rule)}
     }
@@ -216,7 +209,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
       .about-cta a{width:100%;justify-content:center}
       .about-partners-sequence{gap:44px;padding:26px 24px}
       .about-partner-tile{min-width:104px}
-      .about-partner-tile img{max-width:104px;max-height:40px}
+      .about-partner-tile img{max-width:118px;min-height:36px;max-height:48px}
     }
     @media(prefers-reduced-motion:reduce){.about-partners-track{animation:none}.partners-visual{-webkit-mask-image:none;mask-image:none}}
   `],
@@ -224,12 +217,12 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
 export class AboutPageComponent {
   readonly i18n = inject(LanguageService);
   readonly partners = [
-    { nameEn: 'Jadwa Investment', nameAr: 'جدوى للاستثمار', logo: 'assets/profile/partners/jadwa-investment.jpg' },
-    { nameEn: 'National Franchises', nameAr: 'الامتيازات الوطنية', logo: 'assets/profile/partners/national-franchises.jpg' },
-    { nameEn: 'National Center for Non-Profit Sector', nameAr: 'المركز الوطني لتنمية القطاع غير الربحي', logo: 'assets/profile/partners/nonprofit-center.jpg' },
-    { nameEn: 'Hawsabah', nameAr: 'حوسبة', logo: 'assets/profile/partners/hawsabah.jpg' },
-    { nameEn: 'SURE Global Tech', nameAr: 'شور العالمية للتقنية', logo: 'assets/profile/partners/sure-global-tech.jpg' },
-    { nameEn: 'ZOOD', nameAr: 'زود', logo: 'assets/profile/partners/zood.jpg' },
+    { nameEn: 'Jadwa Investment', nameAr: 'جدوى للاستثمار', logo: 'assets/profile/partners/jadwa-investment.png' },
+    { nameEn: 'National Franchises', nameAr: 'الامتيازات الوطنية', logo: 'assets/profile/partners/national-franchises.png' },
+    { nameEn: 'National Center for Non-Profit Sector', nameAr: 'المركز الوطني لتنمية القطاع غير الربحي', logo: 'assets/profile/partners/nonprofit-center.png' },
+    { nameEn: 'Hawsabah', nameAr: 'حوسبة', logo: 'assets/profile/partners/hawsabah.png' },
+    { nameEn: 'SURE Global Tech', nameAr: 'شور العالمية للتقنية', logo: 'assets/profile/partners/sure-global-tech.png' },
+    { nameEn: 'ZOOD', nameAr: 'زود', logo: 'assets/profile/partners/zood.png' },
   ];
   readonly values = [
     { id: 1, titleEn: 'Precision', titleAr: 'الدقة', copyEn: 'We examine the detail and the wider context before recommending a course of action.', copyAr: 'نراجع التفاصيل والسياق الأوسع قبل تقديم الرأي أو التوصية بالخطوة المناسبة.' },
