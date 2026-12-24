@@ -29,7 +29,7 @@ import { LanguageService } from '../../core/services/language.service';
     .stats-heading h2{margin:16px 0 0;color:var(--ink);font-size:clamp(34px,3.9vw,50px);line-height:1.4}
     .stats-heading>span{display:block;margin-top:14px;color:var(--muted);font-size:16px;line-height:1.9;max-width:52ch}
     .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--rule)}
-    .stat-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:34px 24px 8px;border-inline-start:1px solid var(--rule)}
+    .stat-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:34px 24px 8px;border-inline-start:1px solid var(--rule);background:transparent;border-radius:0;box-shadow:none;border-top:0;border-bottom:0;border-inline-end:0}
     .stat-card:first-child{padding-inline-start:0;border-inline-start:0}
     .stat-card strong{color:var(--ink);font-size:clamp(44px,4.6vw,64px);line-height:1;letter-spacing:0}
     .stat-card span{color:var(--muted);font-size:16px;line-height:1.7}

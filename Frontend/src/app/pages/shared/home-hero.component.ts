@@ -51,7 +51,7 @@ import { LanguageService } from '../../core/services/language.service';
     .eyebrow i{display:block;width:34px;height:1px;background:var(--gold);flex:none}
     h1{grid-column:1/span 7;grid-row:2;margin:0;color:var(--ink);font-size:clamp(40px,4.6vw,64px);line-height:1.42;font-weight:400;letter-spacing:0}
     h1 em{display:block;font-style:normal;color:var(--ink)}
-    .hero-side{grid-column:9/span 4;grid-row:2;align-self:end;padding-bottom:6px}
+    .hero-side{grid-column:9/span 4;grid-row:2;align-self:start;padding-top:6px}
     .hero-lede{margin:0;color:var(--body);font-size:20px;line-height:1.9;max-width:34ch}
     .hero-actions{display:flex;flex-direction:column;gap:12px;margin-top:32px;max-width:280px}
     .hero-facts{grid-column:1/span 12;grid-row:3;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:24px;margin:64px 0 0;padding:26px 0 28px;border-top:1px solid var(--rule)}
@@ -76,7 +76,8 @@ import { LanguageService } from '../../core/services/language.service';
     @media(max-width:700px){
       .hero{padding:44px 0 0}
       .wrap{padding:0 20px}
-      .eyebrow{margin-bottom:26px}
+      .eyebrow{margin-bottom:26px;font-size:15px;gap:10px}
+      .eyebrow .lat{display:none}
       h1{font-size:36px;line-height:1.5}
       .hero-lede{font-size:17px;line-height:1.9}
       .hero-actions{flex-direction:column;gap:10px}

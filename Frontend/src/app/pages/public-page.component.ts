@@ -226,7 +226,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .about-copy{grid-column:1/span 7}
     .about-portrait{grid-column:9/span 4;margin:0}
-    .about-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.02)}
+    .about-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.02)}
     .about-portrait figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;border-top:1px solid var(--rule);margin-top:16px}
     .portrait-name{color:var(--ink);font-size:16px;line-height:1.7}
     .portrait-role{color:var(--muted);font-size:14px;line-height:1.7}
