@@ -37,6 +37,9 @@ import { consultationLink } from '../core/public-routes';
               <p>
                 {{ ar ? 'نغطي تأسيس الشركات، والحوكمة، والعقود، والمنازعات، والامتثال، ضمن فريق واحد يتابع الملف من أوله لآخره.' : 'We cover incorporation, governance, contracts, disputes and compliance within one team that follows a matter from beginning to end.' }}
               </p>
+              <p>
+                {{ ar ? 'ونبقى مع العميل بعد التنفيذ: متابعة دورية، وتحديث لما يتغيّر من الأنظمة، ومراجعة لما تم بناؤه.' : 'We stay with the client after execution: periodic follow-up, updates as regulations change, and a review of what has been built.' }}
+              </p>
             </div>
             <a class="text-link" [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'تعرف علينا أكثر' : 'More about us' }}<span aria-hidden="true">↗</span></a>
           </div>
@@ -239,7 +242,7 @@ import { consultationLink } from '../core/public-routes';
     .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:12px 14px 14px}
     /* the portrait's own backdrop is near-black; inset it and give it a visible
        rule so it reads as a framed plate inside the card, not a hole in it */
-    .about-card-photo{display:block;width:100%;height:auto;background:#111;border:1px solid rgba(237,228,211,.30)}
+    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.30)}
     .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:18px 2px 0}
     .about-card-lockup{display:block;width:168px;max-width:64%;height:auto;opacity:.95}
     .about-card-name{margin:12px 0 0;padding-top:10px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
@@ -251,6 +254,7 @@ import { consultationLink } from '../core/public-routes';
     .about-card-vision:hover{border-color:var(--on-dark)}
     .about-body{margin:26px 0 0;max-width:70ch}
     .about-body p{font-size:20px;line-height:1.9;color:var(--body)}
+    .about-body p+p{margin-top:16px}
     .text-link{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding-bottom:4px;border-bottom:1px solid var(--rule-strong);color:var(--ink);font-size:17px;text-decoration:none;transition:border-color .18s ease,color .18s ease}
     .text-link:hover{border-color:var(--ink);color:var(--charcoal)}
 
