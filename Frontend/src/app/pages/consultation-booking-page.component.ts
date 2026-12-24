@@ -36,7 +36,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
             <span>{{ ar ? 'تفضل التواصل مباشرة؟' : 'Prefer to speak with us?' }}</span>
             <a href="https://wa.me/966570907930" target="_blank" rel="noopener noreferrer">{{ ar ? 'تواصل عبر واتساب' : 'Message us on WhatsApp' }} <span aria-hidden="true">↗</span></a>
           </div>
-          <img class="booking-watermark" src="assets/brand/tadeed-law-logo.png" alt="" aria-hidden="true" />
+          
         </div>
         }
 

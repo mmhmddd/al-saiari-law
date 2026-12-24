@@ -13,7 +13,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
     <app-site-navbar />
     <main class="about-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <section class="about-hero">
-        <div class="about-hero-mark" aria-hidden="true"><img src="assets/brand/tadeed-law-logo-light.png" alt="" /></div>
+        
         <h1>@if (ar) { <span>رؤية قانونية واضحة،</span><span>وشراكة تبني الثقة.</span> } @else { <span>Clear legal vision.</span><span>Partnership built on trust.</span> }</h1>
         <p class="hero-lead">{{ ar ? 'نرافق الشركات والأفراد في قراراتهم القانونية برؤية عملية، وعناية مهنية، وفهم دقيق لما يهمهم.' : 'We guide businesses and individuals through important legal decisions with practical insight, professional care, and a clear understanding of what matters to them.' }}</p>
         <a class="hero-cta hero-primary" [routerLink]="['/', i18n.locale(), 'contact']">{{ ar ? '\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627' : 'Contact us' }} <span class="button-icon" aria-hidden="true">&#8599;</span></a>
@@ -110,7 +110,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
       </section>
 
       <section class="commitment-section" aria-labelledby="commitment-heading">
-        <div class="commitment-art"><img src="assets/brand/tadeed-law-logo-light.png" alt="" aria-hidden="true" /></div>
+        
         <div class="commitment-copy">
           <p class="eyebrow">{{ ar ? 'التزامنا تجاهك' : 'OUR COMMITMENT' }}</p>
           <h2 id="commitment-heading">{{ ar ? 'نبدأ بالاستماع، ثم نرسم الطريق معك.' : 'We listen first, then find the way forward with you.' }}</h2>

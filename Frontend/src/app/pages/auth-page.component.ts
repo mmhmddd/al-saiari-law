@@ -14,8 +14,7 @@ import { LanguageService } from '../core/services/language.service';
     <main class="auth-screen" [attr.dir]="i18n.direction()">
       <section class="auth-brand">
         <div class="auth-brand-inner">
-          <span class="auth-brand-monogram" aria-hidden="true"><img src="assets/consultation-logo-watermark.png" alt="" /></span>
-          <img src="assets/brand/tadeed-law-logo.png" [alt]="i18n.t('brand.name')">
+          <img src="assets/brand/tadeed-lockup-light.png" [alt]="i18n.t('brand.name')" width="1071" height="176" />
           <span class="auth-brand-rule"></span>
           <p>{{i18n.locale()==='ar'?'تميز قانوني مبني على الثقة':'LEGAL EXCELLENCE BUILT ON TRUST'}}</p>
           <small>{{i18n.locale()==='ar'?'بوابة آمنة لإدارة المكتب':'A secure portal for your firm'}}</small>

@@ -315,3 +315,32 @@ html[lang="en"] body{font-family:var(--font-en)}
 .tw-label i{display:block;width:34px;height:1px;background:var(--gold);flex:none}
 .tw-rule{height:1px;background:var(--rule);border:0;margin:0}
 @media(max-width:700px){.tw-wrap{padding:0 20px}}
+
+/* ============================================================
+   Admin and booking surfaces follow the same identity
+   ============================================================ */
+.auth-screen{background:var(--sand);grid-template-columns:minmax(320px,.85fr) minmax(440px,1.15fr)}
+.auth-brand{background:var(--charcoal);padding:clamp(32px,7vw,80px)}
+.auth-brand::before,.auth-brand::after{display:none}
+.auth-brand-inner{width:min(360px,100%)}
+.auth-brand img{display:block;width:min(320px,100%);height:auto;max-height:none;background:transparent;border:0;border-radius:0;padding:0}
+.auth-brand-rule{width:40px;height:1px;background:var(--gold);margin:30px 0 22px}
+.auth-brand p{margin:0 0 10px;color:var(--on-dark);font-size:19px;line-height:1.8;letter-spacing:0}
+.auth-brand-inner>small{color:var(--on-dark-muted);font-size:14px;letter-spacing:0}
+.auth-panel{padding:clamp(28px,5vw,64px)}
+.auth-card{width:min(440px,100%);padding:clamp(26px,4vw,42px);background:var(--surface);border:1px solid var(--rule);border-radius:0;box-shadow:none}
+.auth-kicker{color:var(--gold);font-size:12px;letter-spacing:.14em}
+.auth-kicker i{display:none}
+.auth-card h1{font-size:clamp(26px,3vw,32px);line-height:1.4;color:var(--ink);margin:10px 0 6px}
+.auth-card>header>p{color:var(--muted);font-size:16px;line-height:1.8}
+.auth-card label{color:var(--ink);font-size:15px}
+.auth-card input{border:1px solid var(--rule-strong);border-radius:0;background:#fff;min-height:48px;padding:11px 13px}
+.auth-card input:hover{border-color:var(--muted)}
+.auth-card input:focus{outline:none;border-color:var(--gold);box-shadow:none}
+.auth-submit,.primary-button{border-radius:0;background:var(--charcoal);border-color:var(--charcoal);color:var(--on-dark)}
+.primary-button:hover,.auth-submit:hover{background:var(--charcoal-deep);border-color:var(--charcoal-deep)}
+.field-hint{color:var(--muted);font-size:13px}
+.auth-links a{color:var(--ink);border-bottom:1px solid var(--rule-strong);text-decoration:none}
+.auth-links a:hover{border-color:var(--ink)}
+.booking-page,.booking-shell{background:var(--sand)}
+@media(max-width:700px){.auth-screen{grid-template-columns:1fr}.auth-brand{padding:32px 22px;min-height:0}.auth-brand img{width:min(260px,80%)}}

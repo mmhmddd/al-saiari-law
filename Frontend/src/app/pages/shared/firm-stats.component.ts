@@ -22,20 +22,19 @@ import { LanguageService } from '../../core/services/language.service';
     </section>
   `,
   styles: [`
-    :host{display:block;padding:clamp(42px,6vw,76px) clamp(20px,7.7vw,116px);background:#fff}
-    .firm-stats{max-width:1440px;margin:0 auto;padding:clamp(26px,3.4vw,50px);overflow:hidden;border:1px solid #c6a66b55;border-radius:16px;background:linear-gradient(145deg,#242321 0%,#171716 58%,#0d0d0d 100%);box-shadow:0 18px 45px #17161418}
-    .stats-heading{max-width:760px;margin:0 auto clamp(22px,3vw,38px);text-align:center}
-    .stats-heading>p{margin:0 0 8px;color:#d8bd8e;font-size:11px;font-weight:700;letter-spacing:.17em}
-    .stats-heading h2{margin:0;color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4vw,46px);font-weight:600;line-height:1.25;letter-spacing:-.025em}
-    .stats-heading>span{display:block;margin-top:10px;color:#d6d1c7;font-size:clamp(14px,1.4vw,17px);line-height:1.8}
-    :host-context(.is-ar) .stats-heading h2,:host-context(.is-ar) .stats-heading>span{font-family:'SFMada',Georgia,serif;letter-spacing:0}
-    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,20px)}
-    .stat-card{min-width:0;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 14px;border:1px solid #c6a66b30;border-radius:13px;background:linear-gradient(155deg,#ffffff12,#ffffff08);text-align:center;color:#fff}
-    .stat-card strong{color:#d8bd8e;font:700 clamp(48px,6vw,76px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
-    .stat-card span{color:#f5f3ee;font-size:clamp(14px,1.35vw,18px);font-weight:700;line-height:1.5}
-    :host-context(.is-ar) .stat-card span{font-family:'SFMada',Georgia,serif}
-    @media(max-width:760px){:host{padding:38px 22px}.firm-stats{padding:20px}.stats-heading{margin-bottom:22px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card{min-height:150px}.stat-card strong{font-size:clamp(46px,11vw,64px)}}
-    @media(max-width:420px){:host{padding:30px 16px}.firm-stats{padding:14px;border-radius:12px}.stats-grid{gap:9px}.stat-card{min-height:132px;padding:15px 8px}.stat-card span{font-size:13px}}
+    :host{display:block;background:var(--sand)}
+    .firm-stats{width:100%;max-width:var(--container);margin:0 auto;padding:96px var(--gutter) 0}
+    .stats-heading>p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;letter-spacing:.04em}
+    .stats-heading h2{margin:14px 0 0;color:var(--ink);font-size:clamp(28px,2.9vw,36px);line-height:1.45}
+    .stats-heading>span{display:block;margin-top:12px;color:var(--muted);font-size:15px;line-height:1.9;max-width:54ch}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--rule)}
+    .stat-card{min-width:0;display:flex;flex-direction:column;gap:6px;padding:28px 24px 30px;border-bottom:1px solid var(--rule);border-inline-start:1px solid var(--rule)}
+    .stat-card:first-child{border-inline-start:0}
+    .stat-card strong{color:var(--ink);font-size:clamp(34px,3.4vw,46px);line-height:1.2;letter-spacing:0}
+    .stat-card span{color:var(--muted);font-size:15px;line-height:1.7}
+    @media(max-width:900px){.firm-stats{padding-top:64px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card:nth-child(3){border-inline-start:0}.stat-card{padding:24px 18px 26px}}
+    @media(max-width:700px){.firm-stats{padding:64px 20px 0}}
+    @media(max-width:420px){.stat-card{padding:20px 14px 22px}.stat-card strong{font-size:32px}}
   `],
 })
 export class FirmStatsComponent implements AfterViewInit, OnDestroy {
