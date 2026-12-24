@@ -23,40 +23,57 @@ interface PublicArticle {
   template: `
     <main class="articles-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <app-site-navbar />
-      <header class="articles-hero">
-        <p class="eyebrow">{{ ar ? 'رؤى ومقالات قانونية' : 'LEGAL INSIGHTS & ARTICLES' }}</p>
-        <h1>{{ ar ? 'معرفة عملية لقراراتك القادمة.' : 'Practical insight for your next decision.' }}</h1>
-        <p>{{ ar ? 'مقالات ثنائية اللغة حول مسائل الأعمال والقانون في المملكة.' : 'Bilingual perspectives on business and legal matters in Saudi Arabia.' }}</p>
+
+      <header class="page-head">
+        <div class="wrap">
+          <p class="tw-label"><span>{{ ar ? 'المدونات' : 'Blog' }}</span><span class="lat">BLOG</span><i aria-hidden="true"></i></p>
+          <h1>{{ ar ? 'معرفة عملية لقراراتك القادمة.' : 'Practical insight for your next decision.' }}</h1>
+          <p class="page-lead">{{ ar ? 'مقالات حول مسائل الأعمال والقانون في المملكة العربية السعودية.' : 'Perspectives on business and legal matters in Saudi Arabia.' }}</p>
+          <div class="page-rule"></div>
+        </div>
       </header>
-      <section class="articles-content" aria-label="Articles">
-        @if (loading) { <p class="articles-state" role="status">{{ ar ? 'جارٍ تحميل المقالات…' : 'Loading articles…' }}</p> }
-        @else if (!articles.length) { <p class="articles-state">{{ ar ? 'لا توجد مقالات منشورة حالياً.' : 'No articles are published yet.' }}</p> }
-        @else {
-          <div class="article-grid">
-            @for (article of articles; track article.slug) {
-              <article class="article-card">
-                <a class="article-image-wrap" [routerLink]="['/', i18n.locale(), 'articles', article.slug]" [attr.aria-label]="(ar ? 'اقرأ المقال: ' : 'Read article: ') + article.title">
-                  <img [src]="article.featuredImage?.url || fallbackImage" [alt]="article.imageAlt || article.title" loading="lazy" />
-                  <span class="article-image-overlay"><strong>{{ article.title }}</strong><span>{{ ar ? 'اقرأ المقال' : 'Read article' }} ↗</span></span>
-                </a>
-                <div class="article-card-copy">
-                  <div class="article-meta"><span>{{ article.category }}</span>@if (article.publishedAt) { <time [attr.datetime]="article.publishedAt">{{ article.publishedAt | date:'mediumDate' }}</time> }</div>
-                  <h2><a [routerLink]="['/', i18n.locale(), 'articles', article.slug]">{{ article.title }}</a></h2>
-                  <p>{{ article.excerpt }}</p>
-                  <a class="article-read-more" [routerLink]="['/', i18n.locale(), 'articles', article.slug]">{{ ar ? 'اقرأ المقال كاملاً' : 'Read the full article' }} <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-            }
-          </div>
-        }
+
+      <section class="page-section" aria-label="Articles">
+        <div class="wrap">
+          @if (loading) { <p class="articles-state" role="status">{{ ar ? 'جارٍ تحميل المقالات…' : 'Loading articles…' }}</p> }
+          @else if (!articles.length) { <p class="articles-state">{{ ar ? 'لا توجد مقالات منشورة حالياً.' : 'No articles are published yet.' }}</p> }
+          @else {
+            <ul class="page-list">
+              @for (article of articles; track article.slug) {
+                <li>
+                  <a [routerLink]="['/', i18n.locale(), 'articles', article.slug]">
+                    <span>
+                      <span class="name">{{ article.title }}</span>
+                      @if (article.excerpt) { <span class="desc">{{ article.excerpt }}</span> }
+                    </span>
+                    <span class="more">{{ ar ? 'اقرأ المقال' : 'Read article' }}<span aria-hidden="true"> ↗</span></span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </div>
       </section>
+
+      <section class="page-cta">
+        <div class="wrap">
+          <p class="tw-label on-dark"><span>{{ ar ? 'خطوتك القادمة' : 'Next step' }}</span><span class="lat">CONSULTATION</span><i aria-hidden="true"></i></p>
+          <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا.' : 'Book your first consultation free.' }}</h2>
+          <p>{{ ar ? 'أخبرنا بما تحتاجه، وسنوضح لك الخطوة القانونية التالية.' : 'Tell us what you need and our legal team will point you to the right next step.' }}</p>
+          <a class="btn" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
+        </div>
+      </section>
+
       <app-site-footer />
     </main>
   `,
-  styles: [`.articles-page{min-height:100vh;background:#f7f6f3;color:var(--ink);font-family:var(--font)}.articles-hero{padding:clamp(64px,9vw,120px) clamp(24px,10vw,150px);background:#191815;color:#fff}.eyebrow{margin:0 0 17px;color:#d0b783;font-size:11px;letter-spacing:.14em}.articles-hero h1{max-width:900px;margin:0;font-size:clamp(40px,6vw,72px);line-height:1.25}.is-ar .articles-hero h1{line-height:1.5}.articles-hero>p:last-child{max-width:650px;margin:20px 0 0;color:#d2d0ca;font-size:18px;line-height:1.9}.articles-content{max-width:1480px;min-height:40vh;margin:auto;padding:clamp(48px,7vw,90px) clamp(20px,7vw,100px)}.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}.article-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #e5e1d8;background:#fff;box-shadow:0 8px 26px #1c1a1510;transition:transform .25s ease,box-shadow .25s ease}.article-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1c1a151a}.article-image-wrap{position:relative;display:block;height:clamp(210px,21vw,290px);overflow:hidden;background:#d8d1c4}.article-image-wrap img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55);transition:transform .55s ease,filter .35s ease}.article-card:hover img{transform:scale(1.04);filter:grayscale(.1)}.article-image-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:22px;color:#fff;background:linear-gradient(0deg,#171614e8,transparent 88%)}.article-image-overlay strong{font-size:23px;line-height:1.4}.article-image-overlay>span{color:#e5d1aa;font-size:13px}.article-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:20px 22px 24px}.article-meta{display:flex;align-items:center;gap:12px;margin-bottom:13px;color:#8a7047;font-size:11px}.article-meta time{color:#858178}.article-card h2{margin:0 0 10px;font-size:24px;line-height:1.45}.article-card h2 a{color:inherit}.article-card-copy>p{margin:0 0 22px;color:#69665e;font-size:14px;line-height:1.9}.article-read-more{display:inline-flex;gap:11px;margin-top:auto;padding-bottom:5px;border-bottom:1px solid #a77d50;color:#735d39;font-size:13px}.articles-state{padding:55px 20px;text-align:center;color:#74716a}@media(max-width:900px){.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.articles-hero{padding:58px 22px}.articles-hero h1{font-size:42px}.articles-content{padding:42px 18px 60px}.article-grid{grid-template-columns:1fr;gap:18px}.article-image-wrap{height:235px}.article-card h2{font-size:22px}}@media(prefers-reduced-motion:reduce){.article-card,.article-image-wrap img{transition:none}}
-  `,
-    `.articles-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:360px;overflow:hidden;background:linear-gradient(90deg,#171614f2 0%,#171614d9 55%,#17161470 100%),url("/assets/brand/legal-office-hero-poster.jpg") center 48%/cover;color:#fff}.articles-hero:after{content:"";position:absolute;inset:22px;border:1px solid #d7c29a44;pointer-events:none}.articles-hero>*{position:relative;z-index:1}.articles-page[dir=rtl] .articles-hero{background:linear-gradient(270deg,#171614f2 0%,#171614d9 55%,#17161470 100%),url("/assets/brand/legal-office-hero-poster.jpg") center 48%/cover}`
-  ],
+  styles: [`
+    :host{display:block;background:var(--sand)}
+    .wrap{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+    .articles-state{margin:0;color:var(--muted);font-size:17px;line-height:1.9}
+    .tw-label.on-dark,.tw-label.on-dark .lat{color:var(--on-dark-muted)}
+    @media(max-width:700px){.wrap{padding:0 20px}}
+  `],
 })
 export class ArticlesPageComponent {
   readonly i18n = inject(LanguageService);
