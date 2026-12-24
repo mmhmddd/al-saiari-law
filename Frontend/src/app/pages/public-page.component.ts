@@ -42,7 +42,7 @@ import { consultationLink } from '../core/public-routes';
           </div>
 
           <figure class="about-card">
-            <img class="about-card-photo" src="assets/brand/crown-prince-card.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="900" height="1120" />
+            <img class="about-card-photo" src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="900" height="1080" />
             <div class="about-card-body">
               <img class="about-card-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" loading="lazy" />
               <p class="about-card-name">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'HRH Prince Mohammed bin Salman' }}</p>
@@ -236,13 +236,13 @@ import { consultationLink } from '../core/public-routes';
     .about{padding:96px 0 0}
     .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .about-copy{grid-column:1/span 6;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
-    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:14px 16px 18px}
+    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:12px 14px 14px}
     /* the portrait's own backdrop is near-black; inset it and give it a visible
        rule so it reads as a framed plate inside the card, not a hole in it */
-    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:9/7;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.30)}
-    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:12px 4px 0}
+    .about-card-photo{display:block;width:100%;height:auto;background:#111;border:1px solid rgba(237,228,211,.30)}
+    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:18px 2px 0}
     .about-card-lockup{display:block;width:168px;max-width:64%;height:auto;opacity:.95}
-    .about-card-name{margin:8px 0 0;padding-top:10px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
+    .about-card-name{margin:12px 0 0;padding-top:10px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
     .about-card-role{margin:0;color:var(--on-dark-muted);font-size:13px;line-height:1.7}
     .about-card-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;min-height:46px;padding:0 16px;background:var(--sand);border:1px solid var(--sand);color:var(--charcoal);font-size:15px;line-height:1.4;text-decoration:none;transition:background .18s ease,border-color .18s ease}
     .about-card-dl:hover{background:#F6EFE2;border-color:#F6EFE2}
@@ -346,7 +346,6 @@ import { consultationLink } from '../core/public-routes';
     @media(max-width:900px){
       .about-copy{grid-column:1/span 12}
       .about-card{grid-column:1/span 12;max-width:360px;margin-top:36px}
-      .about-card-photo{aspect-ratio:4/5}
       .service-list{columns:1}
       .faq-section{grid-template-columns:minmax(0,1fr);gap:32px}
       .partner-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
