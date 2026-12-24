@@ -210,7 +210,29 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
     .booking-page:not(.embedded):not(.form-only) .details-divider{border-top-color:#e5ded2}
     @media(max-width:900px){.booking-page:not(.embedded):not(.form-only) .booking-shell{grid-template-columns:1fr;gap:28px;max-width:820px;min-height:0;padding:46px 28px 58px}.booking-page:not(.embedded):not(.form-only) .booking-intro{max-width:none}}
     @media(max-width:740px){.booking-page:not(.embedded):not(.form-only) .booking-shell{gap:20px;padding:30px 18px 42px}.booking-page:not(.embedded):not(.form-only) .booking-intro{padding:27px 22px;border-radius:12px}.booking-page:not(.embedded):not(.form-only) .booking-panel{padding:24px 19px;border-radius:12px}}
-    @media(max-width:380px){.booking-page:not(.embedded):not(.form-only) .booking-shell{padding-inline:14px}.booking-page:not(.embedded):not(.form-only) .booking-intro{padding:23px 18px}.booking-page:not(.embedded):not(.form-only) .booking-panel{padding:21px 15px}}`
+    @media(max-width:380px){.booking-page:not(.embedded):not(.form-only) .booking-shell{padding-inline:14px}.booking-page:not(.embedded):not(.form-only) .booking-intro{padding:23px 18px}.booking-page:not(.embedded):not(.form-only) .booking-panel{padding:21px 15px}}
+    /* ---------- identity layer ---------- */
+    :host{--ink:#2D2922;--muted:#6E6A60;--line:#DED4C0;--gold:#A77D50;color:var(--body)}
+    .booking-page,.booking-page.embedded{background:var(--sand);color:var(--body)}
+    .booking-page:not(.embedded):not(.form-only) .booking-shell{background:var(--sand);border-bottom:1px solid var(--rule);max-width:var(--container);padding-inline:var(--gutter)}
+    .booking-page.embedded .booking-shell{max-width:var(--container);padding:88px var(--gutter);gap:56px;align-items:start}
+    .booking-intro h1{font-size:clamp(34px,3.9vw,50px);line-height:1.4;color:var(--ink);margin:14px 0 0}
+    .booking-intro .eyebrow{color:var(--muted);font-size:14px;letter-spacing:.04em}
+    .booking-lead{margin:16px 0 0;color:var(--muted);font-size:17px;line-height:1.9;max-width:44ch}
+    .booking-points{border-top:1px solid var(--rule);margin-top:32px}
+    .booking-points>div{border-bottom:1px solid var(--rule);padding:16px 0;background:none}
+    .booking-points p{margin:0;color:var(--body);font-size:16px;line-height:1.8}
+    .booking-contact{margin-top:24px}
+    .booking-contact span{color:var(--muted);font-size:15px}
+    .booking-contact a{color:var(--ink);border-bottom:1px solid var(--gold);text-decoration:none}
+    .booking-panel,.booking-page:not(.embedded):not(.form-only) .booking-panel{background:transparent;border:1px solid var(--rule);border-radius:0;box-shadow:none;padding:clamp(24px,3vw,40px)}
+    .booking-panel input,.booking-panel select,.booking-panel textarea{border-radius:0;border-color:var(--rule-strong);background:#fff;min-height:48px}
+    .booking-panel input:focus,.booking-panel select:focus,.booking-panel textarea:focus{border-color:var(--gold);box-shadow:none}
+    .booking-panel .primary-button,.booking-panel button[type=submit]{border-radius:0;background:var(--charcoal);border-color:var(--charcoal);color:var(--on-dark)}
+    .panel-heading h2,.panel-heading h3{color:var(--ink)}
+    .calendar-day,.time-option,.picker-dialog{border-radius:0}
+    @media(max-width:740px){.booking-page.embedded .booking-shell{padding:56px 20px}}
+`
   ],
 })
 export class ConsultationBookingPageComponent implements OnDestroy {

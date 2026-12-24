@@ -24,26 +24,27 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
 
       <app-home-hero />
 
-      <section class="band" [attr.aria-label]="ar ? 'الرياض' : 'Riyadh'">
-        <figure>
-          <img src="assets/brand/about-saudi-law.jpg" [alt]="ar ? 'الرياض، المملكة العربية السعودية' : 'Riyadh, Saudi Arabia'" loading="lazy" />
-          <figcaption>
-            <span>{{ ar ? 'الرياض، المملكة العربية السعودية' : 'Riyadh, Saudi Arabia' }}</span>
-            <span class="lat">RIYADH · SAUDI ARABIA</span>
-          </figcaption>
-        </figure>
-      </section>
-
       <section class="about" id="about">
-        <div class="wrap">
-          <p class="tw-label"><span>{{ ar ? 'من نحن' : 'About' }}</span><span class="lat">ABOUT</span><i aria-hidden="true"></i></p>
-          <h2>{{ ar ? 'شريك قانوني استراتيجي للأعمال.' : 'A strategic legal partner in business.' }}</h2>
-          <div class="about-body">
-            <p>
-              {{ ar ? 'نقدّم للشركات والمؤسسات مشورة قانونية عملية تواكب دورة أعمالها؛ من تأسيس الكيانات وتنظيم الحوكمة وصياغة العقود، إلى إدارة المنازعات والامتثال للأنظمة السعودية. نعمل كشريك قانوني يوازن بين حماية المصالح وتمكين القرار، برؤية تواكب تطورات السوق ومستهدفات رؤية السعودية 2030.' : 'A licensed Saudi law firm delivering integrated legal services to businesses and organizations. Our experienced team supports clients across commercial law, corporate governance, contracts, disputes and regulatory compliance. We work with precision, transparency and responsiveness to protect client interests and support their goals in a changing Saudi market.' }}
-            </p>
+        <div class="wrap about-grid">
+          <div class="about-copy">
+            <p class="tw-label"><span>{{ ar ? 'من نحن' : 'About' }}</span><span class="lat">ABOUT</span><i aria-hidden="true"></i></p>
+            <h2>{{ ar ? 'شريك قانوني استراتيجي للأعمال.' : 'A strategic legal partner in business.' }}</h2>
+            <div class="about-body">
+              <p>
+                {{ ar ? 'نقدّم للشركات والمؤسسات مشورة قانونية عملية تواكب دورة أعمالها؛ من تأسيس الكيانات وتنظيم الحوكمة وصياغة العقود، إلى إدارة المنازعات والامتثال للأنظمة السعودية. نعمل كشريك قانوني يوازن بين حماية المصالح وتمكين القرار، برؤية تواكب تطورات السوق ومستهدفات رؤية السعودية 2030.' : 'A licensed Saudi law firm delivering integrated legal services to businesses and organizations. Our experienced team supports clients across commercial law, corporate governance, contracts, disputes and regulatory compliance. We work with precision, transparency and responsiveness to protect client interests and support their goals in a changing Saudi market.' }}
+              </p>
+            </div>
+            <a class="text-link" [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'تعرف علينا أكثر' : 'More about us' }}<span aria-hidden="true">↗</span></a>
           </div>
-          <a class="text-link" [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'تعرف علينا أكثر' : 'More about us' }}<span aria-hidden="true">↗</span></a>
+
+          <figure class="about-portrait">
+            <img src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد ورئيس مجلس الوزراء' : 'His Royal Highness Prince Mohammed bin Salman, Crown Prince and Prime Minister'" loading="lazy" />
+            <figcaption>
+              <span class="portrait-name">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'HRH Prince Mohammed bin Salman' }}</span>
+              <span class="portrait-role">{{ ar ? 'ولي العهد ورئيس مجلس الوزراء' : 'Crown Prince and Prime Minister' }}</span>
+              <a class="btn btn--ghost" href="https://www.vision2030.gov.sa" target="_blank" rel="noopener noreferrer">{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}<span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -60,6 +61,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
                   <span class="service-text">
                     <span class="service-name">{{ ar ? service.ar : service.en }}</span>
                     <span class="service-desc">{{ ar ? service.descAr : service.descEn }}</span>
+                    <span class="more">{{ ar ? 'المزيد' : 'Read more' }}<span aria-hidden="true">↗</span></span>
                   </span>
                 </a>
               </li>
@@ -72,11 +74,13 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       <section class="partners" aria-labelledby="home-partners-heading">
         <div class="wrap">
           <p class="tw-label"><span id="home-partners-heading">{{ ar ? 'شركاء' : 'Partners' }}</span><span class="lat">PARTNERS</span><i aria-hidden="true"></i></p>
-          <ul class="partner-strip">
-            @for (partner of partners; track partner.nameEn) {
-              <li><img [src]="partner.logo" [alt]="ar ? partner.nameAr : partner.nameEn" loading="lazy" /></li>
-            }
-          </ul>
+          <div class="partner-viewport">
+            <ul class="partner-track">
+              @for (partner of partnerLoop; track $index) {
+                <li><img [src]="partner.logo" [alt]="$index < partners.length ? (ar ? partner.nameAr : partner.nameEn) : ''" loading="lazy" /></li>
+              }
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -92,8 +96,8 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
           <div class="vision-grid">
             <div class="vision-copy">
               <p class="lead">{{ ar ? 'نواكب ما تتطلبه رؤية المملكة ٢٠٣٠ من بيئة أعمال واضحة ومنظّمة.' : 'We keep pace with what Vision 2030 asks of a clear, well-ordered business environment.' }}</p>
-              <p class="body">{{ ar ? 'ندعم عملاءنا في تأسيس أعمالهم ونموّها، وحماية حقوقهم، وإدارة مخاطرهم القانونية.' : 'We support our clients as they establish and grow, protect their rights and manage legal risk.' }}</p>
-              <a class="btn btn--on-dark" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
+              <p class="body">{{ ar ? 'ندعم عملاءنا في تأسيس أعمالهم ونموّها، وحماية حقوقهم، وإدارة مخاطرهم القانونية. نقرأ المشروع قبل أن يُبنى، ونضع العقود والحوكمة في مكانها الصحيح من البداية، ونتابع التنفيذ مع الجهات النظامية خطوة بخطوة. عملنا أن تنتقل الفكرة إلى كيان قائم، وأن يبقى القرار التجاري قراراً قانونياً سليماً في الوقت نفسه.' : 'We support our clients as they establish and grow, protect their rights and manage legal risk. We read a project before it is built, put contracts and governance in the right place from the start, and follow each step with the regulatory authorities. Our work is to move an idea into a standing entity while keeping every commercial decision legally sound.' }}</p>
+              <p class="body">{{ ar ? 'هذا ما تعنيه رؤية ٢٠٣٠ على مستوى المكتب: بيئة أعمال تعرف قواعدها، وتنمو داخل إطار واضح.' : 'That is what Vision 2030 means at the level of a practice: a business environment that knows its rules and grows inside a clear frame.' }}</p>
             </div>
             <figure class="vision-portrait">
               <div class="portrait-inner">
@@ -103,12 +107,15 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
             </figure>
             <img class="vision-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" loading="lazy" width="1071" height="176" />
           </div>
+          <div class="vision-cta">
+            <a class="btn" [routerLink]="['/', i18n.locale(), 'consultation']">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
+          </div>
         </div>
       </section>
 
       <section class="articles" id="insights">
         <div class="wrap">
-          <p class="tw-label"><span>{{ ar ? 'المقالات' : 'Articles' }}</span><span class="lat">ARTICLES</span><i aria-hidden="true"></i></p>
+          <p class="tw-label"><span>{{ ar ? 'المدونات' : 'Blog' }}</span><span class="lat">BLOG</span><i aria-hidden="true"></i></p>
           <h2>{{ ar ? 'ما نكتبه عن القانون في السعودية.' : 'What we write about Saudi law.' }}</h2>
           <hr class="tw-rule" />
           <ul class="article-list">
@@ -117,11 +124,12 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
                 <button type="button" (click)="selectedArticle = article">
                   <span class="article-title">{{ ar ? article.titleAr : article.titleEn }}</span>
                   <span class="article-meta">{{ ar ? article.categoryAr : article.categoryEn }}<span aria-hidden="true"> · </span>{{ article.date }}</span>
+                  <span class="article-more">{{ ar ? 'اقرأ المقال' : 'Read article' }}<span aria-hidden="true">↗</span></span>
                 </button>
               </li>
             }
           </ul>
-          <a class="btn btn--ghost" [routerLink]="['/', i18n.locale(), 'articles']">{{ ar ? 'جميع المقالات' : 'All articles' }}</a>
+          <a class="btn btn--ghost" [routerLink]="['/', i18n.locale(), 'articles']">{{ ar ? 'جميع المدونات' : 'All articles' }}</a>
         </div>
         @if (selectedArticle; as article) {
           <div class="article-modal-backdrop" (click)="selectedArticle = null">
@@ -211,17 +219,18 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     :host{display:block}
     .site{background:var(--sand);color:var(--body)}
     .wrap{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
-    .site h2{font-size:clamp(28px,2.9vw,36px);line-height:1.45;color:var(--ink);margin:18px 0 0;max-width:26ch}
-
-    /* ---------- photo band ---------- */
-    .band{padding:0}
-    .band figure{margin:0}
-    .band img{display:block;width:100%;height:clamp(240px,32vw,460px);object-fit:cover;object-position:center 42%;filter:grayscale(1) contrast(1.02)}
-    .band figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:var(--container);margin:0 auto;padding:12px var(--gutter) 0;color:var(--muted);font-size:14px;line-height:1.7}
-    .band .lat{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+    .site h2{font-size:clamp(34px,3.9vw,50px);line-height:1.4;color:var(--ink);margin:18px 0 0;max-width:22ch}
 
     /* ---------- about ---------- */
     .about{padding:96px 0 0}
+    .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+    .about-copy{grid-column:1/span 7}
+    .about-portrait{grid-column:9/span 4;margin:0}
+    .about-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.02)}
+    .about-portrait figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;border-top:1px solid var(--rule);margin-top:16px}
+    .portrait-name{color:var(--ink);font-size:16px;line-height:1.7}
+    .portrait-role{color:var(--muted);font-size:14px;line-height:1.7}
+    .about-portrait .btn{margin-top:14px;min-height:44px;padding:0 18px;font-size:15px}
     .about-body{margin:26px 0 0;max-width:64ch}
     .about-body p{font-size:20px;line-height:1.9;color:var(--body)}
     .text-link{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding-bottom:4px;border-bottom:1px solid var(--rule-strong);color:var(--ink);font-size:17px;text-decoration:none;transition:border-color .18s ease,color .18s ease}
@@ -238,14 +247,20 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .service-text{display:block;min-width:0}
     .service-name{display:block;color:var(--ink);font-size:24px;line-height:1.6;transition:color .18s ease}
     .service-desc{display:block;margin-top:6px;color:var(--muted);font-size:15px;line-height:1.85}
+    .more{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding-bottom:3px;border-bottom:1px solid var(--rule-strong);color:var(--gold);font-size:14px;line-height:1.6;transition:border-color .18s ease,color .18s ease}
+    .service-list a:hover .more{color:var(--ink);border-color:var(--ink)}
     .services .btn{margin-top:40px}
 
     /* ---------- partners ---------- */
     .partners{padding:96px 0 0}
-    .partner-strip{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:40px;margin:32px 0 0;padding:34px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-    .partner-strip li{display:grid;place-items:center;min-width:0}
-    .partner-strip img{display:block;max-width:100%;max-height:52px;object-fit:contain;filter:grayscale(1);opacity:.72;transition:opacity .2s ease}
-    .partner-strip img:hover{opacity:1}
+    .partner-viewport{overflow:hidden;margin-top:32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+    .partner-track{list-style:none;display:flex;align-items:center;gap:72px;width:max-content;margin:0;padding:34px 0;animation:partner-slide 42s linear infinite}
+    .partner-viewport:hover .partner-track{animation-play-state:paused}
+    .partner-track li{display:grid;place-items:center;min-width:150px}
+    .partner-track img{display:block;max-width:150px;max-height:52px;object-fit:contain;filter:grayscale(1);opacity:.7;transition:opacity .2s ease}
+    .partner-track img:hover{opacity:1}
+    @keyframes partner-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @media(prefers-reduced-motion:reduce){.partner-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:40px}.partner-viewport{-webkit-mask-image:none;mask-image:none}}
 
     /* ---------- vision band ---------- */
     .vision{margin-top:96px;background:var(--charcoal);color:var(--on-dark);padding:80px 0}
@@ -261,13 +276,18 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .portrait-inner{position:absolute;inset:12px;border:1px solid rgba(237,228,211,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--on-dark-muted);font-size:15px;line-height:1.7;padding:0 12px}
     .portrait-inner .lat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,228,211,.5)}
     .vision-lockup{grid-column:2;grid-row:2;justify-self:start;height:34px;width:auto;margin-top:6px;opacity:.92}
+    .vision-cta{margin-top:56px;padding-top:36px;border-top:1px solid var(--rule-inv);display:flex;justify-content:flex-start}
+    .vision-cta .btn{background:var(--sand);border-color:var(--sand);color:var(--charcoal)}
+    .vision-cta .btn:hover{background:#F6EFE2;border-color:#F6EFE2;color:var(--charcoal)}
 
     /* ---------- articles ---------- */
     .articles{padding:96px 0 0}
     .articles .tw-rule{margin-top:40px}
     .article-list{list-style:none;margin:0;padding:0}
     .article-list li{border-bottom:1px solid var(--rule)}
-    .article-list button{display:flex;align-items:baseline;justify-content:space-between;gap:32px;width:100%;padding:26px 0;border:0;background:none;font-family:inherit;text-align:start;cursor:pointer}
+    .article-list button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:32px;width:100%;padding:26px 0;border:0;background:none;font-family:inherit;text-align:start;cursor:pointer}
+    .article-more{display:inline-flex;align-items:center;gap:8px;flex:none;padding-bottom:3px;border-bottom:1px solid var(--rule-strong);color:var(--gold);font-size:14px;line-height:1.6;transition:color .18s ease,border-color .18s ease}
+    .article-list button:hover .article-more{color:var(--ink);border-color:var(--ink)}
     .article-title{color:var(--ink);font-size:24px;line-height:1.6;transition:color .18s ease}
     .article-list button:hover .article-title{color:var(--gold)}
     .article-meta{flex:none;color:var(--muted);font-size:14px;line-height:1.8;white-space:nowrap}
@@ -317,7 +337,16 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .about-body p{font-size:17px}
       .service-name{font-size:21px}
       .service-desc{font-size:15px}
-      .article-list button{flex-direction:column;gap:8px;padding:20px 0}
+      .article-list button{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
+      .article-more{justify-self:start}
+      .about-grid{grid-template-columns:minmax(0,1fr)}
+      .about-copy,.about-portrait{grid-column:1}
+      .about-portrait{max-width:340px;margin-top:36px}
+      .vision-cta{margin-top:40px;padding-top:28px}
+      .vision-cta .btn{width:100%}
+      .partner-track{gap:40px;padding:26px 0}
+      .partner-track li{min-width:110px}
+      .partner-track img{max-width:110px;max-height:42px}
       .article-title{font-size:20px}
       .article-meta{white-space:normal}
       .vision-copy .lead{font-size:20px}
@@ -431,5 +460,8 @@ export class PublicPageComponent implements AfterViewInit {
         "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=85",
     },
   ];
+  get partnerLoop(): (typeof this.partners) {
+    return [...this.partners, ...this.partners];
+  }
   selectedArticle: (typeof this.mockArticles)[number] | null = null;
 }

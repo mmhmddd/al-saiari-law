@@ -24,17 +24,26 @@ import { LanguageService } from '../../core/services/language.service';
   styles: [`
     :host{display:block;background:var(--sand)}
     .firm-stats{width:100%;max-width:var(--container);margin:0 auto;padding:96px var(--gutter) 0}
+    .stats-heading{display:flex;flex-direction:column;align-items:flex-start}
     .stats-heading>p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;letter-spacing:.04em}
-    .stats-heading h2{margin:14px 0 0;color:var(--ink);font-size:clamp(28px,2.9vw,36px);line-height:1.45}
-    .stats-heading>span{display:block;margin-top:12px;color:var(--muted);font-size:15px;line-height:1.9;max-width:54ch}
-    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--rule)}
-    .stat-card{min-width:0;display:flex;flex-direction:column;gap:6px;padding:28px 24px 30px;border-bottom:1px solid var(--rule);border-inline-start:1px solid var(--rule)}
-    .stat-card:first-child{border-inline-start:0}
-    .stat-card strong{color:var(--ink);font-size:clamp(34px,3.4vw,46px);line-height:1.2;letter-spacing:0}
-    .stat-card span{color:var(--muted);font-size:15px;line-height:1.7}
-    @media(max-width:900px){.firm-stats{padding-top:64px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-card:nth-child(3){border-inline-start:0}.stat-card{padding:24px 18px 26px}}
-    @media(max-width:700px){.firm-stats{padding:64px 20px 0}}
-    @media(max-width:420px){.stat-card{padding:20px 14px 22px}.stat-card strong{font-size:32px}}
+    .stats-heading h2{margin:16px 0 0;color:var(--ink);font-size:clamp(34px,3.9vw,50px);line-height:1.4}
+    .stats-heading>span{display:block;margin-top:14px;color:var(--muted);font-size:16px;line-height:1.9;max-width:52ch}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--rule)}
+    .stat-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:34px 24px 8px;border-inline-start:1px solid var(--rule)}
+    .stat-card:first-child{padding-inline-start:0;border-inline-start:0}
+    .stat-card strong{color:var(--ink);font-size:clamp(44px,4.6vw,64px);line-height:1;letter-spacing:0}
+    .stat-card span{color:var(--muted);font-size:16px;line-height:1.7}
+    @media(max-width:900px){
+      .firm-stats{padding-top:64px}
+      .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+      .stat-card{padding:26px 18px 6px}
+      .stat-card:nth-child(3){padding-inline-start:0;border-inline-start:0}
+    }
+    @media(max-width:700px){
+      .firm-stats{padding:64px 20px 0}
+      .stat-card strong{font-size:38px}
+      .stat-card span{font-size:14px}
+    }
   `],
 })
 export class FirmStatsComponent implements AfterViewInit, OnDestroy {
