@@ -37,14 +37,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
             <a class="text-link" [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'تعرف علينا أكثر' : 'More about us' }}<span aria-hidden="true">↗</span></a>
           </div>
 
-          <figure class="about-portrait">
-            <img src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي العهد ورئيس مجلس الوزراء' : 'His Royal Highness Prince Mohammed bin Salman, Crown Prince and Prime Minister'" loading="lazy" />
-            <figcaption>
-              <span class="portrait-name">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'HRH Prince Mohammed bin Salman' }}</span>
-              <span class="portrait-role">{{ ar ? 'ولي العهد ورئيس مجلس الوزراء' : 'Crown Prince and Prime Minister' }}</span>
-              <a class="btn btn--ghost" href="https://www.vision2030.gov.sa" target="_blank" rel="noopener noreferrer">{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}<span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
+
         </div>
       </section>
 
@@ -99,12 +92,7 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
               <p class="body">{{ ar ? 'ندعم عملاءنا في تأسيس أعمالهم ونموّها، وحماية حقوقهم، وإدارة مخاطرهم القانونية. نقرأ المشروع قبل أن يُبنى، ونضع العقود والحوكمة في مكانها الصحيح من البداية، ونتابع التنفيذ مع الجهات النظامية خطوة بخطوة. عملنا أن تنتقل الفكرة إلى كيان قائم، وأن يبقى القرار التجاري قراراً قانونياً سليماً في الوقت نفسه.' : 'We support our clients as they establish and grow, protect their rights and manage legal risk. We read a project before it is built, put contracts and governance in the right place from the start, and follow each step with the regulatory authorities. Our work is to move an idea into a standing entity while keeping every commercial decision legally sound.' }}</p>
               <p class="body">{{ ar ? 'هذا ما تعنيه رؤية ٢٠٣٠ على مستوى المكتب: بيئة أعمال تعرف قواعدها، وتنمو داخل إطار واضح.' : 'That is what Vision 2030 means at the level of a practice: a business environment that knows its rules and grows inside a clear frame.' }}</p>
             </div>
-            <figure class="vision-portrait">
-              <div class="portrait-inner">
-                <span>{{ ar ? 'مكان صورة ولي العهد' : 'Official portrait' }}</span>
-                <span class="lat">OFFICIAL PORTRAIT · 3:4</span>
-              </div>
-            </figure>
+
             <img class="vision-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" loading="lazy" width="1071" height="176" />
           </div>
           <div class="vision-cta">
@@ -223,15 +211,14 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
 
     /* ---------- about ---------- */
     .about{padding:96px 0 0}
-    .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
-    .about-copy{grid-column:1/span 7}
+        .about-copy{grid-column:1/span 12}
     .about-portrait{grid-column:9/span 4;margin:0}
     .about-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 6%}
     .about-portrait figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;border-top:1px solid var(--rule);margin-top:16px}
     .portrait-name{color:var(--ink);font-size:16px;line-height:1.7}
     .portrait-role{color:var(--muted);font-size:14px;line-height:1.7}
     .about-portrait .btn{margin-top:14px;min-height:44px;padding:0 18px;font-size:15px}
-    .about-body{margin:26px 0 0;max-width:64ch}
+    .about-body{margin:26px 0 0;max-width:70ch}
     .about-body p{font-size:20px;line-height:1.9;color:var(--body)}
     .text-link{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding-bottom:4px;border-bottom:1px solid var(--rule-strong);color:var(--ink);font-size:17px;text-decoration:none;transition:border-color .18s ease,color .18s ease}
     .text-link:hover{border-color:var(--ink);color:var(--charcoal)}
@@ -267,15 +254,12 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .tw-label.on-dark,.tw-label.on-dark .lat{color:var(--on-dark-muted)}
     .vision-head h2{color:var(--on-dark)}
     .vision-head hr{margin:40px 0 0;height:1px;border:0;background:var(--rule-inv)}
-    .vision-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:56px;align-items:start;margin-top:48px}
+    .vision-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:48px;max-width:76ch}
     .vision-copy{grid-column:1;grid-row:1}
     .vision-copy .lead{margin:0;color:#F2EADC;font-size:24px;line-height:1.7;max-width:26ch}
     .vision-copy .body{margin:18px 0 0;color:var(--on-dark-muted);font-size:16px;line-height:1.9;max-width:46ch}
     .vision-copy .btn{margin-top:32px}
-    .vision-portrait{grid-column:2;grid-row:1;margin:0;aspect-ratio:3/4;border:1px solid var(--rule-inv);position:relative}
-    .portrait-inner{position:absolute;inset:12px;border:1px solid rgba(237,228,211,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--on-dark-muted);font-size:15px;line-height:1.7;padding:0 12px}
-    .portrait-inner .lat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,228,211,.5)}
-    .vision-lockup{grid-column:2;grid-row:2;justify-self:start;height:34px;width:auto;margin-top:6px;opacity:.92}
+                .vision-lockup{grid-column:1;grid-row:3;justify-self:start;height:34px;width:auto;margin-top:36px;opacity:.92}
     .vision-cta{margin-top:56px;padding-top:36px;border-top:1px solid var(--rule-inv);display:flex;justify-content:flex-start}
     .vision-cta .btn{background:var(--sand);border-color:var(--sand);color:var(--charcoal)}
     .vision-cta .btn:hover{background:#F6EFE2;border-color:#F6EFE2;color:var(--charcoal)}
@@ -320,9 +304,6 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
 
     @media(max-width:900px){
       .service-list{columns:1}
-      .vision-grid{grid-template-columns:minmax(0,1fr);gap:36px}
-      .vision-portrait{grid-column:1;grid-row:2;max-width:320px}
-      .vision-lockup{grid-column:1;grid-row:3}
       .faq-section{grid-template-columns:minmax(0,1fr);gap:32px}
       .partner-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
     }
@@ -340,8 +321,6 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .article-list button{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
       .article-more{justify-self:start}
       .about-grid{grid-template-columns:minmax(0,1fr)}
-      .about-copy,.about-portrait{grid-column:1}
-      .about-portrait{max-width:340px;margin-top:36px}
       .vision-cta{margin-top:40px;padding-top:28px}
       .vision-cta .btn{width:100%}
       .partner-track{gap:40px;padding:26px 0}
