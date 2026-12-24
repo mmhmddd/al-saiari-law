@@ -108,9 +108,12 @@ import { consultationLink } from '../core/public-routes';
               <p class="lead">{{ ar ? 'نواكب ما تتطلبه رؤية المملكة ٢٠٣٠ من بيئة أعمال واضحة ومنظّمة.' : 'We keep pace with what Vision 2030 asks of a clear, well-ordered business environment.' }}</p>
               <p class="body">{{ ar ? 'ندعم عملاءنا في تأسيس أعمالهم ونموّها، وحماية حقوقهم، وإدارة مخاطرهم القانونية. نقرأ المشروع قبل أن يُبنى، ونضع العقود والحوكمة في مكانها الصحيح من البداية، ونتابع التنفيذ مع الجهات النظامية خطوة بخطوة. عملنا أن تنتقل الفكرة إلى كيان قائم، وأن يبقى القرار التجاري قراراً قانونياً سليماً في الوقت نفسه.' : 'We support our clients as they establish and grow, protect their rights and manage legal risk. We read a project before it is built, put contracts and governance in the right place from the start, and follow each step with the regulatory authorities. Our work is to move an idea into a standing entity while keeping every commercial decision legally sound.' }}</p>
               <p class="body">{{ ar ? 'هذا ما تعنيه رؤية ٢٠٣٠ على مستوى المكتب: بيئة أعمال تعرف قواعدها، وتنمو داخل إطار واضح.' : 'That is what Vision 2030 means at the level of a practice: a business environment that knows its rules and grows inside a clear frame.' }}</p>
+              <img class="vision-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" loading="lazy" width="1071" height="176" />
             </div>
 
-            <img class="vision-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" loading="lazy" width="1071" height="176" />
+            <figure class="vision-plate">
+              <img src="assets/brand/riyadh-skyline.jpg" [alt]="ar ? 'أفق مدينة الرياض عند الغروب' : 'The Riyadh skyline at sunset'" width="1200" height="899" loading="lazy" />
+            </figure>
           </div>
           <div class="vision-cta">
             <a class="btn" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
@@ -285,12 +288,16 @@ import { consultationLink } from '../core/public-routes';
     .tw-label.on-dark,.tw-label.on-dark .lat{color:var(--on-dark-muted)}
     .vision-head h2{color:var(--on-dark)}
     .vision-head hr{margin:40px 0 0;height:1px;border:0;background:var(--rule-inv)}
-    .vision-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:48px;max-width:76ch}
-    .vision-copy{grid-column:1;grid-row:1}
-    .vision-copy .lead{margin:0;color:#F2EADC;font-size:24px;line-height:1.7;max-width:26ch}
-    .vision-copy .body{margin:18px 0 0;color:var(--on-dark-muted);font-size:16px;line-height:1.9;max-width:46ch}
+    .vision-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:stretch;margin-top:44px;max-width:none}
+    .vision-copy{grid-column:1;grid-row:1;align-self:start}
+    .vision-copy .lead{margin:0;color:#F2EADC;font-size:24px;line-height:1.7;max-width:none}
+    .vision-copy .body{margin:18px 0 0;color:var(--on-dark-muted);font-size:16px;line-height:1.9;max-width:none}
     .vision-copy .btn{margin-top:32px}
-                .vision-lockup{grid-column:1;grid-row:3;justify-self:start;height:34px;width:auto;margin-top:36px;opacity:.92}
+    .vision-lockup{display:block;height:34px;width:auto;margin-top:34px;opacity:.92}
+    /* the skyline is a plate beside the copy, not a background: it fills its
+       column edge to edge, no frame, cropped to hold the tower cluster */
+    .vision-plate{grid-column:2;grid-row:1;margin:0;overflow:hidden;background:#1D1C19;min-height:100%}
+    .vision-plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:44% 50%}
     .vision-cta{margin-top:56px;padding-top:36px;border-top:1px solid var(--rule-inv);display:flex;justify-content:flex-start}
     .vision-cta .btn{background:var(--sand);border-color:var(--sand);color:var(--charcoal)}
     .vision-cta .btn:hover{background:#F6EFE2;border-color:#F6EFE2;color:var(--charcoal)}
@@ -344,6 +351,10 @@ import { consultationLink } from '../core/public-routes';
       .wrap{padding:0 20px}
       .about,.services,.partners,.articles{padding-top:64px}
       .vision{margin-top:64px;padding:56px 0}
+      .vision-grid{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:32px}
+      .vision-plate{grid-column:1;grid-row:1;aspect-ratio:4/3;min-height:0}
+      .vision-copy{grid-column:1;grid-row:2}
+      .vision-lockup{margin-top:28px}
       .faq-section{padding:64px 20px 0}
       .band img{height:220px}
       .band figcaption{padding:10px 20px 0;font-size:12px}
