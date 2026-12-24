@@ -144,13 +144,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
     .firm-overview{width:100%;max-width:var(--container);margin:88px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .section-marker{grid-column:1/span 12;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;letter-spacing:.1em;margin-bottom:26px}
     .section-marker i{display:block;width:34px;height:1px;background:var(--gold)}
-        .overview-copy{grid-column:1/span 7;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
-    .overview-portrait{grid-column:9/span 4;margin:6px 0 0;padding-top:32px;border-top:1px solid var(--rule)}
-    .overview-portrait img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border:1px solid var(--rule);background:var(--charcoal)}
-    .overview-portrait figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
-    .portrait-name{color:var(--ink);font-size:16px;line-height:1.7}
-    .portrait-role{color:var(--muted);font-size:14px;line-height:1.7}
-    .overview-portrait .btn{margin-top:14px;min-height:44px;padding:0 18px;font-size:15px}
+    .overview-copy{grid-column:1/span 12;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
     .overview-copy h2{margin:16px 0 0;color:var(--ink);font-size:clamp(34px,3.9vw,50px);line-height:1.4}
     .overview-copy p{margin:18px 0 0;color:var(--body);font-size:18px;line-height:1.95;max-width:70ch}
             
@@ -203,7 +197,6 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
 
     @media(max-width:900px){
       .overview-copy{grid-column:1/span 12}
-      .overview-portrait{grid-column:1/span 12;max-width:320px;margin-top:36px}
       .purpose-grid,.values-grid,.goals-grid{grid-template-columns:minmax(0,1fr);gap:0}
       .purpose-card{padding-bottom:24px;border-bottom:1px solid var(--rule)}
     }

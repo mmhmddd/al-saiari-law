@@ -37,6 +37,19 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
             <a class="text-link" [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'تعرف علينا أكثر' : 'More about us' }}<span aria-hidden="true">↗</span></a>
           </div>
 
+          <figure class="about-card">
+            <img class="about-card-photo" src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="810" height="1080" />
+            <div class="about-card-body">
+              <img class="about-card-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" loading="lazy" />
+              <p class="about-card-name">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'HRH Prince Mohammed bin Salman' }}</p>
+              <p class="about-card-role">{{ ar ? 'ولي العهد ورئيس مجلس الوزراء' : 'Crown Prince and Prime Minister' }}</p>
+              <a class="about-card-dl" [href]="profileUrl" [attr.download]="profileFileName">
+                {{ ar ? 'تحميل البروفايل' : 'Download profile' }}
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5" /><path d="M7.5 10 12 14.5 16.5 10" /><path d="M5 19.5h14" /></svg>
+              </a>
+              <a class="about-card-vision" href="https://www.vision2030.gov.sa" target="_blank" rel="noopener">{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}<span aria-hidden="true">↗</span></a>
+            </div>
+          </figure>
 
         </div>
       </section>
@@ -211,13 +224,19 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
 
     /* ---------- about ---------- */
     .about{padding:96px 0 0}
-        .about-copy{grid-column:1/span 12}
-    .about-portrait{grid-column:9/span 4;margin:0}
-    .about-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 6%}
-    .about-portrait figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:16px;border-top:1px solid var(--rule);margin-top:16px}
-    .portrait-name{color:var(--ink);font-size:16px;line-height:1.7}
-    .portrait-role{color:var(--muted);font-size:14px;line-height:1.7}
-    .about-portrait .btn{margin-top:14px;min-height:44px;padding:0 18px;font-size:15px}
+    .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+    .about-copy{grid-column:1/span 7;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
+    .about-card{grid-column:9/span 4;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:14px 14px 20px}
+    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.14)}
+    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:22px 6px 0}
+    .about-card-lockup{display:block;width:168px;max-width:64%;height:auto;opacity:.95}
+    .about-card-name{margin:18px 0 0;padding-top:16px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
+    .about-card-role{margin:2px 0 0;color:var(--on-dark-muted);font-size:13px;line-height:1.7}
+    .about-card-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;min-height:46px;padding:0 16px;background:var(--sand);border:1px solid var(--sand);color:var(--charcoal);font-size:15px;line-height:1.4;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+    .about-card-dl:hover{background:#F6EFE2;border-color:#F6EFE2}
+    .about-card-dl svg{flex:0 0 auto}
+    .about-card-vision{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding-bottom:3px;border-bottom:1px solid rgba(237,228,211,.35);color:var(--on-dark);font-size:14px;text-decoration:none}
+    .about-card-vision:hover{border-color:var(--on-dark)}
     .about-body{margin:26px 0 0;max-width:70ch}
     .about-body p{font-size:20px;line-height:1.9;color:var(--body)}
     .text-link{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding-bottom:4px;border-bottom:1px solid var(--rule-strong);color:var(--ink);font-size:17px;text-decoration:none;transition:border-color .18s ease,color .18s ease}
@@ -240,14 +259,18 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
 
     /* ---------- partners ---------- */
     .partners{padding:96px 0 0}
-    .partner-viewport{overflow:hidden;margin-top:32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-    .partner-track{list-style:none;display:flex;align-items:center;gap:72px;width:max-content;margin:0;padding:34px 0;animation:partner-slide 42s linear infinite}
+    .partner-viewport{overflow:hidden;direction:ltr;margin-top:32px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+    .partner-track{list-style:none;display:flex;align-items:center;width:max-content;margin:0;padding:38px 0;direction:ltr;animation:partner-slide 64s linear infinite}
     .partner-viewport:hover .partner-track{animation-play-state:paused}
-    .partner-track li{display:grid;place-items:center;min-width:150px}
-    .partner-track img{display:block;max-width:170px;min-height:44px;max-height:64px;object-fit:contain;transition:opacity .2s ease}
-    .partner-track img:hover{opacity:.75}
+    .partner-track li{display:flex;flex:0 0 240px;align-items:center;justify-content:center}
+    .partner-track img{display:block;width:auto;height:40px;max-width:186px;object-fit:contain;opacity:.92;transition:opacity .2s ease}
+    .partner-track img:hover{opacity:1}
     @keyframes partner-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-    @media(prefers-reduced-motion:reduce){.partner-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:40px}.partner-viewport{-webkit-mask-image:none;mask-image:none}}
+    @media(prefers-reduced-motion:reduce){
+      .partner-track{animation:none;width:100%;justify-content:space-between}
+      .partner-track li{flex:0 0 auto}
+      .partner-track li:nth-child(n+7){display:none}
+    }
 
     /* ---------- vision band ---------- */
     .vision{margin-top:96px;background:var(--charcoal);color:var(--on-dark);padding:88px 0}
@@ -303,6 +326,8 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
     .whatsapp-float:hover{background:var(--gold)}
 
     @media(max-width:900px){
+      .about-copy{grid-column:1/span 12}
+      .about-card{grid-column:1/span 12;max-width:360px;margin-top:36px}
       .service-list{columns:1}
       .faq-section{grid-template-columns:minmax(0,1fr);gap:32px}
       .partner-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -320,12 +345,16 @@ import { FirmStatsComponent } from "./shared/firm-stats.component";
       .service-desc{font-size:15px}
       .article-list button{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
       .article-more{justify-self:start}
-      .about-grid{grid-template-columns:minmax(0,1fr)}
+      .about-copy,.about-portrait{grid-column:1/-1}
       .vision-cta{margin-top:40px;padding-top:28px}
       .vision-cta .btn{width:100%}
-      .partner-track{gap:40px;padding:26px 0}
-      .partner-track li{min-width:110px}
-      .partner-track img{max-width:126px;min-height:40px;max-height:52px}
+      .partner-viewport{overflow-x:auto;direction:rtl;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 32px);mask-image:linear-gradient(to left,transparent 0,#000 32px)}
+      .partner-viewport::-webkit-scrollbar{display:none}
+      .partner-track{width:max-content;justify-content:flex-start;padding:26px 0;direction:rtl;animation:none}
+      .partner-track li{flex:0 0 auto;padding-inline:16px;scroll-snap-align:start}
+      .partner-track li:first-child{padding-inline-start:0}
+      .partner-track li:nth-child(n+7){display:none}
+      .partner-track img{height:34px;max-width:140px;opacity:.95}
       .article-title{font-size:20px}
       .article-meta{white-space:normal}
       .vision-copy .lead{font-size:20px}
@@ -439,8 +468,13 @@ export class PublicPageComponent implements AfterViewInit {
         "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=85",
     },
   ];
+  /** The logo set twice: the marquee shifts by exactly one set for a seamless loop. */
   get partnerLoop(): (typeof this.partners) {
     return [...this.partners, ...this.partners];
   }
+
+  /** Firm profile PDF, served from the frontend's static assets. */
+  readonly profileUrl = 'assets/pdf/company-profile.pdf';
+  readonly profileFileName = 'Tadeed-Company-Profile.pdf';
   selectedArticle: (typeof this.mockArticles)[number] | null = null;
 }
