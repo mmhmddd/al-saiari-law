@@ -230,9 +230,11 @@ import { consultationLink } from '../core/public-routes';
     .about{padding:96px 0 0}
     .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .about-copy{grid-column:1/span 6;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
-    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:14px 14px 20px}
-    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.14)}
-    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:20px 6px 0}
+    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:16px 16px 22px}
+    /* the portrait's own backdrop is near-black; inset it and give it a visible
+       rule so it reads as a framed plate inside the card, not a hole in it */
+    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.30)}
+    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:20px 4px 0}
     .about-card-lockup{display:block;width:168px;max-width:64%;height:auto;opacity:.95}
     .about-card-name{margin:16px 0 0;padding-top:14px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
     .about-card-role{margin:2px 0 0;color:var(--on-dark-muted);font-size:13px;line-height:1.7}

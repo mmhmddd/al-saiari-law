@@ -233,9 +233,47 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
     .booking-page input,.booking-page select,.booking-page textarea{border-radius:0}
     .booking-page .eyebrow,.booking-page .step-label,.booking-page .field>span,.booking-page .picker-step strong,.booking-page .dispute-question legend,.booking-page .booking-panel h2,.booking-page .booking-success h2{font-weight:400}
     .booking-panel input,.booking-panel select,.booking-panel textarea{border-radius:0;border-color:var(--rule-strong);background:#fff;min-height:48px}
+    /* fields sit on the page, not on white boxes: sand fill, one hairline under
+       the text, no box. Matches the dashboard inputs. */
+    .booking-page:not(.embedded):not(.form-only) .booking-panel input:not([type=radio]):not([type=checkbox]):not([type=file]),
+    .booking-page:not(.embedded):not(.form-only) .booking-panel select,
+    .booking-page:not(.embedded):not(.form-only) .booking-panel textarea,
+    .booking-page.embedded .booking-panel input:not([type=radio]):not([type=checkbox]):not([type=file]),
+    .booking-page.embedded .booking-panel select,
+    .booking-page.embedded .booking-panel textarea,
+    .booking-panel input:not([type=radio]):not([type=checkbox]):not([type=file]),
+    .booking-panel select,.booking-panel textarea{border:0;border-bottom:1px solid var(--rule-strong);border-radius:0;background:transparent;box-shadow:none;min-height:46px;padding:8px 0 10px;color:var(--ink)}
+    .booking-page:not(.embedded):not(.form-only) .booking-panel input:not([type=radio]):not([type=checkbox]):not([type=file]):focus,
+    .booking-page:not(.embedded):not(.form-only) .booking-panel select:focus,
+    .booking-page:not(.embedded):not(.form-only) .booking-panel textarea:focus,
+    .booking-page.embedded .booking-panel input:not([type=radio]):not([type=checkbox]):not([type=file]):focus,
+    .booking-page.embedded .booking-panel select:focus,
+    .booking-page.embedded .booking-panel textarea:focus,
+    .booking-panel input:not([type=radio]):not([type=checkbox]):not([type=file]):focus,
+    .booking-panel select:focus,.booking-panel textarea:focus{outline:0;border-bottom-color:var(--gold);box-shadow:none;background:transparent}
+    .booking-panel input::placeholder,.booking-panel textarea::placeholder{color:#8E8779}
+    .booking-page:not(.embedded):not(.form-only) .booking-panel input[aria-invalid=true]:not([type=radio]):not([type=checkbox]),
+    .booking-panel input[aria-invalid=true]:not([type=radio]):not([type=checkbox]){border-bottom-color:#A04436}
+    /* select: native arrow replaced with the same hairline chevron the site uses */
+    .booking-page:not(.embedded):not(.form-only) .booking-panel select,
+    .booking-page.embedded .booking-panel select,
+    .booking-panel select{-webkit-appearance:none;appearance:none;padding-inline-end:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%236E6A60' stroke-width='1.1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px 8px;background-position:right 2px center}
+    .booking-page[dir=rtl] .booking-panel select,.booking-page.is-ar .booking-panel select,
+    .booking-page[dir=rtl]:not(.embedded):not(.form-only) .booking-panel select,
+    .booking-page.is-ar:not(.embedded):not(.form-only) .booking-panel select,
+    .booking-page[dir=rtl].embedded .booking-panel select,
+    .booking-page.is-ar.embedded .booking-panel select{background-position:left 2px center}
+    .booking-panel select:disabled{background-color:transparent;color:#8E8779}
+    .booking-panel select option{background:var(--sand);color:var(--ink)}
     .booking-panel input:focus,.booking-panel select:focus,.booking-panel textarea:focus{border-color:var(--gold);box-shadow:none}
     .booking-panel .primary-button,.booking-panel button[type=submit]{border-radius:0;background:var(--charcoal);border-color:var(--charcoal);color:var(--on-dark)}
     .panel-heading h2,.panel-heading h3{color:var(--ink)}
+    /* the legacy admin stylesheet lays .panel-heading out as a flex row with
+       padding and a rule; the public booking panel's heading stacks */
+    .booking-panel .panel-heading{display:block;padding:0;border-bottom:0;margin-bottom:28px}
+    .booking-panel .panel-heading h2{margin:14px 0 7px;font-size:clamp(29px,3vw,38px);line-height:1.45}
+    .booking-panel .panel-heading p{margin:0;font-size:16px;line-height:1.85;color:var(--muted)}
+    .booking-panel .panel-heading>a{font-size:14px}
     .calendar-day,.time-option,.picker-dialog{border-radius:0}
     @media(max-width:740px){.booking-page.embedded .booking-shell{padding:56px 20px}}
 `
