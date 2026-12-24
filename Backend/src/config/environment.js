@@ -25,10 +25,18 @@ if (missing.length > 0 && process.env.NODE_ENV !== 'test') {
 const defaultClientUrl = process.env.CLIENT_URL || (process.env.NODE_ENV === 'production'
   ? 'https://tadeedlaw.com'
   : 'http://localhost:4200');
-const productionFrontendOrigins = [
+const fallbackFrontendOrigins = [
+  'https://alsaiarilaw.com',
+  'https://www.alsaiarilaw.com',
   'https://tadeedlaw.com',
   'https://www.tadeedlaw.com',
+  'https://al-saiari-law.vercel.app',
+  'https://al-saiari-law-q2jh.vercel.app',
 ];
+const configuredFrontendOrigins = (process.env.CLIENT_URLS || '').split(',').map((url) => url.trim()).filter(Boolean);
+// Keep the known site and Vercel origins in the allowlist even if a deployment
+// has an incomplete CLIENT_URLS value; that variable can add further HTTPS origins.
+const productionFrontendOrigins = [...new Set([...fallbackFrontendOrigins, ...configuredFrontendOrigins])];
 const localDevelopmentOrigins = process.env.NODE_ENV === 'production'
   ? []
   : ['http://localhost:4200', 'http://127.0.0.1:4200'];
@@ -39,7 +47,6 @@ const clientUrls = [...new Set([
   defaultClientUrl,
   ...productionFrontendOrigins,
   ...localDevelopmentOrigins,
-  ...(process.env.CLIENT_URLS || '').split(',').map((url) => url.trim()).filter(Boolean),
 ].map(normalizeOrigin).filter((origin) => {
   if (!origin) return false;
   // Production browser access must use TLS, including origins supplied by env.
