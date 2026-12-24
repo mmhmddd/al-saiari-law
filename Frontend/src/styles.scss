@@ -500,8 +500,9 @@ html[lang="en"] body{font-family:var(--font-en)}
 .admin-frame .welcome-band>a{white-space:nowrap;padding:9px 16px;border:1px solid var(--rule-inv);color:var(--on-dark);font-size:13px;text-decoration:none}
 .admin-frame .welcome-band>a:hover{background:rgba(237,228,211,.08);border-color:var(--on-dark)}
 
-.admin-frame .stat-rule{position:relative;height:2px;margin:15px 0 12px;background:var(--rule)}
-.admin-frame .stat-rule>span{display:block;height:2px;background:var(--gold)}
+/* a fixed rule under each figure: the four are different units, so the
+   length carries no comparison. The trend line and the status bar encode. */
+.admin-frame .stat-rule{width:64px;height:2px;margin:15px 0 12px;background:var(--gold)}
 
 .admin-frame .quick-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 0;border-bottom:1px solid var(--rule)}
 .admin-frame .quick-actions-label{margin-inline-end:8px;color:var(--muted);font-size:12px;letter-spacing:.06em}
@@ -569,6 +570,7 @@ html[lang="en"] body{font-family:var(--font-en)}
   .admin-frame .welcome-figures dd{font-size:24px}
   .admin-frame .welcome-band>a{grid-column:1;justify-self:start}
   .admin-frame .quick-actions{padding:16px 0}
+  .admin-frame .quick-actions-label{flex:0 0 100%;margin:0 0 4px}
   .admin-frame .quick-action{min-height:38px;padding:0 14px;font-size:13px}
   .admin-frame .analytics-total{font-size:28px}
   .admin-frame .trend-line svg{height:96px}
