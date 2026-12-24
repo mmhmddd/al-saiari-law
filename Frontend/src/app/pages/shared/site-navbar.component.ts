@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { SERVICE_OFFERINGS } from '../service-catalog';
@@ -31,6 +31,7 @@ import { consultationLink } from '../../core/public-routes';
           <a [routerLink]="['/', i18n.locale(), 'about']" routerLinkActive="active" (click)="closeMenus()">{{ ar ? 'من نحن' : 'About us' }}</a>
           <a [routerLink]="['/', i18n.locale(), 'articles']" routerLinkActive="active" (click)="closeMenus()">{{ ar ? 'المدونات' : 'Blog' }}</a>
           <a [routerLink]="consultationRoute" routerLinkActive="active" (click)="closeMenus()">{{ ar ? 'استشارة' : 'Consultation' }}</a>
+          <a class="nav-login" [routerLink]="['/', i18n.locale(), 'login']" (click)="closeMenus()">{{ ar ? 'تسجيل الدخول' : 'Log in' }}</a>
         </nav>
 
         <div class="head-actions">
@@ -82,6 +83,7 @@ import { consultationLink } from '../../core/public-routes';
     .lang-menu button{display:block;width:100%;padding:9px 16px;border:0;background:none;color:var(--body);font-family:inherit;font-size:15px;line-height:1.6;text-align:start;cursor:pointer}
     .lang-menu button:hover{background:rgba(45,41,34,.05);color:var(--ink)}
     .lang-menu button.on{color:var(--ink);background:rgba(45,41,34,.06)}
+    .nav-login{display:none}
     .menu-toggle{display:none;width:38px;height:36px;padding:0;border:1px solid var(--rule-strong);background:transparent;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
     .menu-toggle span{display:block;width:16px;height:1px;background:var(--ink);transition:transform .2s ease,opacity .2s ease}
     .menu-toggle.open span:first-child{transform:translateY(3px) rotate(45deg)}
@@ -103,11 +105,14 @@ import { consultationLink } from '../../core/public-routes';
     }
     @media(max-width:760px){
       .head{height:68px;padding:0 20px;grid-template-columns:1fr auto}
+      .head-actions{grid-column:auto}
       .brand img{height:34px}
       .menu-toggle{display:flex}
-      .main-nav{position:absolute;top:100%;inset-inline:0;z-index:9;display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 18px;border-bottom:1px solid var(--rule);background:var(--sand)}
+      .nav-login{display:flex}
+      .main-nav{position:fixed;inset-block-start:68px;inset-block-end:0;inset-inline:0;z-index:9;display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 30px;overflow-y:auto;border-bottom:0;background:var(--sand)}
       .main-nav.open{display:flex}
-      .main-nav>a,.services-toggle{min-height:52px;display:flex;align-items:center;width:100%;border-bottom:1px solid var(--rule);font-size:17px}
+      .main-nav>a,.services-toggle{min-height:56px;display:flex;align-items:center;width:100%;border-bottom:1px solid var(--rule);font-size:17px}
+      .nav-login{margin-top:auto;border-top:1px solid var(--rule);border-bottom:0!important;color:var(--muted)}
       .main-nav>a:after,.services-toggle:after{display:none}
       .nav-services{width:100%}
       .services-toggle{justify-content:space-between;padding:0}
@@ -130,6 +135,8 @@ export class SiteNavbarComponent {
   servicesOpen = false;
   languageMenuOpen = false;
   get onServicesRoute(): boolean { return this.router.url.includes(`/${this.i18n.locale()}/services`); }
+  @HostListener('document:keydown.escape')
+  onEscape(): void { this.closeMenus(); }
   closeMenus(): void { this.menuOpen = false; this.servicesOpen = false; this.languageMenuOpen = false; }
   get ar(): boolean { return this.i18n.locale() === 'ar'; }
   get currentLanguageLabel(): string {
