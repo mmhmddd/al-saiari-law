@@ -13,7 +13,7 @@ import { environment } from '../../environments/environment';
     <div class="admin-frame" [attr.dir]="i18n.direction()">
       <aside class="sidebar" [class.open]="menuOpen()">
         <a class="brand" [routerLink]="link('admin/dashboard')" [attr.aria-label]="i18n.t('brand.name')">
-          <img src="assets/brand/tadeed-law-icon.png" [alt]="i18n.t('brand.name')"><span>TADEED LAW<small>{{i18n.t('brand.admin')}}</small></span>
+          <img class="brand-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="i18n.t('brand.name')" width="1071" height="176"><small>{{i18n.t('brand.admin')}}</small>
         </a>
         <nav [attr.aria-label]="i18n.t('nav.overview')">
           <small class="nav-label">{{i18n.t('nav.overview')}}</small>

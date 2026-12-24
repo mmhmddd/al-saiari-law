@@ -213,7 +213,8 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
     @media(max-width:380px){.booking-page:not(.embedded):not(.form-only) .booking-shell{padding-inline:14px}.booking-page:not(.embedded):not(.form-only) .booking-intro{padding:23px 18px}.booking-page:not(.embedded):not(.form-only) .booking-panel{padding:21px 15px}}
     /* ---------- identity layer ---------- */
     :host{--ink:#2D2922;--muted:#6E6A60;--line:#DED4C0;--gold:#A77D50;color:var(--body)}
-    .booking-page,.booking-page.embedded{background:var(--sand);color:var(--body)}
+    .booking-page,.booking-page.embedded,.booking-page:not(.embedded):not(.form-only){background:var(--sand);color:var(--body)}
+    .booking-page:not(.embedded):not(.form-only) .booking-shell{background:var(--sand)}
     .booking-page:not(.embedded):not(.form-only) .booking-shell{background:var(--sand);border-bottom:1px solid var(--rule);max-width:var(--container);padding-inline:var(--gutter)}
     .booking-page.embedded .booking-shell{max-width:var(--container);padding:88px var(--gutter);gap:56px;align-items:start}
     .booking-intro h1{font-size:clamp(34px,3.9vw,50px);line-height:1.4;color:var(--ink);margin:14px 0 0}
@@ -226,6 +227,11 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
     .booking-contact span{color:var(--muted);font-size:15px}
     .booking-contact a{color:var(--ink);border-bottom:1px solid var(--gold);text-decoration:none}
     .booking-panel,.booking-page:not(.embedded):not(.form-only) .booking-panel{background:transparent;border:1px solid var(--rule);border-radius:0;box-shadow:none;padding:clamp(24px,3vw,40px)}
+    /* the page is on the identity system too: square corners, one weight */
+    .booking-page:not(.embedded):not(.form-only) .booking-intro,.booking-page:not(.embedded):not(.form-only) .booking-panel{border-radius:0;box-shadow:none}
+    .booking-page .booking-intro,.booking-page .booking-panel,.booking-page .picker-dialog,.booking-page .submit-button,.booking-page .picker-trigger,.booking-page .time-options button,.booking-page .dialog-close,.booking-page .calendar-day,.booking-page .picker-icon,.booking-page .success-icon,.booking-page .picker-step>span,.booking-page .details-divider>span{border-radius:0}
+    .booking-page input,.booking-page select,.booking-page textarea{border-radius:0}
+    .booking-page .eyebrow,.booking-page .step-label,.booking-page .field>span,.booking-page .picker-step strong,.booking-page .dispute-question legend,.booking-page .booking-panel h2,.booking-page .booking-success h2{font-weight:400}
     .booking-panel input,.booking-panel select,.booking-panel textarea{border-radius:0;border-color:var(--rule-strong);background:#fff;min-height:48px}
     .booking-panel input:focus,.booking-panel select:focus,.booking-panel textarea:focus{border-color:var(--gold);box-shadow:none}
     .booking-panel .primary-button,.booking-panel button[type=submit]{border-radius:0;background:var(--charcoal);border-color:var(--charcoal);color:var(--on-dark)}

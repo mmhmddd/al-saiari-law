@@ -56,7 +56,7 @@ import { consultationLink } from '../../core/public-routes';
     :host{display:block;position:sticky;top:0;z-index:100}
     .site-header{background:var(--sand);border-bottom:1px solid var(--rule)}
     .head{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter);height:92px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:24px}
-    .brand{display:flex;align-items:center;justify-self:start;min-width:0}
+    .brand{display:flex;align-items:center;justify-self:start;min-width:0;padding:0;border-bottom:0;line-height:0}
     .brand img{display:block;height:44px;width:auto}
     .main-nav{display:flex;align-items:center;justify-content:center;gap:32px;grid-column:2}
     .main-nav>a,.services-toggle{position:relative;color:var(--body);font-size:var(--size-5);line-height:1.5;white-space:nowrap;text-decoration:none;transition:color .18s ease}

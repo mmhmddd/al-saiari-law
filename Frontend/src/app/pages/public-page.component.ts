@@ -39,7 +39,7 @@ import { consultationLink } from '../core/public-routes';
           </div>
 
           <figure class="about-card">
-            <img class="about-card-photo" src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="810" height="1080" />
+            <img class="about-card-photo" src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="900" height="1080" />
             <div class="about-card-body">
               <img class="about-card-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" loading="lazy" />
               <p class="about-card-name">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'HRH Prince Mohammed bin Salman' }}</p>
@@ -229,17 +229,17 @@ import { consultationLink } from '../core/public-routes';
     /* ---------- about ---------- */
     .about{padding:96px 0 0}
     .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
-    .about-copy{grid-column:1/span 7;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
-    .about-card{grid-column:9/span 4;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:14px 14px 20px}
-    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.14)}
-    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:22px 6px 0}
+    .about-copy{grid-column:1/span 6;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
+    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:14px 14px 20px}
+    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.14)}
+    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:20px 6px 0}
     .about-card-lockup{display:block;width:168px;max-width:64%;height:auto;opacity:.95}
-    .about-card-name{margin:18px 0 0;padding-top:16px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
+    .about-card-name{margin:16px 0 0;padding-top:14px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
     .about-card-role{margin:2px 0 0;color:var(--on-dark-muted);font-size:13px;line-height:1.7}
-    .about-card-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;min-height:46px;padding:0 16px;background:var(--sand);border:1px solid var(--sand);color:var(--charcoal);font-size:15px;line-height:1.4;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+    .about-card-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;min-height:46px;padding:0 16px;background:var(--sand);border:1px solid var(--sand);color:var(--charcoal);font-size:15px;line-height:1.4;text-decoration:none;transition:background .18s ease,border-color .18s ease}
     .about-card-dl:hover{background:#F6EFE2;border-color:#F6EFE2}
     .about-card-dl svg{flex:0 0 auto}
-    .about-card-vision{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding-bottom:3px;border-bottom:1px solid rgba(237,228,211,.35);color:var(--on-dark);font-size:14px;text-decoration:none}
+    .about-card-vision{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding-bottom:3px;border-bottom:1px solid rgba(237,228,211,.35);color:var(--on-dark);font-size:14px;text-decoration:none}
     .about-card-vision:hover{border-color:var(--on-dark)}
     .about-body{margin:26px 0 0;max-width:70ch}
     .about-body p{font-size:20px;line-height:1.9;color:var(--body)}
