@@ -42,7 +42,7 @@ import { consultationLink } from '../core/public-routes';
           </div>
 
           <figure class="about-card">
-            <img class="about-card-photo" src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="900" height="1080" />
+            <img class="about-card-photo" src="assets/brand/crown-prince-card.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="900" height="1120" />
             <div class="about-card-body">
               <img class="about-card-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" loading="lazy" />
               <p class="about-card-name">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'HRH Prince Mohammed bin Salman' }}</p>
