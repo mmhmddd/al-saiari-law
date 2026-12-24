@@ -92,12 +92,12 @@ interface PublicService {
     .service-image-overlay{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:clamp(20px,3vw,30px);color:#fff;background:linear-gradient(0deg,#171614f2 0%,#171614c9 45%,#17161410 100%);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
     .service-image:hover .service-image-overlay,.service-image:focus-visible .service-image-overlay{transform:translateY(0)}
     .service-image-overlay strong{font:400 clamp(23px,2.7vw,32px)/1.35 'Times New Roman',Georgia,serif}
-    .is-ar .service-image-overlay strong{font-family:'SFMada',Georgia,serif;font-weight:400;line-height:1.5}
+    .is-ar .service-image-overlay strong{font-family:inherit;font-weight:400;line-height:1.5}
     .service-image-overlay>span{display:inline-flex;align-items:center;gap:11px;width:max-content;padding-bottom:5px;border-bottom:1px solid #d4bb8b;color:#f0dfbd;font-size:15px;font-weight:700}
     .service-image-overlay i{font-style:normal}
     .service-image:focus-visible{outline:3px solid #c6a66b;outline-offset:4px}
     .service-copy h3{font-family:'Times New Roman',Georgia,serif;font-size:clamp(26px,2.7vw,36px);font-weight:400;line-height:1.35}
-    .is-ar .service-copy h3{font-family:'SFMada',Georgia,serif;font-weight:400;line-height:1.5}
+    .is-ar .service-copy h3{font-family:inherit;font-weight:400;line-height:1.5}
     .service-description{font-size:17px;line-height:1.95}
     .learn-link{min-height:46px;gap:14px;margin-top:20px;padding:0 15px;border:1px solid #c6a66b;border-radius:7px;background:#f7f3e9;color:#68512f;font-size:15px;font-weight:700;text-decoration:none;transition:gap .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
     .learn-link:hover{gap:18px;background:#c6a66b;color:#171614;box-shadow:0 7px 18px #a77d502e}

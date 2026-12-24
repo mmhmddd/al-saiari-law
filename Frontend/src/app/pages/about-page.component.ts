@@ -138,7 +138,7 @@ import { FirmStatsComponent } from './shared/firm-stats.component';
     .partners-caption{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;color:#8c7248;font-size:14px;font-weight:700}
     .partners-caption:before{content:'';width:35px;height:1px;background:#b0905d}
     .about-partners-section.is-ar .partners-copy{direction:rtl;text-align:center;margin-inline:auto}
-    .about-partners-section.is-ar .partners-copy>p:not(.eyebrow){font-family:'SFMada',Georgia,serif;line-height:2}
+    .about-partners-section.is-ar .partners-copy>p:not(.eyebrow){font-family:inherit;line-height:2}
     .partners-visual{position:relative;isolation:isolate;width:100%;height:230px;overflow:hidden;direction:ltr}
     .about-partners-track{display:flex;width:max-content;height:100%;gap:0;margin:0;padding:0;animation:partner-scroll-left 34s linear infinite;will-change:transform}
     .about-partners-sequence{display:flex;flex:0 0 auto;flex-direction:row;align-items:stretch;gap:0;height:100%;margin:0;padding:0}
