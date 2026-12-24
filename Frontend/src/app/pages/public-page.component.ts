@@ -34,6 +34,9 @@ import { consultationLink } from '../core/public-routes';
               <p>
                 {{ ar ? 'نقدّم للشركات والمؤسسات مشورة قانونية عملية تواكب دورة أعمالها؛ من تأسيس الكيانات وتنظيم الحوكمة وصياغة العقود، إلى إدارة المنازعات والامتثال للأنظمة السعودية. نعمل كشريك قانوني يوازن بين حماية المصالح وتمكين القرار، برؤية تواكب تطورات السوق ومستهدفات رؤية السعودية 2030.' : 'A licensed Saudi law firm delivering integrated legal services to businesses and organizations. Our experienced team supports clients across commercial law, corporate governance, contracts, disputes and regulatory compliance. We work with precision, transparency and responsiveness to protect client interests and support their goals in a changing Saudi market.' }}
               </p>
+              <p>
+                {{ ar ? 'نغطي تأسيس الشركات، والحوكمة، والعقود، والمنازعات، والامتثال، ضمن فريق واحد يتابع الملف من أوله لآخره.' : 'We cover incorporation, governance, contracts, disputes and compliance within one team that follows a matter from beginning to end.' }}
+              </p>
             </div>
             <a class="text-link" [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'تعرف علينا أكثر' : 'More about us' }}<span aria-hidden="true">↗</span></a>
           </div>
@@ -100,7 +103,7 @@ import { consultationLink } from '../core/public-routes';
         <div class="wrap">
           <div class="vision-head">
             <p class="tw-label on-dark"><span>{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}</span><span class="lat">VISION 2030</span><i aria-hidden="true"></i></p>
-            <h2 id="vision-heading">{{ ar ? 'اقتصاد منظّم، يبدأ بقانون واضح.' : 'A structured economy starts with clear law.' }}</h2>
+            <h2 id="vision-heading">{{ ar ? 'اقتصاد منظّم، يبدأ بقانون واضح.' : 'A structured economy starts with clear law.' }}</h2>
             <hr />
           </div>
           <div class="vision-grid">
@@ -233,18 +236,18 @@ import { consultationLink } from '../core/public-routes';
     .about{padding:96px 0 0}
     .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .about-copy{grid-column:1/span 6;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
-    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:16px 16px 22px}
+    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:14px 16px 18px}
     /* the portrait's own backdrop is near-black; inset it and give it a visible
        rule so it reads as a framed plate inside the card, not a hole in it */
-    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.30)}
-    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:20px 4px 0}
+    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:9/7;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.30)}
+    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:12px 4px 0}
     .about-card-lockup{display:block;width:168px;max-width:64%;height:auto;opacity:.95}
-    .about-card-name{margin:16px 0 0;padding-top:14px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
-    .about-card-role{margin:2px 0 0;color:var(--on-dark-muted);font-size:13px;line-height:1.7}
-    .about-card-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;min-height:46px;padding:0 16px;background:var(--sand);border:1px solid var(--sand);color:var(--charcoal);font-size:15px;line-height:1.4;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+    .about-card-name{margin:8px 0 0;padding-top:10px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
+    .about-card-role{margin:0;color:var(--on-dark-muted);font-size:13px;line-height:1.7}
+    .about-card-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;min-height:46px;padding:0 16px;background:var(--sand);border:1px solid var(--sand);color:var(--charcoal);font-size:15px;line-height:1.4;text-decoration:none;transition:background .18s ease,border-color .18s ease}
     .about-card-dl:hover{background:#F6EFE2;border-color:#F6EFE2}
     .about-card-dl svg{flex:0 0 auto}
-    .about-card-vision{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding-bottom:3px;border-bottom:1px solid rgba(237,228,211,.35);color:var(--on-dark);font-size:14px;text-decoration:none}
+    .about-card-vision{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding-bottom:3px;border-bottom:1px solid rgba(237,228,211,.35);color:var(--on-dark);font-size:14px;text-decoration:none}
     .about-card-vision:hover{border-color:var(--on-dark)}
     .about-body{margin:26px 0 0;max-width:70ch}
     .about-body p{font-size:20px;line-height:1.9;color:var(--body)}
@@ -284,11 +287,11 @@ import { consultationLink } from '../core/public-routes';
     }
 
     /* ---------- vision band ---------- */
-    .vision{margin-top:96px;background:var(--charcoal);color:var(--on-dark);padding:88px 0}
+    .vision{margin-top:96px;background:var(--charcoal);color:var(--on-dark);padding:38px 0 34px}
     .tw-label.on-dark,.tw-label.on-dark .lat{color:var(--on-dark-muted)}
     .vision-head h2{color:var(--on-dark)}
-    .vision-head hr{margin:40px 0 0;height:1px;border:0;background:var(--rule-inv)}
-    .vision-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:stretch;margin-top:44px;max-width:none}
+    .vision-head hr{margin:20px 0 0;height:1px;border:0;background:var(--rule-inv)}
+    .vision-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:stretch;margin-top:20px;max-width:none}
     .vision-copy{grid-column:1;grid-row:1;align-self:start}
     .vision-copy .lead{margin:0;color:#F2EADC;font-size:24px;line-height:1.7;max-width:none}
     .vision-copy .body{margin:18px 0 0;color:var(--on-dark-muted);font-size:16px;line-height:1.9;max-width:none}
@@ -296,9 +299,9 @@ import { consultationLink } from '../core/public-routes';
     .vision-lockup{display:block;height:34px;width:auto;margin-top:34px;opacity:.92}
     /* the skyline is a plate beside the copy, not a background: it fills its
        column edge to edge, no frame, cropped to hold the tower cluster */
-    .vision-plate{grid-column:2;grid-row:1;margin:0;overflow:hidden;background:#1D1C19;min-height:100%}
-    .vision-plate img{display:block;width:100%;height:100%;object-fit:cover;object-position:44% 50%}
-    .vision-cta{margin-top:56px;padding-top:36px;border-top:1px solid var(--rule-inv);display:flex;justify-content:flex-start}
+    .vision-plate{grid-column:2;grid-row:1;position:relative;margin:0;overflow:hidden;background:#1D1C19;min-height:0}
+    .vision-plate img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:44% 50%}
+    .vision-cta{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule-inv);display:flex;justify-content:flex-start}
     .vision-cta .btn{background:var(--sand);border-color:var(--sand);color:var(--charcoal)}
     .vision-cta .btn:hover{background:#F6EFE2;border-color:#F6EFE2;color:var(--charcoal)}
 
@@ -343,6 +346,7 @@ import { consultationLink } from '../core/public-routes';
     @media(max-width:900px){
       .about-copy{grid-column:1/span 12}
       .about-card{grid-column:1/span 12;max-width:360px;margin-top:36px}
+      .about-card-photo{aspect-ratio:4/5}
       .service-list{columns:1}
       .faq-section{grid-template-columns:minmax(0,1fr);gap:32px}
       .partner-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -350,9 +354,9 @@ import { consultationLink } from '../core/public-routes';
     @media(max-width:700px){
       .wrap{padding:0 20px}
       .about,.services,.partners,.articles{padding-top:64px}
-      .vision{margin-top:64px;padding:56px 0}
+      .vision{margin-top:64px;padding:32px 0 36px}
       .vision-grid{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:32px}
-      .vision-plate{grid-column:1;grid-row:1;aspect-ratio:4/3;min-height:0}
+      .vision-plate{grid-column:1;grid-row:1;aspect-ratio:16/10;min-height:0}
       .vision-copy{grid-column:1;grid-row:2}
       .vision-lockup{margin-top:28px}
       .faq-section{padding:64px 20px 0}
