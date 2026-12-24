@@ -276,6 +276,12 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
     .booking-panel .panel-heading>a{font-size:14px}
     .calendar-day,.time-option,.picker-dialog{border-radius:0}
     @media(max-width:740px){.booking-page.embedded .booking-shell{padding:56px 20px}}
+    /* on a phone the form comes first: nobody should scroll past a full-height
+       charcoal panel to reach the service picker */
+    @media(max-width:900px){
+      .booking-page:not(.embedded):not(.form-only) .booking-panel{order:1}
+      .booking-page:not(.embedded):not(.form-only) .booking-intro{order:2}
+    }
 `
   ],
 })
