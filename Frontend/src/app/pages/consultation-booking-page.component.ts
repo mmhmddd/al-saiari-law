@@ -34,7 +34,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
           </div>
           <div class="booking-contact">
             <span>{{ ar ? 'تفضل التواصل مباشرة؟' : 'Prefer to speak with us?' }}</span>
-            <a href="https://wa.me/966570907930" target="_blank" rel="noopener noreferrer">{{ ar ? 'تواصل عبر واتساب' : 'Message us on WhatsApp' }} <span aria-hidden="true">↗</span></a>
+            <a href="https://wa.me/966538477786" target="_blank" rel="noopener noreferrer">{{ ar ? 'تواصل عبر واتساب' : 'Message us on WhatsApp' }} <span aria-hidden="true">↗</span></a>
           </div>
           
         </div>

@@ -1,4 +1,4 @@
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, Input, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
 import { SERVICE_OFFERINGS } from '../service-catalog';
@@ -8,11 +8,12 @@ import { consultationLink } from '../../core/public-routes';
   selector: 'app-site-navbar',
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
+  host: { '[class.overlay]': 'overlay', '[class.stuck]': 'overlay && scrolled' },
   template: `
     <header class="site-header" [attr.dir]="i18n.direction()">
       <div class="head">
         <a class="brand" [routerLink]="['/', i18n.locale()]" [attr.aria-label]="ar ? 'تعضيد، الصفحة الرئيسية' : 'Tadeed Law, home'">
-          <img src="assets/brand/tadeed-lockup-dark.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" />
+          <img [src]="light ? 'assets/brand/tadeed-lockup-light.png' : 'assets/brand/tadeed-lockup-dark.png'" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" />
         </a>
 
         <nav class="main-nav" [class.open]="menuOpen" [attr.aria-label]="ar ? 'التنقل الرئيسي' : 'Main navigation'">
@@ -55,6 +56,16 @@ import { consultationLink } from '../../core/public-routes';
   `,
   styles: [`
     :host{display:block;position:sticky;top:0;z-index:100}
+    :host(.overlay){position:absolute;inset-block-start:0;inset-inline:0;width:100%}
+    :host(.overlay.stuck){position:fixed;top:0;inset-inline:0;box-shadow:0 2px 18px rgba(20,18,15,.14)}
+    :host(.overlay:not(.stuck)) .site-header{background:transparent;border-bottom-color:rgba(237,228,211,.22)}
+    :host(.overlay:not(.stuck)) .main-nav>a,:host(.overlay:not(.stuck)) .services-toggle{color:var(--on-dark)}
+    :host(.overlay:not(.stuck)) .main-nav>a:hover,:host(.overlay:not(.stuck)) .main-nav>a.active{color:#fff}
+    :host(.overlay:not(.stuck)) .login,:host(.overlay:not(.stuck)) .lang{color:var(--on-dark);border-color:rgba(237,228,211,.42)}
+    :host(.overlay:not(.stuck)) .menu-toggle{border-color:rgba(237,228,211,.42)}
+    :host(.overlay:not(.stuck)) .menu-toggle span{background:var(--on-dark)}
+    :host(.overlay:not(.stuck)) .main-nav.open{background:var(--sand);border-bottom:1px solid var(--rule)}
+    :host(.overlay:not(.stuck)) .main-nav.open>a,:host(.overlay:not(.stuck)) .main-nav.open .services-toggle{color:var(--body)}
     .site-header{background:var(--sand);border-bottom:1px solid var(--rule)}
     .head{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter);height:92px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:24px}
     .brand{display:flex;align-items:center;justify-self:start;min-width:0;padding:0;border-bottom:0;line-height:0}
@@ -131,6 +142,12 @@ export class SiteNavbarComponent {
   readonly i18n = inject(LanguageService);
   private readonly router = inject(Router);
   readonly services = SERVICE_OFFERINGS;
+  /** Sits over a full-bleed hero photograph instead of on the sand band. */
+  @Input() overlay = false;
+  scrolled = false;
+  get light(): boolean { return this.overlay && !this.scrolled; }
+  @HostListener('window:scroll')
+  onWindowScroll(): void { this.scrolled = (typeof window !== 'undefined' ? window.scrollY : 0) > 60; }
   menuOpen = false;
   servicesOpen = false;
   languageMenuOpen = false;

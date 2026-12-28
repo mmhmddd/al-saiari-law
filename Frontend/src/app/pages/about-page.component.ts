@@ -3,13 +3,12 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from '../core/services/language.service';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
 import { SiteFooterComponent } from './shared/site-footer.component';
-import { FirmStatsComponent } from './shared/firm-stats.component';
 import { consultationLink } from '../core/public-routes';
 
 @Component({
   selector: 'app-about-page',
   standalone: true,
-  imports: [RouterLink, SiteNavbarComponent, SiteFooterComponent, FirmStatsComponent],
+  imports: [RouterLink, SiteNavbarComponent, SiteFooterComponent],
   template: `
     <app-site-navbar />
     <main class="about-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
@@ -23,6 +22,15 @@ import { consultationLink } from '../core/public-routes';
       
       
 
+      <section class="crown-section" aria-labelledby="crown-heading">
+        <span class="crown-mark" aria-hidden="true">\u201D</span>
+        <h2 id="crown-heading">{{ ar ? 'تمكين القانون' : 'Enabling the law' }}</h2>
+        <p class="crown-caption">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي عهد ورئيس مجلس الوزراء' : 'HRH Prince Mohammed bin Salman, Crown Prince and Prime Minister' }}</p>
+        <figure class="crown-portrait">
+          <img src="assets/brand/crown-prince-dal.png" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="750" height="750" loading="lazy" />
+        </figure>
+      </section>
+
       <section class="firm-overview" aria-labelledby="firm-heading">
         <div class="section-marker"><i></i><small>{{ ar ? 'من نحن' : 'WHO WE ARE' }}</small></div>
         <div class="overview-copy">
@@ -33,8 +41,6 @@ import { consultationLink } from '../core/public-routes';
         </div>
       
       </section>
-
-      <app-firm-stats />
 
       <section class="about-partners-section" [class.is-ar]="ar" aria-labelledby="partners-heading">
         <div class="partners-copy">
@@ -129,18 +135,26 @@ import { consultationLink } from '../core/public-routes';
   `,
   styles: [`
     :host{display:block;background:var(--sand)}
-    .about-page{background:var(--sand);color:var(--body)}
-    .eyebrow{margin:0;color:var(--muted);font-size:14px;line-height:1.8;letter-spacing:.04em}
-
-    /* hero */
-    .about-hero{width:100%;max-width:var(--container);margin:0 auto;padding:72px var(--gutter) 0}
-    .about-hero h1{margin:0;color:var(--ink);font-size:clamp(36px,4.4vw,58px);line-height:1.4;font-weight:400;max-width:26ch}
-    .about-hero h1 span{display:block}
-    .hero-lead{margin:20px 0 0;color:var(--body);font-size:20px;line-height:1.9;max-width:54ch}
-    .hero-cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 28px;background:var(--charcoal);border:1px solid var(--charcoal);color:var(--on-dark);font-size:var(--size-5);text-decoration:none;transition:background .18s ease}
-    .hero-cta:hover{background:var(--charcoal-deep)}
-    .hero-cta .button-icon{display:none}
-
+    /* crown prince, enabling the law: centred quote over a cut-out portrait */
+    .crown-section{width:100%;max-width:var(--container);margin:64px auto 0;padding:0 var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center}
+    .crown-mark{display:block;color:var(--gold);opacity:.6;font-size:104px;line-height:.55;margin-bottom:22px}
+    .crown-section h2{margin:0;color:var(--ink);font-size:clamp(40px,4.8vw,66px);line-height:1.32;max-width:20ch}
+    .crown-caption{margin:20px auto 0;color:var(--muted);font-size:17px;line-height:1.85;max-width:32ch}
+    .crown-portrait{position:relative;display:block;margin:44px auto 0;max-width:440px}
+    .crown-portrait img{display:block;width:100%;height:auto}
+    @media(min-width:901px){
+      .crown-section{width:100%;max-width:none;margin:80px 0 0;padding:56px 24px 48px;background:var(--paper);border-block:1px solid var(--rule);align-items:center}
+      .crown-mark{font-size:104px;margin-bottom:4px}
+      .crown-section h2{font-size:clamp(48px,4.6vw,68px);line-height:1.3;max-width:26ch}
+      .crown-caption{font-size:18px;margin-top:18px;max-width:42ch}
+      .crown-portrait{max-width:450px;margin-top:26px}
+    }
+    @media(max-width:900px){
+      .crown-section{margin-top:44px}
+      .crown-mark{font-size:76px;margin-bottom:16px}
+      .crown-caption{font-size:15px}
+      .crown-portrait{max-width:310px;margin-top:30px}
+    }
     /* overview */
     .firm-overview{width:100%;max-width:var(--container);margin:88px auto 0;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .section-marker{grid-column:1/span 12;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;letter-spacing:.1em;margin-bottom:26px}

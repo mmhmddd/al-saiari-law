@@ -93,7 +93,7 @@ export class AppComponent implements OnDestroy {
   showIntro = false;
   introLeaving = false;
   welcomeOpen = false;
-  private phone = '+966570907930';
+  private phone = '+966538477786';
   private leaveTimer?: ReturnType<typeof setTimeout>;
   private removeTimer?: ReturnType<typeof setTimeout>;
   private welcomeTimer?: ReturnType<typeof setTimeout>;
@@ -130,7 +130,7 @@ export class AppComponent implements OnDestroy {
   get bookLabel(): string { return this.ar ? '\u0627\u062d\u062c\u0632 \u0627\u0633\u062a\u0634\u0627\u0631\u062a\u0643 \u0627\u0644\u0623\u0648\u0644\u0649 \u0645\u062c\u0627\u0646\u064b\u0627' : this.zh ? '\u514d\u8d39\u9884\u7ea6\u54a8\u8be2' : 'Book a free consultation'; }
   get whatsappLabel(): string { return this.ar ? '\u062a\u0648\u0627\u0635\u0644 \u0639\u0628\u0631 \u0648\u0627\u062a\u0633\u0627\u0628' : this.zh ? '\u901a\u8fc7 WhatsApp \u8054\u7cfb\u6211\u4eec' : 'Contact us on WhatsApp'; }
   get closeLabel(): string { return this.ar ? '\u0625\u063a\u0644\u0627\u0642' : this.zh ? '\u5173\u95ed' : 'Close'; }
-  get whatsappLink(): string { const digits = this.phone.replace(/\D/g, ''); return `https://wa.me/${digits || '966570907930'}`; }
+  get whatsappLink(): string { const digits = this.phone.replace(/\D/g, ''); return `https://wa.me/${digits || '966538477786'}`; }
 
   @HostListener('document:keydown.escape') onEscape(): void { if (this.welcomeOpen) this.minimizeWelcome(); }
 

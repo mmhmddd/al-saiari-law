@@ -169,7 +169,7 @@ export class SiteFooterComponent {
     const whatsappDigits = this.whatsappNumber.replace(/\D/g, '');
     return (this.settings?.contact?.phones || []).filter((phone) => phone.number.replace(/\D/g, '') !== whatsappDigits);
   }
-  get whatsappNumber(): string { return this.settings?.contact?.whatsapp || '+966 57 090 7930'; }
+  get whatsappNumber(): string { return this.settings?.contact?.whatsapp || '+966 53 847 7786'; }
   get whatsappHref(): string { return `https://wa.me/${this.whatsappNumber.replace(/\D/g, '')}`; }
   socialLabel(platform: string): string {
     const labels: Record<string, { en: string; ar: string }> = {

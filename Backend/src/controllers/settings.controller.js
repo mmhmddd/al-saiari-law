@@ -19,8 +19,8 @@ const PUBLIC_SITE_DEFAULTS = {
       en: 'Riyadh, Kingdom of Saudi Arabia',
       ar: 'الرياض، المملكة العربية السعودية',
     },
-    phone: '+966 57 090 7930',
-    whatsapp: '+966 57 090 7930',
+    phone: '+966 53 847 7786',
+    whatsapp: '+966 53 847 7786',
   },
   seo: {
     defaultTitle: {

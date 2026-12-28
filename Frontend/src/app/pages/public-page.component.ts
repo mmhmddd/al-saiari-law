@@ -6,14 +6,12 @@ import { SiteNavbarComponent } from "./shared/site-navbar.component";
 import { SiteFooterComponent } from "./shared/site-footer.component";
 import { RouterLink } from "@angular/router";
 import { SERVICE_OFFERINGS } from "./service-catalog";
-import { FirmStatsComponent } from "./shared/firm-stats.component";
 import { consultationLink } from '../core/public-routes';
 
 @Component({
   standalone: true,
   imports: [
     HomeHeroComponent,
-    FirmStatsComponent,
     SiteNavbarComponent,
     SiteFooterComponent,
     ConsultationBookingPageComponent,
@@ -21,7 +19,7 @@ import { consultationLink } from '../core/public-routes';
   ],
   template: `
     <main class="site" [attr.dir]="i18n.direction()" [class.is-ar]="i18n.locale() === 'ar'">
-      <app-site-navbar />
+      <app-site-navbar [overlay]="true" />
 
       <app-home-hero />
 
@@ -99,8 +97,6 @@ import { consultationLink } from '../core/public-routes';
           </div>
         </div>
       </section>
-
-      <app-firm-stats />
 
       <section class="vision" aria-labelledby="vision-heading">
         <div class="wrap">
@@ -210,15 +206,15 @@ import { consultationLink } from '../core/public-routes';
       <app-site-footer />
       <a
         class="whatsapp-float"
-        href="https://wa.me/966570907930"
+        href="https://wa.me/966538477786"
         target="_blank"
         rel="noopener noreferrer"
         [attr.aria-label]="
           ar
-            ? 'تواصل معنا عبر واتساب على الرقم +966 57 090 7930'
-            : 'Chat with us on WhatsApp at +966 57 090 7930'
+            ? 'تواصل معنا عبر واتساب على الرقم +966 53 847 7786'
+            : 'Chat with us on WhatsApp at +966 53 847 7786'
         "
-        title="+966 57 090 7930"
+        title="+966 53 847 7786"
       >
         <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <path
