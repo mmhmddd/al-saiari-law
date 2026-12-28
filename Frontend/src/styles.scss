@@ -583,3 +583,66 @@ html[lang="en"] body{font-family:var(--font-en)}
   .admin-frame .panel-heading{flex-direction:column;align-items:flex-start;gap:12px}
   .admin-frame .panel-heading .heading-actions{width:100%;justify-content:flex-start}
 }
+
+/* ============================================================
+   Site-wide polish pass: responsive guards, one icon system,
+   consistent cards/buttons/hover on every public page.
+   ============================================================ */
+html,body{overflow-x:clip;max-width:100%}
+body{position:relative}
+img,svg,video,iframe{max-width:100%}
+main,section,header,footer,article,aside,figure{min-width:0}
+h1,h2,h3,p,li,a,span{overflow-wrap:break-word}
+
+/* One icon system everywhere: 64px disc / 28px glyph / stroke 1.6,
+   alternating bronze and pale. Contact/social/picker discs match. */
+.icon-disc,.detail-icon,.contact-icon,.picker-icon,.hours-icon,.success-icon{
+  display:grid!important;place-items:center;flex:none;
+  width:64px!important;height:64px!important;border-radius:50%!important;
+  background:var(--gold);color:#fff;border:0!important;
+  box-shadow:0 8px 20px rgba(167,125,80,.28);
+  transition:transform .25s ease,background .25s ease}
+.icon-disc.alt,.detail-card:nth-child(even) .detail-icon{background:#E7E0D2;color:var(--gold);box-shadow:none}
+.icon-disc svg,.detail-icon svg,.contact-icon svg,.picker-icon svg{
+  width:28px!important;height:28px!important;fill:none;stroke:currentColor;
+  stroke-width:1.6!important;stroke-linecap:round;stroke-linejoin:round}
+a:hover>.icon-disc,.detail-card:hover .detail-icon{transform:translateY(-3px) scale(1.04)}
+.social-links a,.footer-social a{width:48px!important;height:48px!important}
+.social-links svg,.footer-social svg{width:22px!important;height:22px!important;stroke-width:1.6!important}
+
+/* Services list rows align disc + text consistently */
+.page-list .row-main{display:flex!important;align-items:center;gap:20px}
+.page-list .row-main>.icon-disc{flex:none}
+
+/* Cards: consistent hover lift + bronze edge */
+.purpose-card,.value-card,.goal-card,.detail-card,.hours-card,.related-card,.booking-panel,.auth-card{
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.purpose-card:hover,.value-card:hover,.goal-card:hover,.related-card:hover{
+  transform:translateY(-4px);box-shadow:0 16px 36px rgba(45,41,34,.10);border-color:rgba(167,125,80,.45)}
+
+/* Buttons consistent hover */
+.btn,.book-link,.hero-cta,.map-link,.about-aside-dl{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.btn:hover,.book-link:hover,.hero-cta:hover{transform:translateY(-2px)}
+
+/* Section label rule consistent */
+.tw-label i{width:44px;background:var(--gold)}
+
+@media(max-width:900px){
+  .contact-layout,.booking-shell,.article-layout,.detail-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:700px){
+  :root{--gutter:20px}
+  .icon-disc,.detail-icon,.contact-icon,.picker-icon,.hours-icon,.success-icon{width:52px!important;height:52px!important}
+  .icon-disc svg,.detail-icon svg,.contact-icon svg,.picker-icon svg{width:24px!important;height:24px!important}
+  .page-list .row-main{gap:14px;align-items:flex-start}
+  .tw-wrap,.wrap{padding-inline:20px!important}
+  .page-head h1,.contact-hero h1,.booking-intro h1{font-size:clamp(30px,9vw,38px)!important;line-height:1.45!important}
+  .btn{max-width:100%;white-space:normal}
+  .footer-main{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
+  .detail-card{min-height:0!important}
+  table{display:block;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .icon-disc,.detail-icon,.purpose-card,.value-card,.goal-card,.related-card,.btn{transition:none!important}
+  .purpose-card:hover,.value-card:hover,.goal-card:hover,.related-card:hover,.btn:hover{transform:none!important}
+}

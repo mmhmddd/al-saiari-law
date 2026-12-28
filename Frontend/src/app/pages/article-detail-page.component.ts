@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { RevealDirective } from './shared/reveal.directive';
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../core/services/api.service';
@@ -24,7 +25,7 @@ interface PublicArticle {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, SiteNavbarComponent, SiteFooterComponent],
+  imports: [RevealDirective, CommonModule, RouterLink, SiteNavbarComponent, SiteFooterComponent],
   template: `
     <main class="article-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <app-site-navbar />
@@ -36,15 +37,15 @@ interface PublicArticle {
           <div class="article-hero-copy">
             <a class="back-link" [routerLink]="['/', i18n.locale(), 'articles']">{{ ar ? 'جميع المقالات' : 'All articles' }} <span aria-hidden="true">↗</span></a>
             <p class="eyebrow">{{ article.category }}</p>
-            <h1>{{ article.title }}</h1>
+            <h1 appReveal="up">{{ article.title }}</h1>
             @if (article.publishedAt) { <time [attr.datetime]="article.publishedAt">{{ article.publishedAt | date:'longDate' }}</time> }
           </div>
         </header>
-        <article class="article-content">
+        <article appReveal="up" class="article-content">
           <div class="article-layout">
             <aside class="related-panel" [attr.aria-label]="ar ? 'مقالات ذات صلة' : 'Related articles'">
               <p class="related-kicker">{{ ar ? 'اقرأ أيضاً' : 'KEEP READING' }}</p>
-              <h2>{{ ar ? 'مقالات ذات صلة' : 'Related articles' }}</h2>
+              <h2 appReveal="up">{{ ar ? 'مقالات ذات صلة' : 'Related articles' }}</h2>
               @for (related of relatedArticles; track related.slug) {
                 <a class="related-card" [routerLink]="['/', i18n.locale(), 'articles', related.slug]">
                   <img [src]="related.featuredImage?.url || fallbackImage" [alt]="related.imageAlt || related.title" loading="lazy" />
@@ -59,14 +60,14 @@ interface PublicArticle {
               <div class="article-body" [innerHTML]="article.content"></div>
             </div>
           </div>
-          <section class="consultation-cta">
-            <div><p>{{ ar ? 'هل تحتاج إلى توجيه قانوني؟' : 'NEED LEGAL GUIDANCE?' }}</p><h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2><span>{{ ar ? 'ناقش تفاصيل مسألتك بسرية مع فريقنا القانوني.' : 'Discuss your matter confidentially with our legal team.' }}</span></div>
+          <section appReveal="up" class="consultation-cta">
+            <div><p>{{ ar ? 'هل تحتاج إلى توجيه قانوني؟' : 'NEED LEGAL GUIDANCE?' }}</p><h2 appReveal="up">{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2><span>{{ ar ? 'ناقش تفاصيل مسألتك بسرية مع فريقنا القانوني.' : 'Discuss your matter confidentially with our legal team.' }}</span></div>
             <a [routerLink]="consultationRoute">{{ ar ? 'احجز استشارتك' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a>
           </section>
           <a class="back-link-bottom" [routerLink]="['/', i18n.locale(), 'articles']">{{ ar ? 'العودة إلى جميع المقالات' : 'Back to all articles' }} <span aria-hidden="true">↗</span></a>
         </article>
       } @else {
-        <section class="article-state"><h1>{{ ar ? 'المقال غير متاح' : 'Article unavailable' }}</h1><a [routerLink]="['/', i18n.locale(), 'articles']">{{ ar ? 'تصفح جميع المقالات' : 'Browse all articles' }}</a></section>
+        <section class="article-state"><h1 appReveal="up">{{ ar ? 'المقال غير متاح' : 'Article unavailable' }}</h1><a [routerLink]="['/', i18n.locale(), 'articles']">{{ ar ? 'تصفح جميع المقالات' : 'Browse all articles' }}</a></section>
       }
       <app-site-footer />
     </main>

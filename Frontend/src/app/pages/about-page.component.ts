@@ -1,3 +1,4 @@
+import { RevealDirective } from './shared/reveal.directive';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../core/services/language.service';
@@ -8,13 +9,13 @@ import { consultationLink } from '../core/public-routes';
 @Component({
   selector: 'app-about-page',
   standalone: true,
-  imports: [RouterLink, SiteNavbarComponent, SiteFooterComponent],
+  imports: [RevealDirective, RouterLink, SiteNavbarComponent, SiteFooterComponent],
   template: `
     <app-site-navbar />
     <main class="about-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
-      <section class="about-hero">
+      <section appReveal="up" class="about-hero">
         
-        <h1>@if (ar) { <span>رؤية قانونية واضحة،</span><span>وشراكة تبني الثقة.</span> } @else { <span>Clear legal vision.</span><span>Partnership built on trust.</span> }</h1>
+        <h1 appReveal="up">@if (ar) { <span>رؤية قانونية واضحة،</span><span>وشراكة تبني الثقة.</span> } @else { <span>Clear legal vision.</span><span>Partnership built on trust.</span> }</h1>
         <p class="hero-lead">{{ ar ? 'نرافق الشركات والأفراد في قراراتهم القانونية برؤية عملية، وعناية مهنية، وفهم دقيق لما يهمهم.' : 'We guide businesses and individuals through important legal decisions with practical insight, professional care, and a clear understanding of what matters to them.' }}</p>
         <a class="hero-cta hero-primary" [routerLink]="['/', i18n.locale(), 'contact']">{{ ar ? '\u062a\u0648\u0627\u0635\u0644 \u0645\u0639\u0646\u0627' : 'Contact us' }} <span class="button-icon" aria-hidden="true">&#8599;</span></a>
       </section>
@@ -22,10 +23,9 @@ import { consultationLink } from '../core/public-routes';
       
       
 
-      <section class="crown-section" aria-labelledby="crown-heading">
+      <section appReveal="up" class="crown-section" aria-labelledby="crown-heading">
         <span class="crown-mark" aria-hidden="true">\u201D</span>
-        <h2 id="crown-heading">@if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> } @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }</h2>
-        <p class="crown-caption">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي عهد ورئيس مجلس الوزراء في المملكة العربية السعودية' : 'HRH Prince Mohammed bin Salman, Crown Prince and Prime Minister of the Kingdom of Saudi Arabia' }}</p>
+        <h2 appReveal="up" id="crown-heading">@if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> } @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }</h2>
         <figure class="crown-portrait">
           <img src="assets/brand/crown-prince-dal.png" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="750" height="750" loading="lazy" />
         </figure>
@@ -35,17 +35,17 @@ import { consultationLink } from '../core/public-routes';
         <div class="section-marker"><i></i><small>{{ ar ? 'من نحن' : 'WHO WE ARE' }}</small></div>
         <div class="overview-copy">
           <p class="eyebrow">{{ ar ? 'نبذة عن الشركة' : 'ABOUT THE FIRM' }}</p>
-          <h2 id="firm-heading">{{ ar ? 'قانون يفهم أعمالك، ويصون مصالحك.' : 'Legal counsel shaped around your business.' }}</h2>
+          <h2 appReveal="up" id="firm-heading">{{ ar ? 'قانون يفهم أعمالك، ويصون مصالحك.' : 'Legal counsel shaped around your business.' }}</h2>
           <p>{{ ar ? 'Tadeed Law شركة سعودية مرخصة تقدم خدمات قانونية متكاملة للشركات والمؤسسات والأفراد. يجمع فريقنا خبرة في القانون التجاري، وحوكمة الشركات، والعقود، وتسوية المنازعات، والامتثال التنظيمي.' : 'Tadeed Law is a licensed Saudi law firm providing integrated legal services to businesses, organizations, and individuals. Our team advises on commercial law, corporate governance, contracts, disputes, and regulatory compliance.' }}</p>
           <p>{{ ar ? 'نعمل بفهم عميق لبيئة الأعمال المحلية والدولية، وبمنهج يقوم على الدقة والشفافية وسرعة الاستجابة، لحماية مصالح عملائنا ومساندتهم في تحقيق أهدافهم.' : 'With a grounded understanding of local and international business environments, we work with precision, transparency, and responsiveness to protect our clients’ interests and help them achieve their objectives.' }}</p>
         </div>
       
       </section>
 
-      <section class="about-partners-section" [class.is-ar]="ar" aria-labelledby="partners-heading">
+      <section appReveal="up" class="about-partners-section" [class.is-ar]="ar" aria-labelledby="partners-heading">
         <div class="partners-copy">
           <p class="eyebrow">{{ ar ? 'شراكات تدعم الثقة' : 'COLLABORATION & TRUST' }}</p>
-          <h2 id="partners-heading">{{ ar ? 'شركاء النجاح' : 'Our partners' }}</h2>
+          <h2 appReveal="up" id="partners-heading">{{ ar ? 'شركاء النجاح' : 'Our partners' }}</h2>
           <p>{{ ar ? 'نعتز بعلاقاتنا المهنية، ونؤمن أن التعاون المبني على الثقة يصنع أثراً مستداماً.' : 'We value our professional relationships and believe trusted collaboration creates lasting impact.' }}</p>
           <span class="partners-caption">{{ ar ? 'معاً نحو أثرٍ أفضل' : 'Working together for better outcomes' }}</span>
         </div>
@@ -64,19 +64,19 @@ import { consultationLink } from '../core/public-routes';
         </div>
       </section>
 
-      <section class="purpose-section" aria-labelledby="purpose-heading">
+      <section appReveal="up" class="purpose-section" aria-labelledby="purpose-heading">
         <div class="purpose-heading">
           <p class="eyebrow">{{ ar ? 'رؤيتنا ورسالتنا' : 'OUR PURPOSE' }}</p>
-          <h2 id="purpose-heading">{{ ar ? 'نؤمن أن الوضوح يصنع فارقاً.' : 'Clarity makes a difference.' }}</h2>
+          <h2 appReveal="up" id="purpose-heading">{{ ar ? 'نؤمن أن الوضوح يصنع فارقاً.' : 'Clarity makes a difference.' }}</h2>
           <p>{{ ar ? 'هوية مهنية تجمع المعرفة القانونية بالاهتمام الحقيقي بأهداف العميل.' : 'A professional identity that brings legal knowledge together with a genuine commitment to our clients’ goals.' }}</p>
         </div>
         <div class="purpose-grid">
-          <article class="purpose-card vision-card">
+          <article appReveal="up" class="purpose-card vision-card">
             <p class="eyebrow">{{ ar ? 'رؤيتنا' : 'OUR VISION' }}</p>
             <h3>{{ ar ? 'أن نكون المستشار القانوني الموثوق لرواد الأعمال والشركات.' : 'To be a trusted legal adviser to entrepreneurs and companies.' }}</h3>
             <p>{{ ar ? 'مستشار يفهم الطموحات ويقدم رؤية قانونية تسند خطوات النمو بثقة.' : 'A trusted adviser who understands ambition and helps businesses move forward with confidence.' }}</p>
           </article>
-          <article class="purpose-card mission-card">
+          <article appReveal="up" class="purpose-card mission-card">
             <p class="eyebrow">{{ ar ? 'رسالتنا' : 'OUR MISSION' }}</p>
             <h3>{{ ar ? 'تقديم خدمات قانونية متكاملة بمعايير مهنية رفيعة.' : 'Deliver integrated legal services to the highest professional standards.' }}</h3>
             <p>{{ ar ? 'نقدم حلولاً عملية ومخصصة تساعد العملاء على صون مصالحهم وتحقيق أهدافهم في بيئة أعمال متغيرة.' : 'We provide tailored, practical solutions that protect client interests and support their objectives in a changing business environment.' }}</p>
@@ -84,15 +84,15 @@ import { consultationLink } from '../core/public-routes';
         </div>
       </section>
 
-      <section class="values-section" aria-labelledby="values-heading">
+      <section appReveal="up" class="values-section" aria-labelledby="values-heading">
         <div class="values-heading">
           <p class="eyebrow">{{ ar ? 'ما يميز عملنا' : 'THE WAY WE WORK' }}</p>
-          <h2 id="values-heading">{{ ar ? 'قيم نلتزم بها في كل خطوة.' : 'Principles behind every step.' }}</h2>
+          <h2 appReveal="up" id="values-heading">{{ ar ? 'قيم نلتزم بها في كل خطوة.' : 'Principles behind every step.' }}</h2>
           <p>{{ ar ? 'هذه القيم توجه أسلوبنا في الاستشارة والتمثيل والتواصل.' : 'These principles shape how we advise, represent, and communicate.' }}</p>
         </div>
         <div class="values-grid">
           @for (value of values; track value.id) {
-            <article class="value-card">
+            <article appReveal="up" class="value-card">
               <h3>{{ ar ? value.titleAr : value.titleEn }}</h3>
               <p>{{ ar ? value.copyAr : value.copyEn }}</p>
               <i aria-hidden="true"></i>
@@ -101,23 +101,23 @@ import { consultationLink } from '../core/public-routes';
         </div>
       </section>
 
-      <section class="goals-section" aria-labelledby="goals-heading">
+      <section appReveal="up" class="goals-section" aria-labelledby="goals-heading">
         <div class="goals-heading">
           <p class="eyebrow">{{ ar ? 'أهدافنا' : 'OUR GOALS' }}</p>
-          <h2 id="goals-heading">{{ ar ? 'أثر عملي يدعم ما تسعى إليه.' : 'Practical outcomes for what comes next.' }}</h2>
+          <h2 appReveal="up" id="goals-heading">{{ ar ? 'أثر عملي يدعم ما تسعى إليه.' : 'Practical outcomes for what comes next.' }}</h2>
         </div>
         <div class="goals-grid">
           @for (goal of goals; track goal.id) {
-            <article class="goal-card"><h3>{{ ar ? goal.titleAr : goal.titleEn }}</h3><p>{{ ar ? goal.copyAr : goal.copyEn }}</p></article>
+            <article appReveal="up" class="goal-card"><h3>{{ ar ? goal.titleAr : goal.titleEn }}</h3><p>{{ ar ? goal.copyAr : goal.copyEn }}</p></article>
           }
         </div>
       </section>
 
-      <section class="commitment-section" aria-labelledby="commitment-heading">
+      <section appReveal="up" class="commitment-section" aria-labelledby="commitment-heading">
         
         <div class="commitment-copy">
           <p class="eyebrow">{{ ar ? 'التزامنا تجاهك' : 'OUR COMMITMENT' }}</p>
-          <h2 id="commitment-heading">{{ ar ? 'نبدأ بالاستماع، ثم نرسم الطريق معك.' : 'We listen first, then find the way forward with you.' }}</h2>
+          <h2 appReveal="up" id="commitment-heading">{{ ar ? 'نبدأ بالاستماع، ثم نرسم الطريق معك.' : 'We listen first, then find the way forward with you.' }}</h2>
           <p>{{ ar ? 'نحرص على فهم الوقائع والسياق والأهداف قبل تقديم الرأي، ثم نوضح الخيارات والاعتبارات والخطوة التالية بلغة مباشرة.' : 'We take time to understand the facts, context, and objectives before advising. Then we explain the available options, relevant considerations, and next steps in clear language.' }}</p>
           <a [routerLink]="consultationRoute">{{ ar ? 'تعرّف على طريقة عملنا' : 'Discuss your matter with us' }} <span aria-hidden="true">↗</span></a>
         </div>
@@ -125,9 +125,9 @@ import { consultationLink } from '../core/public-routes';
 
 
 
-      <section class="about-cta">
+      <section appReveal="up" class="about-cta">
         <p class="eyebrow">{{ ar ? 'خطوتك التالية تبدأ بحوار' : 'YOUR NEXT STEP STARTS WITH A CONVERSATION' }}</p>
-        <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2>
+        <h2 appReveal="up">{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2>
         <a [routerLink]="consultationRoute">{{ ar ? 'تواصل معنا' : 'Talk to our team' }} <span aria-hidden="true">↗</span></a>
       </section>
     </main>

@@ -36,7 +36,6 @@ import { RevealDirective } from "./shared/reveal.directive";
               @if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> }
               @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }
             </h2>
-            <p class="crown-attribution">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي عهد ورئيس مجلس الوزراء في المملكة العربية السعودية' : 'HRH Prince Mohammed bin Salman, Crown Prince and Prime Minister of the Kingdom of Saudi Arabia' }}</p>
           </div>
         </div>
       </section>

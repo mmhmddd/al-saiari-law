@@ -1,3 +1,4 @@
+import { RevealDirective } from './shared/reveal.directive';
 import { Component, inject } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ApiService } from '../core/services/api.service';
@@ -15,24 +16,24 @@ interface ContactSettings {
 @Component({
   selector: 'app-contact-page',
   standalone: true,
-  imports: [SiteNavbarComponent, SiteFooterComponent, ConsultationBookingPageComponent],
+  imports: [RevealDirective, SiteNavbarComponent, SiteFooterComponent, ConsultationBookingPageComponent],
   template: `
     <main class="contact-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <app-site-navbar />
-      <section class="contact-hero">
+      <section appReveal="up" class="contact-hero">
         <div class="hero-inner">
           <p class="eyebrow">{{ ar ? 'نحن هنا للمساعدة' : 'WE ARE HERE TO HELP' }}</p>
-          <h1>{{ ar ? 'تواصل معنا' : 'Get in touch' }}</h1>
+          <h1 appReveal="up">{{ ar ? 'تواصل معنا' : 'Get in touch' }}</h1>
           <p>{{ ar ? 'يسعد فريقنا بمساعدتك والإجابة عن استفساراتك. اختر الطريقة الأنسب للتواصل معنا.' : 'Our team is ready to help and answer your questions. Reach out in the way that works best for you.' }}</p>
         </div>
       </section>
 
-      <section class="contact-content" [attr.aria-label]="ar ? 'معلومات التواصل' : 'Contact information'">
+      <section appReveal="up" class="contact-content" [attr.aria-label]="ar ? 'معلومات التواصل' : 'Contact information'">
         <div class="contact-layout">
           <div class="contact-details">
             <div class="section-heading">
               <p class="eyebrow">{{ ar ? 'معلومات المكتب' : 'THE FIRM' }}</p>
-              <h2>{{ ar ? 'يسعدنا أن نسمع منك' : 'We would be glad to hear from you' }}</h2>
+              <h2 appReveal="up">{{ ar ? 'يسعدنا أن نسمع منك' : 'We would be glad to hear from you' }}</h2>
             </div>
 
             <div class="detail-list">
@@ -73,8 +74,8 @@ interface ContactSettings {
               }
             </div>
 
-<section class="map-section" aria-labelledby="map-title">
-          <div class="map-heading"><div><p class="eyebrow">{{ ar ? 'زورونا' : 'FIND US' }}</p><h2 id="map-title">{{ ar ? 'موقع المكتب' : 'Office location' }}</h2><p>{{ address }}</p></div><a class="map-link" [href]="mapLink" target="_blank" rel="noopener noreferrer">{{ ar ? 'افتح في خرائط Google' : 'Open in Google Maps' }} <span aria-hidden="true">↗</span></a></div>
+<section appReveal="up" class="map-section" aria-labelledby="map-title">
+          <div class="map-heading"><div><p class="eyebrow">{{ ar ? 'زورونا' : 'FIND US' }}</p><h2 appReveal="up" id="map-title">{{ ar ? 'موقع المكتب' : 'Office location' }}</h2><p>{{ address }}</p></div><a class="map-link" [href]="mapLink" target="_blank" rel="noopener noreferrer">{{ ar ? 'افتح في خرائط Google' : 'Open in Google Maps' }} <span aria-hidden="true">↗</span></a></div>
           <div class="map-frame"><iframe [src]="mapEmbed" [title]="ar ? 'خريطة موقع المكتب' : 'Map showing the office location'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
         </section>
 
@@ -95,7 +96,7 @@ interface ContactSettings {
             }
           </div>
 
-          <section class="message-panel booking-form-panel" aria-label="Book a legal consultation">
+          <section appReveal="up" class="message-panel booking-form-panel" aria-label="Book a legal consultation">
             <app-consultation-booking-page [embedded]="true" [formOnly]="true" />
           </section>
         </div>

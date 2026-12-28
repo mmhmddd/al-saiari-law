@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { RevealDirective } from './shared/reveal.directive';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -9,7 +10,7 @@ import { AuthService } from '../core/services/auth.service';
 import { LanguageService } from '../core/services/language.service';
 
 @Component({
-  selector: 'app-auth-page', standalone: true, imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  selector: 'app-auth-page', standalone: true, imports: [RevealDirective, CommonModule, ReactiveFormsModule, RouterLink],
   template: `
     <main class="auth-screen" [attr.dir]="i18n.direction()">
       <section class="auth-brand">
@@ -20,11 +21,11 @@ import { LanguageService } from '../core/services/language.service';
           <small>{{i18n.locale()==='ar'?'بوابة آمنة لإدارة المكتب':'A secure portal for your firm'}}</small>
         </div>
       </section>
-      <section class="auth-panel">
+      <section appReveal="up" class="auth-panel">
         <div class="auth-card">
           <header class="auth-heading">
             <span class="auth-kicker"><i></i>{{i18n.t('brand.admin')}}</span>
-            <h1>{{heading}}</h1><p class="muted">{{subheading}}</p>
+            <h1 appReveal="up">{{heading}}</h1><p class="muted">{{subheading}}</p>
           </header>
           <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="busy" novalidate>
             <label *ngIf="mode==='register'">{{i18n.t('auth.name')}}

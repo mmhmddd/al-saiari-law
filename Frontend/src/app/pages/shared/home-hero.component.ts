@@ -1,3 +1,4 @@
+import { RevealDirective } from './reveal.directive';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
@@ -6,7 +7,7 @@ import { consultationLink } from '../../core/public-routes';
 @Component({
   selector: 'app-home-hero',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RevealDirective, RouterLink],
   template: `
     <section class="hero" [attr.dir]="ar ? 'rtl' : 'ltr'" aria-labelledby="home-title">
       <div class="wrap">
@@ -16,7 +17,7 @@ import { consultationLink } from '../../core/public-routes';
           <i aria-hidden="true"></i>
         </p>
 
-        <h1 id="home-title">
+        <h1 appReveal="up" id="home-title">
           {{ ar ? content.titleAr : content.titleEn }}<em>{{ ar ? content.accentAr : content.accentEn }}</em>
         </h1>
 

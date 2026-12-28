@@ -1,3 +1,4 @@
+import { RevealDirective } from './shared/reveal.directive';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -20,7 +21,7 @@ interface PublicArticle {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, SiteNavbarComponent, SiteFooterComponent],
+  imports: [RevealDirective, CommonModule, RouterLink, SiteNavbarComponent, SiteFooterComponent],
   template: `
     <main class="articles-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <app-site-navbar />
@@ -28,20 +29,20 @@ interface PublicArticle {
       <header class="page-head">
         <div class="wrap">
           <p class="tw-label"><span>{{ ar ? 'المدونات' : 'Blog' }}</span><span class="lat">BLOG</span><i aria-hidden="true"></i></p>
-          <h1>{{ ar ? 'معرفة عملية لقراراتك القادمة.' : 'Practical insight for your next decision.' }}</h1>
+          <h1 appReveal="up">{{ ar ? 'معرفة عملية لقراراتك القادمة.' : 'Practical insight for your next decision.' }}</h1>
           <p class="page-lead">{{ ar ? 'مقالات حول مسائل الأعمال والقانون في المملكة العربية السعودية.' : 'Perspectives on business and legal matters in Saudi Arabia.' }}</p>
           <div class="page-rule"></div>
         </div>
       </header>
 
-      <section class="page-section" aria-label="Articles">
+      <section appReveal="up" class="page-section" aria-label="Articles">
         <div class="wrap">
           @if (loading) { <p class="articles-state" role="status">{{ ar ? 'جارٍ تحميل المقالات…' : 'Loading articles…' }}</p> }
           @else if (!articles.length) { <p class="articles-state">{{ ar ? 'لا توجد مقالات منشورة حالياً.' : 'No articles are published yet.' }}</p> }
           @else {
             <ul class="page-list">
-              @for (article of articles; track article.slug) {
-                <li>
+              @for (article of articles; track article.slug; let i = $index) {
+                <li appReveal="up" [revealDelay]="(i % 4) * 90">
                   <a [routerLink]="['/', i18n.locale(), 'articles', article.slug]">
                     <span>
                       <span class="name">{{ article.title }}</span>
@@ -56,10 +57,10 @@ interface PublicArticle {
         </div>
       </section>
 
-      <section class="page-cta">
+      <section appReveal="up" class="page-cta">
         <div class="wrap">
           <p class="tw-label on-dark"><span>{{ ar ? 'خطوتك القادمة' : 'Next step' }}</span><span class="lat">CONSULTATION</span><i aria-hidden="true"></i></p>
-          <h2>{{ ar ? 'احجز استشارتك الأولى مجانًا.' : 'Book your first consultation free.' }}</h2>
+          <h2 appReveal="up">{{ ar ? 'احجز استشارتك الأولى مجانًا.' : 'Book your first consultation free.' }}</h2>
           <p>{{ ar ? 'أخبرنا بما تحتاجه، وسنوضح لك الخطوة القانونية التالية.' : 'Tell us what you need and our legal team will point you to the right next step.' }}</p>
           <a class="btn" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارة' : 'Book a consultation' }}</a>
         </div>

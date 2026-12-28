@@ -1,3 +1,4 @@
+import { RevealDirective } from './shared/reveal.directive';
 import { Component, Input, OnDestroy, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -17,7 +18,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
 @Component({
   selector: 'app-consultation-booking-page',
   standalone: true,
-  imports: [ReactiveFormsModule, SiteNavbarComponent, SiteFooterComponent],
+  imports: [RevealDirective, ReactiveFormsModule, SiteNavbarComponent, SiteFooterComponent],
   template: `
     <div class="booking-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar" [class.embedded]="embedded" [class.form-only]="formOnly">
       @if (!embedded) { <app-site-navbar /> }
@@ -25,7 +26,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
         @if (!formOnly) {
         <div class="booking-intro">
           <p class="eyebrow">{{ ar ? 'استشارة قانونية' : 'LEGAL CONSULTATION' }}</p>
-          <h1>{{ ar ? 'ابدأ بخطوة واضحة.' : 'Start with a clear next step.' }}</h1>
+          <h1 appReveal="up">{{ ar ? 'ابدأ بخطوة واضحة.' : 'Start with a clear next step.' }}</h1>
           <p class="booking-lead">{{ ar ? '\u0627\u062E\u062A\u0631 \u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A\u0629 \u0623\u0648\u0644\u0627\u064B\u060C \u062B\u0645 \u062D\u062F\u062F \u0627\u0644\u064A\u0648\u0645 \u0648\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u064A\u0646 \u0648\u0623\u062E\u0628\u0631\u0646\u0627 \u0628\u0628\u064A\u0627\u0646\u0627\u062A\u0643.' : (i18n.locale() === 'zh' ? '\u8bf7\u5148\u9009\u62e9\u6cd5\u5f8b\u670d\u52a1\uff0c\u7136\u540e\u9009\u62e9\u65e5\u671f\u548c\u65f6\u95f4\u5e76\u586b\u5199\u60a8\u7684\u8054\u7cfb\u65b9\u5f0f\u3002' : 'Choose a legal service first, then select a date and time and share your details.') }}</p>
           <div class="booking-points">
             <div><p>{{ ar ? 'اختر اليوم والوقت المناسبين' : 'Choose a day and time that works for you' }}</p></div>
@@ -40,12 +41,12 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
         </div>
         }
 
-        <section class="booking-panel" aria-labelledby="booking-form-title">
+        <section appReveal="up" class="booking-panel" aria-labelledby="booking-form-title">
           @if (submitted) {
             <div class="booking-success" role="status" aria-live="polite">
               <span class="success-icon" aria-hidden="true">✓</span>
               <p class="eyebrow">{{ ar ? 'تم استلام طلبك' : 'REQUEST RECEIVED' }}</p>
-              <h2>{{ ar ? 'شكراً لثقتك بنا.' : 'Thank you for reaching out.' }}</h2>
+              <h2 appReveal="up">{{ ar ? 'شكراً لثقتك بنا.' : 'Thank you for reaching out.' }}</h2>
               <p>{{ ar ? 'وصل طلبك بنجاح. سيتواصل معك فريقنا قريباً لتأكيد الموعد والخطوات التالية.' : 'Your request has been sent. Our team will be in touch shortly to confirm your appointment and next steps.' }}</p>
               @if (audioUploadFailed) { <p class="upload-warning" role="status">{{ ar ? 'تم استلام طلبك، لكن تعذر حفظ التسجيل الصوتي. يمكنك التواصل معنا لإرسال التفاصيل الصوتية.' : 'Your request was received, but the voice recording could not be saved. Please contact us to share those details.' }}</p> }
               @if (confirmationNumber) { <small>{{ ar ? 'رقم الطلب' : 'Request reference' }} · {{ confirmationNumber }}</small> }
@@ -55,7 +56,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
             @if (!serviceStepComplete) {
               <section class="service-step" aria-labelledby="booking-form-title">
                 <span class="step-label">{{ ar ? '\u0627\u0644\u062E\u0637\u0648\u0629 \u0627\u0644\u0623\u0648\u0644\u0649 \u0645\u0646 \u062E\u0637\u0648\u062A\u064A\u0646' : (i18n.locale() === 'zh' ? '\u7b2c\u4e00\u6b65' : 'STEP 1 OF 2') }}</span>
-                <h2 id="booking-form-title">{{ ar ? '\u0627\u062E\u062A\u0631 \u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A\u0629' : (i18n.locale() === 'zh' ? '\u9009\u62e9\u6cd5\u5f8b\u670d\u52a1' : 'Choose a legal service') }}</h2>
+                <h2 appReveal="up" id="booking-form-title">{{ ar ? '\u0627\u062E\u062A\u0631 \u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0642\u0627\u0646\u0648\u0646\u064A\u0629' : (i18n.locale() === 'zh' ? '\u9009\u62e9\u6cd5\u5f8b\u670d\u52a1' : 'Choose a legal service') }}</h2>
                 <p>{{ ar ? '\u0627\u062E\u062A\u0631 \u0645\u062C\u0627\u0644 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0630\u064A \u062A\u062D\u062A\u0627\u062C\u0647 \u0644\u0644\u0645\u062A\u0627\u0628\u0639\u0629.' : (i18n.locale() === 'zh' ? '\u8bf7\u9009\u62e9\u60a8\u9700\u8981\u7684\u6cd5\u5f8b\u670d\u52a1\u3002' : 'Select the area of legal support you need to continue.') }}</p>
                 <label class="service-step-field" for="booking-service-choice">{{ ar ? '\u0646\u0648\u0639 \u0627\u0644\u062E\u062F\u0645\u0629' : (i18n.locale() === 'zh' ? '\u670d\u52a1\u7c7b\u578b' : 'Legal service type') }}</label>
                 <select id="booking-service-choice" class="service-step-select" [value]="form.controls.service.value" [disabled]="loadingServices" (change)="selectService($any($event.target).value)">
@@ -67,7 +68,7 @@ interface CalendarDay { value: string; number: number; label: string; disabled: 
               </section>
             } @else {
             <div class="panel-heading">
-              <h2 id="booking-form-title">{{ ar ? 'احجز موعد استشارتك' : 'Book your consultation' }}</h2>
+              <h2 appReveal="up" id="booking-form-title">{{ ar ? 'احجز موعد استشارتك' : 'Book your consultation' }}</h2>
             </div>
             <div class="selected-service-summary"><span>{{ ar ? '\u0627\u0644\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u062E\u062A\u0627\u0631\u0629' : (i18n.locale() === 'zh' ? '\u5df2\u9009\u670d\u52a1' : 'Selected service') }}</span><strong>{{ selectedServiceTitle }}</strong><button type="button" (click)="serviceStepComplete = false">{{ ar ? '\u062A\u063A\u064A\u064A\u0631' : (i18n.locale() === 'zh' ? '\u66f4\u6539' : 'Change') }}</button></div>
 

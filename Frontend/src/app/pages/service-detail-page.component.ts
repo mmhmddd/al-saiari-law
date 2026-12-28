@@ -1,3 +1,4 @@
+import { RevealDirective } from './shared/reveal.directive';
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../core/services/api.service';
@@ -34,7 +35,7 @@ interface PublicServiceDetail {
 
 @Component({
   standalone: true,
-  imports: [RouterLink, SiteNavbarComponent, SiteFooterComponent],
+  imports: [RevealDirective, RouterLink, SiteNavbarComponent, SiteFooterComponent],
   template: `
     <main class="service-detail-page" [attr.dir]="i18n.direction()" [class.is-ar]="ar">
       <app-site-navbar />
@@ -47,15 +48,15 @@ interface PublicServiceDetail {
           <div class="service-hero-content">
             <a class="back-link" [routerLink]="['/', i18n.locale(), 'services']"><span aria-hidden="true">{{ ar ? '→' : '←' }}</span>{{ ar ? 'جميع الخدمات' : 'All services' }}</a>
             <p class="eyebrow">{{ ar ? 'خدمة قانونية متخصصة' : 'SPECIALIST LEGAL SERVICE' }}</p>
-            <h1>{{ service.title }}</h1>
+            <h1 appReveal="up">{{ service.title }}</h1>
             <p class="service-summary">{{ service.shortDescription }}</p>
             <a class="book-link" [routerLink]="consultationRoute">{{ ar ? 'احجز استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a>
           </div>
         </header>
-        <section class="detail-content">
+        <section appReveal="up" class="detail-content">
           <div class="detail-heading">
             <p class="eyebrow">{{ ar ? 'كيف نساندك' : 'HOW WE SUPPORT YOU' }}</p>
-            <h2>{{ service.title }}</h2>
+            <h2 appReveal="up">{{ service.title }}</h2>
             <div class="keyword-tags" [attr.aria-label]="ar ? 'موضوعات هذه الخدمة' : 'Service topics'">
               @for (tag of serviceTags; track tag) { <span>{{ tag }}</span> }
             </div>
@@ -69,7 +70,7 @@ interface PublicServiceDetail {
                 <p class="article-intro">{{ service.article!.intro }}</p>
                 <figure class="article-visual"><img [src]="service.image?.url || relatedArticles[0]?.featuredImage?.url || service.bodyImageUrl || service.fallbackImage || 'assets/brand/legal-office-hero-poster.jpg'" [alt]="service.title" loading="lazy" /><figcaption>{{ service.title }} — {{ ar ? 'نظرة عملية على نطاق الخدمة' : 'An overview of this area of legal support' }}</figcaption></figure>
                 @for (section of service.article!.sections; track section.heading) {
-                  <section class="article-section">
+                  <section appReveal="up" class="article-section">
                     <h3>{{ section.heading }}</h3>
                     @for (paragraph of section.paragraphs; track paragraph) { <p [innerHTML]="linkify(paragraph)"></p> }
                     @if (section.points?.length) { <ul class="article-points">@for (point of section.points; track point) { <li>{{ point }}</li> }</ul> }
@@ -94,7 +95,7 @@ interface PublicServiceDetail {
               }
             </article>
             <aside class="service-sidebar" [attr.dir]="i18n.direction()">
-              <div class="sidebar-heading"><p class="eyebrow">{{ ar ? 'مجالات مترابطة' : 'RELATED EXPERTISE' }}</p><h2>{{ ar ? 'خدمات أخرى' : 'Other services' }}</h2></div>
+              <div class="sidebar-heading"><p class="eyebrow">{{ ar ? 'مجالات مترابطة' : 'RELATED EXPERTISE' }}</p><h2 appReveal="up">{{ ar ? 'خدمات أخرى' : 'Other services' }}</h2></div>
               @for (related of relatedServices; track related.id) {
                 <a class="related-service-card" [routerLink]="['/', i18n.locale(), 'services', related.id]">
                   <img [src]="related.image" [alt]="ar ? related.ar : related.en" loading="lazy" />
@@ -106,10 +107,10 @@ interface PublicServiceDetail {
           </div>
           @if (relatedArticles.length) {
             <section class="related-articles" [attr.aria-label]="ar ? 'مقالات ذات صلة' : 'Related articles'">
-              <div class="related-articles-heading"><p class="eyebrow">{{ ar ? 'قراءات مفيدة' : 'FURTHER READING' }}</p><h2>{{ ar ? 'مقالات قد تهمك' : 'Articles related to this service' }}</h2></div>
+              <div class="related-articles-heading"><p class="eyebrow">{{ ar ? 'قراءات مفيدة' : 'FURTHER READING' }}</p><h2 appReveal="up">{{ ar ? 'مقالات قد تهمك' : 'Articles related to this service' }}</h2></div>
               <div class="related-article-grid">
                 @for (article of relatedArticles; track article.slug) {
-                  <article class="related-article-card">
+                  <article appReveal="up" class="related-article-card">
                     <a class="related-article-image" [routerLink]="['/', i18n.locale(), 'articles', article.slug]"><img [src]="article.featuredImage?.url || 'assets/brand/legal-office-hero-poster.jpg'" [alt]="article.imageAlt || article.title" loading="lazy" /></a>
                     <div class="related-article-copy"><span>{{ article.category }}</span><h3><a [routerLink]="['/', i18n.locale(), 'articles', article.slug]">{{ article.title }}</a></h3><p>{{ article.excerpt }}</p><a class="article-more" [routerLink]="['/', i18n.locale(), 'articles', article.slug]">{{ ar ? 'اقرأ المقال' : 'Read article' }} <span aria-hidden="true">↗</span></a></div>
                   </article>
@@ -117,10 +118,10 @@ interface PublicServiceDetail {
               </div>
             </section>
           }
-          <aside class="detail-cta"><div><p class="eyebrow">{{ ar ? 'هل تحتاج إلى مساعدة؟' : 'NEED LEGAL SUPPORT?' }}</p><h2>{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2></div><a [routerLink]="consultationRoute">{{ ar ? 'احجز موعد استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a></aside>
+          <aside class="detail-cta"><div><p class="eyebrow">{{ ar ? 'هل تحتاج إلى مساعدة؟' : 'NEED LEGAL SUPPORT?' }}</p><h2 appReveal="up">{{ ar ? 'احجز استشارتك الأولى مجانًا' : 'Book your first consultation free' }}</h2></div><a [routerLink]="consultationRoute">{{ ar ? 'احجز موعد استشارة' : 'Book a consultation' }} <span aria-hidden="true">↗</span></a></aside>
         </section>
       } @else {
-        <section class="detail-state not-found"><p class="eyebrow">{{ ar ? 'الخدمة غير متاحة' : 'SERVICE UNAVAILABLE' }}</p><h1>{{ ar ? 'لم نتمكن من العثور على هذه الخدمة.' : 'We could not find this service.' }}</h1><a [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? 'العودة إلى الخدمات' : 'Back to legal services' }}</a></section>
+        <section class="detail-state not-found"><p class="eyebrow">{{ ar ? 'الخدمة غير متاحة' : 'SERVICE UNAVAILABLE' }}</p><h1 appReveal="up">{{ ar ? 'لم نتمكن من العثور على هذه الخدمة.' : 'We could not find this service.' }}</h1><a [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? 'العودة إلى الخدمات' : 'Back to legal services' }}</a></section>
       }
       <app-site-footer />
     </main>

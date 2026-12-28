@@ -1,3 +1,4 @@
+import { RevealDirective } from './reveal.directive';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language.service';
@@ -13,7 +14,7 @@ interface PublicSiteSettings {
 @Component({
   selector: 'app-site-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RevealDirective, RouterLink],
   template: `
     <footer class="site-footer">
       <div class="footer-main">
@@ -26,7 +27,7 @@ interface PublicSiteSettings {
         </div>
 
         <nav class="footer-links" [attr.aria-label]="ar ? 'روابط الموقع' : 'Explore the website'">
-          <h2>{{ ar ? 'استكشف الموقع' : 'Explore' }}</h2>
+          <h2 appReveal="up">{{ ar ? 'استكشف الموقع' : 'Explore' }}</h2>
           <a [routerLink]="['/', i18n.locale()]">{{ ar ? 'الرئيسية' : 'Home' }}</a>
           <a [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'من نحن' : 'About us' }}</a>
           <a [routerLink]="['/', i18n.locale(), 'services']">{{ ar ? 'خدماتنا القانونية' : 'Legal services' }}</a>
@@ -35,7 +36,7 @@ interface PublicSiteSettings {
         </nav>
 
         <div class="footer-contact">
-          <h2>{{ ar ? 'تواصل معنا' : 'Get in touch' }}</h2>
+          <h2 appReveal="up">{{ ar ? 'تواصل معنا' : 'Get in touch' }}</h2>
           <a class="footer-contact-link" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
             <span class="contact-icon whatsapp-contact-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 3.5a12 12 0 0 0-10.3 18.2L4 28l6.5-1.7A12 12 0 1 0 16 3.5Z"/><path d="M19.1 17.4c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a9 9 0 0 1-2.6-1.6 9.7 9.7 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.8-1-2.4-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.9 1.3 3.4 1.5 3.6 2.5 3.8 6 5.3a20 20 0 0 0 2 .7c.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.5Z"/></svg></span>
             <span><small>{{ ar ? 'واتساب' : 'WhatsApp' }}</small><strong dir="ltr">{{ whatsappNumber }}</strong></span>

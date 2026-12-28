@@ -24,7 +24,7 @@ export class RevealDirective implements OnInit, OnDestroy {
     ) {
       return;
     }
-    const offset = 36;
+    const offset = window.innerWidth < 700 ? 18 : 32;
     const transforms: Record<string, string> = {
       up: `translateY(${offset}px)`,
       down: `translateY(-${offset}px)`,
