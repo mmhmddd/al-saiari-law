@@ -768,3 +768,117 @@ a:hover>.icon-disc,.detail-card:hover .detail-icon{transform:translateY(-3px) sc
   .page-list>li,.main-nav a::after{transition:none!important}
   .page-list>li:hover{transform:none!important}
 }
+
+/* ============================================================
+   FINAL DESIGN PASS — consistency fixes across every public page
+   ============================================================ */
+::selection{background:rgba(167,125,80,.28);color:var(--ink)}
+.wrap{width:100%;max-width:var(--container);margin:0 auto;padding-inline:var(--gutter)}
+.btn--sm{min-height:44px;padding:0 20px;font-size:15px}
+.hero-cta,.book-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;font-size:var(--size-5);text-decoration:none;cursor:pointer}
+.about-hero .hero-cta{margin-top:30px}
+.text-link:hover{color:var(--gold)!important;border-color:var(--gold)!important}
+
+/* heading gold rule everywhere (home + inner) */
+.site .about h2::after,.site .services h2::after,.site .articles h2::after,.faq-section h2::after,
+.vision-head h2::after,.overview-copy h2::after,.partners-copy h2::after,.values-heading h2::after,
+.goals-heading h2::after,.commitment-copy h2::after,.booking-intro h2::after{
+  content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:16px;border-radius:2px}
+.crown-copy h2::after,.crown-section h2::after{display:none!important}
+
+/* home rhythm: every section gets bottom breathing room */
+.site .about{padding-bottom:88px}
+.site .services,.site .articles{padding-bottom:88px}
+.site .partners{padding-bottom:72px}
+.site .vision{padding:64px 0 56px}
+.faq-section{padding-bottom:88px}
+.site .crown-quote{margin-top:0}
+
+/* home services: premium cards in a clean 2-col grid */
+.site .service-list{columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.site .service-list li{border:1px solid var(--rule);border-top:3px solid var(--gold);background:var(--surface);
+  border-radius:4px 18px 4px 18px;box-shadow:0 8px 26px rgba(45,41,34,.07);
+  transition:transform .25s ease,box-shadow .25s ease}
+.site .service-list li:nth-child(even){border-top-color:var(--charcoal)}
+.site .service-list li:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(45,41,34,.13)}
+.site .service-row{border-bottom:0;padding:26px;height:100%}
+.site .articles .article-list li{transition:background .2s ease}
+.site .articles .article-list button{padding-inline:14px}
+.site .articles .article-list li:hover{background:var(--surface)}
+
+/* about cards: real gaps + padding (were touching) */
+.purpose-grid,.values-grid,.goals-grid{gap:20px!important;border-top:0!important}
+.purpose-card,.value-card,.goal-card{padding:28px!important;border-bottom:1px solid var(--rule)}
+.purpose-card .eyebrow{margin:0}
+.values-grid .value-card,.goals-grid .goal-card{display:flex;flex-direction:column}
+.about-partners-section,.purpose-section,.values-section,.goals-section,.commitment-section{padding-bottom:8px}
+.commitment-copy a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* icon discs: footer/contact rows keep proportion */
+.site-footer .contact-icon{width:42px!important;height:42px!important;background:transparent!important;
+  border:1px solid rgba(214,189,145,.45)!important;color:#D6BD91;box-shadow:none!important}
+.site-footer .contact-icon svg{width:19px!important;height:19px!important}
+.footer-socials a{width:44px!important;height:44px!important}
+.contact-page .detail-icon{width:52px!important;height:52px!important}
+.contact-page .detail-icon svg{width:24px!important;height:24px!important}
+.contact-page .detail-card{padding:16px 18px;gap:16px}
+.social-links a{width:48px!important;height:48px!important}
+
+/* container alignment: contact/booking match 1200 site grid */
+.contact-content,.contact-hero .hero-inner{max-width:var(--container)!important;padding-inline:var(--gutter)!important}
+.booking-shell{max-width:var(--container)!important;margin-inline:auto}
+
+/* loading / empty states */
+.services-state,.articles-state,.article-state,.detail-state,.empty-detail{
+  display:block;text-align:center;color:var(--muted);font-size:16px;line-height:1.9;
+  padding:48px 24px;border:1px dashed rgba(167,125,80,.45);border-radius:4px 18px 4px 18px;background:var(--surface)}
+
+/* detail pages typography + media */
+.article-body img,.detail-copy img,.article-visual img{border-radius:4px 18px 4px 18px;box-shadow:0 14px 36px rgba(45,41,34,.14)}
+.article-body h2,.article-body h3,.detail-copy h2,.detail-copy h3{color:var(--ink);margin:28px 0 10px}
+.article-tags span,.keyword-tags span{border:1px solid rgba(167,125,80,.5);color:#8A6A3E;border-radius:999px;padding:4px 14px}
+.back-link:hover{color:var(--gold)!important}
+
+/* booking calendar + picker accents */
+.calendar-day{border-radius:4px 12px 4px 12px;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.calendar-day:hover:not(:disabled){border-color:var(--gold);color:var(--ink)}
+.calendar-day.selected,.calendar-day.active,.calendar-day[aria-pressed="true"]{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
+.booking-success{border:1px solid rgba(167,125,80,.45);background:var(--surface);border-radius:4px 18px 4px 18px;padding:32px}
+.dialog-backdrop{backdrop-filter:blur(3px)}
+
+/* auth polish */
+.auth-card{border-radius:4px 22px 4px 22px!important;border-top:3px solid var(--gold)!important;
+  box-shadow:0 18px 48px rgba(45,41,34,.12)!important}
+.auth-submit{border-radius:18px 4px 18px 4px!important}
+
+/* navbar dropdowns never overflow viewport */
+.lang-menu{inset-inline:auto!important;inset-inline-end:0!important}
+.services-menu{max-width:min(320px,calc(100vw - 32px))}
+.main-nav a.active{color:var(--gold)!important}
+
+/* map + footer finishing */
+.map-frame{border-radius:4px 18px 4px 18px!important;border:1px solid var(--rule)!important;box-shadow:0 14px 36px rgba(45,41,34,.10)}
+.footer-links h2,.footer-contact h2{color:#D6BD91!important}
+.footer-consultation{border-radius:18px 4px 18px 4px}
+
+@media(max-width:900px){
+  .site .service-list{grid-template-columns:minmax(0,1fr)}
+  .purpose-grid,.values-grid,.goals-grid{gap:16px!important}
+}
+@media(max-width:700px){
+  .wrap{padding-inline:20px}
+  .site .about,.site .services,.site .articles{padding-bottom:64px}
+  .site .partners{padding-bottom:52px}
+  .faq-section{padding-bottom:64px}
+  .site .vision{padding:48px 0 44px}
+  .site .service-row{padding:20px}
+  .purpose-card,.value-card,.goal-card{padding:22px!important}
+  .contact-content,.contact-hero .hero-inner{padding-inline:20px!important}
+  .hero-cta{width:100%}
+  .crown-label{justify-content:center}
+  .booking-success{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .site .service-list li,.calendar-day{transition:none!important}
+  .site .service-list li:hover{transform:none!important}
+}
