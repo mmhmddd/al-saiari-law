@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import { LanguageService } from "../core/services/language.service";
 import { ConsultationBookingPageComponent } from "./consultation-booking-page.component";
 import { HomeHeroComponent } from "./shared/home-hero.component";
@@ -7,6 +7,7 @@ import { SiteFooterComponent } from "./shared/site-footer.component";
 import { RouterLink } from "@angular/router";
 import { SERVICE_OFFERINGS } from "./service-catalog";
 import { consultationLink } from '../core/public-routes';
+import { RevealDirective } from "./shared/reveal.directive";
 
 @Component({
   standalone: true,
@@ -16,16 +17,34 @@ import { consultationLink } from '../core/public-routes';
     SiteFooterComponent,
     ConsultationBookingPageComponent,
     RouterLink,
+    RevealDirective,
   ],
   template: `
     <main class="site" [attr.dir]="i18n.direction()" [class.is-ar]="i18n.locale() === 'ar'">
       <app-site-navbar [overlay]="true" />
 
       <app-home-hero />
+      <section class="crown-quote" aria-labelledby="crown-quote-heading">
+        <div class="wrap crown-grid">
+          <figure class="crown-portrait" appReveal="right">
+            <span class="crown-mark-big" aria-hidden="true">\u201D</span>
+            <img src="assets/brand/crown-prince-dal.png" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="750" height="750" loading="lazy" />
+          </figure>
+          <div class="crown-copy" appReveal="left" [revealDelay]="120">
+            <span class="crown-mark" aria-hidden="true">\u201D</span>
+            <h2 id="crown-quote-heading">
+              @if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> }
+              @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }
+            </h2>
+            <p class="crown-attribution">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي عهد ورئيس مجلس الوزراء في المملكة العربية السعودية' : 'HRH Prince Mohammed bin Salman, Crown Prince and Prime Minister of the Kingdom of Saudi Arabia' }}</p>
+          </div>
+        </div>
+      </section>
+
 
       <section class="about" id="about">
         <div class="wrap about-grid">
-          <div class="about-copy">
+          <div class="about-copy" appReveal="right">
             <p class="tw-label"><span>{{ ar ? 'من نحن' : 'About' }}</span><span class="lat">ABOUT</span><i aria-hidden="true"></i></p>
             <h2>{{ ar ? 'شريك قانوني استراتيجي للأعمال.' : 'A strategic legal partner in business.' }}</h2>
             <div class="about-body">
@@ -42,33 +61,47 @@ import { consultationLink } from '../core/public-routes';
             <a class="text-link" [routerLink]="['/', i18n.locale(), 'about']">{{ ar ? 'تعرف علينا أكثر' : 'More about us' }}<span aria-hidden="true">↗</span></a>
           </div>
 
-          <figure class="about-card">
-            <img class="about-card-photo" src="assets/brand/crown-prince.jpg" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="900" height="1080" />
-            <div class="about-card-body">
-              <img class="about-card-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" loading="lazy" />
-              <p class="about-card-name">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'HRH Prince Mohammed bin Salman' }}</p>
-              <p class="about-card-role">{{ ar ? 'ولي العهد ورئيس مجلس الوزراء' : 'Crown Prince and Prime Minister' }}</p>
-              <a class="about-card-dl" [href]="profileUrl" [attr.download]="profileFileName">
-                {{ ar ? 'تحميل البروفايل' : 'Download profile' }}
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5" /><path d="M7.5 10 12 14.5 16.5 10" /><path d="M5 19.5h14" /></svg>
-              </a>
-              <a class="about-card-vision" href="https://www.vision2030.gov.sa" target="_blank" rel="noopener">{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}<span aria-hidden="true">↗</span></a>
-            </div>
-          </figure>
+          <aside class="about-aside" appReveal="left" [revealDelay]="150">
+            <img class="about-aside-lockup" src="assets/brand/tadeed-lockup-dark.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" width="1071" height="176" loading="lazy" />
+            <ul class="about-values">
+              <li><span class="icon-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span>{{ ar ? 'سرية مهنية كاملة' : 'Full professional confidentiality' }}</span></li>
+              <li><span class="icon-disc alt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6Zm14 0l-2.5 6a3.5 3.5 0 0 0 5 0L19 6Z"/></svg></span><span>{{ ar ? 'وضوح في كل خطوة' : 'Clarity at every step' }}</span></li>
+              <li><span class="icon-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.4c1.4.7 2.3 2.2 2.6 4.6"/></svg></span><span>{{ ar ? 'فريق واحد من البداية للنهاية' : 'One team, start to finish' }}</span></li>
+            </ul>
+            <a class="about-aside-dl" [href]="profileUrl" [attr.download]="profileFileName">
+              {{ ar ? 'تحميل البروفايل' : 'Download profile' }}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v10.5" /><path d="M7.5 10 12 14.5 16.5 10" /><path d="M5 19.5h14" /></svg>
+            </a>
+            <a class="about-aside-vision" href="https://www.vision2030.gov.sa" target="_blank" rel="noopener">{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}<span aria-hidden="true">↗</span></a>
+          </aside>
 
         </div>
       </section>
 
       <section class="services" id="services">
-        <div class="wrap">
+        <div class="wrap" appReveal="down">
           <p class="tw-label"><span>{{ ar ? 'خدماتنا' : 'Services' }}</span><span class="lat">SERVICES</span><i aria-hidden="true"></i></p>
           <h2>{{ ar ? 'ما نعمله، من أول سؤال حتى التنفيذ.' : 'What we do, from first question to delivery.' }}</h2>
           <hr class="tw-rule" />
           <ol class="service-list">
             @for (service of services; track service.id; let i = $index) {
               <li>
-                <div class="service-row">
-                  <span class="num" aria-hidden="true">{{ i + 1 < 10 ? '0' + (i + 1) : (i + 1) }}</span>
+                <div class="service-row" appReveal="up" [revealDelay]="(i % 4) * 90">
+                  <span class="service-icon">
+                    <span class="icon-disc" [class.alt]="i % 2 === 1" aria-hidden="true">
+                      @switch (service.id) {
+                      @case ('litigation-advocacy') { <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0L5 6Zm14 0l-2.5 6a3.5 3.5 0 0 0 5 0L19 6Z"/></svg> }
+                      @case ('legal-advisory') { <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> }
+                      @case ('company-formation') { <svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h0m0 4h0m0 4h0"/></svg> }
+                      @case ('foreign-investment') { <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg> }
+                      @case ('franchising') { <svg viewBox="0 0 24 24"><path d="M4 10.5 5.5 4h13L20 10.5a3.2 3.2 0 0 1-6.4 0 3.2 3.2 0 0 1-6.4 0A3.2 3.2 0 0 1 4 10.5Z"/><path d="M5 13.5V20h14v-6.5"/><path d="M9.5 20v-5h5v5"/></svg> }
+                      @case ('intellectual-property') { <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg> }
+                      @case ('contracts-transactions') { <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5m-5 4h5"/></svg> }
+                        @default { <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2"/></svg> }
+                      }
+                    </span>
+                    <span class="num" aria-hidden="true">{{ i + 1 < 10 ? '0' + (i + 1) : (i + 1) }}</span>
+                  </span>
                   <div class="service-text">
                     <a class="service-name" [routerLink]="['/', i18n.locale(), 'services', service.id]">{{ ar ? service.ar : service.en }}</a>
                     <span class="service-desc">{{ ar ? service.descAr : service.descEn }}</span>
@@ -85,7 +118,7 @@ import { consultationLink } from '../core/public-routes';
         </div>
       </section>
 
-      <section class="partners" aria-labelledby="home-partners-heading">
+      <section class="partners" aria-labelledby="home-partners-heading" appReveal="up">
         <div class="wrap">
           <p class="tw-label"><span id="home-partners-heading">{{ ar ? 'شركاء' : 'Partners' }}</span><span class="lat">PARTNERS</span><i aria-hidden="true"></i></p>
           <div class="partner-viewport">
@@ -100,7 +133,7 @@ import { consultationLink } from '../core/public-routes';
 
       <section class="vision" aria-labelledby="vision-heading">
         <div class="wrap">
-          <div class="vision-head">
+          <div class="vision-head" appReveal="right">
             <p class="tw-label on-dark"><span>{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}</span><span class="lat">VISION 2030</span><i aria-hidden="true"></i></p>
             <h2 id="vision-heading">{{ ar ? 'اقتصاد منظّم، يبدأ بقانون واضح.' : 'A structured economy starts with clear law.' }}</h2>
             <hr />
@@ -113,7 +146,7 @@ import { consultationLink } from '../core/public-routes';
               <img class="vision-lockup" src="assets/brand/tadeed-lockup-light.png" [alt]="ar ? 'تعضيد، مكتب محاماة واستشارات قانونية' : 'Tadeed Law Firm'" loading="lazy" width="1071" height="176" />
             </div>
 
-            <figure class="vision-plate">
+            <figure class="vision-plate" appReveal="left">
               <img src="assets/brand/riyadh-skyline.jpg" [alt]="ar ? 'أفق مدينة الرياض عند الغروب' : 'The Riyadh skyline at sunset'" width="1200" height="899" loading="lazy" />
             </figure>
           </div>
@@ -124,7 +157,7 @@ import { consultationLink } from '../core/public-routes';
       </section>
 
       <section class="articles" id="insights">
-        <div class="wrap">
+        <div class="wrap" appReveal="left">
           <p class="tw-label"><span>{{ ar ? 'المدونات' : 'Blog' }}</span><span class="lat">BLOG</span><i aria-hidden="true"></i></p>
           <h2>{{ ar ? 'ما نكتبه عن القانون في السعودية.' : 'What we write about Saudi law.' }}</h2>
           <hr class="tw-rule" />
@@ -170,7 +203,7 @@ import { consultationLink } from '../core/public-routes';
         }
       </section>
 
-      <section class="faq-section" id="faq">
+      <section class="faq-section" id="faq" appReveal="up">
         <div>
           <p class="eyebrow">
             {{ ar ? "قبل أن تبدأ." : "A FEW FIRST ANSWERS" }}
@@ -231,23 +264,44 @@ import { consultationLink } from '../core/public-routes';
     .wrap{width:100%;max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
     .site h2{font-size:clamp(34px,3.9vw,50px);line-height:1.4;color:var(--ink);margin:18px 0 0;max-width:22ch}
 
+
+    /* ---------- crown quote (Daal-style) ---------- */
+    .crown-quote{background:var(--surface);overflow:hidden}
+    .crown-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:center;padding-top:72px;padding-bottom:0}
+    .crown-portrait{position:relative;margin:0;justify-self:start;max-width:400px;width:100%}
+    .crown-portrait img{display:block;width:100%;height:auto;filter:grayscale(1);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
+    .crown-mark-big{position:absolute;inset-inline-start:-6px;top:6%;z-index:0;color:var(--gold);opacity:.28;font-size:220px;line-height:.5;pointer-events:none}
+    .crown-copy{position:relative;padding-bottom:72px}
+    .crown-mark{display:block;color:var(--gold);font-size:64px;line-height:.55;margin-bottom:26px}
+    .crown-copy h2{margin:0;font-size:clamp(42px,5.2vw,72px);line-height:1.3;font-weight:700;color:var(--ink);max-width:none}
+    .crown-copy h2 span{display:block}
+    .crown-attribution{margin:28px 0 0;color:var(--muted);font-size:17px;line-height:1.9;max-width:44ch}
+    .site:not(.is-ar) .crown-portrait{justify-self:end}
+
+    /* ---------- icon discs (Alhulafa-style) ---------- */
+    .icon-disc{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;box-shadow:0 8px 20px rgba(167,125,80,.30);transition:transform .25s ease}
+    .icon-disc.alt{background:#E7E0D2;color:var(--gold);box-shadow:none}
+    .icon-disc svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    .service-row:hover .icon-disc{transform:translateY(-3px) scale(1.04)}
+    .service-icon{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .service-icon .num{padding-top:0}
+
+    /* ---------- about aside ---------- */
+    .about-aside{grid-column:8/span 5;margin-top:6px;border-top:1px solid var(--rule);padding-top:32px;display:flex;flex-direction:column;align-items:flex-start}
+    .about-aside-lockup{display:block;width:190px;max-width:70%;height:auto}
+    .about-values{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:18px}
+    .about-values li{display:flex;align-items:center;gap:16px;color:var(--ink);font-size:17px;line-height:1.7}
+    .about-values .icon-disc{width:52px;height:52px}
+    .about-values .icon-disc svg{width:25px;height:25px}
+    .about-aside-dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:34px;min-height:48px;padding:0 22px;background:var(--charcoal);border:1px solid var(--charcoal);color:var(--sand);font-size:15px;text-decoration:none;transition:background .18s ease}
+    .about-aside-dl:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+    .about-aside-vision{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding-bottom:3px;border-bottom:1px solid var(--rule-strong);color:var(--ink);font-size:15px;text-decoration:none}
+    .about-aside-vision:hover{border-color:var(--gold);color:var(--gold)}
+
     /* ---------- about ---------- */
     .about{padding:96px 0 0}
     .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
     .about-copy{grid-column:1/span 6;border-top:1px solid var(--rule);padding-top:32px;margin-top:6px}
-    .about-card{grid-column:8/span 5;margin:6px 0 0;background:var(--charcoal);border:1px solid rgba(237,228,211,.16);padding:12px 14px 14px}
-    /* the portrait's own backdrop is near-black; inset it and give it a visible
-       rule so it reads as a framed plate inside the card, not a hole in it */
-    .about-card-photo{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center top;background:#111;border:1px solid rgba(237,228,211,.30)}
-    .about-card-body{display:flex;flex-direction:column;align-items:flex-start;padding:18px 2px 0}
-    .about-card-lockup{display:block;width:168px;max-width:64%;height:auto;opacity:.95}
-    .about-card-name{margin:12px 0 0;padding-top:10px;width:100%;border-top:1px solid rgba(237,228,211,.18);color:var(--on-dark);font-size:15px;line-height:1.7}
-    .about-card-role{margin:0;color:var(--on-dark-muted);font-size:13px;line-height:1.7}
-    .about-card-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;min-height:46px;padding:0 16px;background:var(--sand);border:1px solid var(--sand);color:var(--charcoal);font-size:15px;line-height:1.4;text-decoration:none;transition:background .18s ease,border-color .18s ease}
-    .about-card-dl:hover{background:#F6EFE2;border-color:#F6EFE2}
-    .about-card-dl svg{flex:0 0 auto}
-    .about-card-vision{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding-bottom:3px;border-bottom:1px solid rgba(237,228,211,.35);color:var(--on-dark);font-size:14px;text-decoration:none}
-    .about-card-vision:hover{border-color:var(--on-dark)}
     .about-body{margin:26px 0 0;max-width:70ch}
     .about-body p{font-size:20px;line-height:1.9;color:var(--body)}
     .about-body p+p{margin-top:16px}
@@ -345,12 +399,20 @@ import { consultationLink } from '../core/public-routes';
 
     @media(max-width:900px){
       .about-copy{grid-column:1/span 12}
-      .about-card{grid-column:1/span 12;max-width:360px;margin-top:36px}
+      .about-aside{grid-column:1/span 12;margin-top:40px}
       .service-list{columns:1}
       .faq-section{grid-template-columns:minmax(0,1fr);gap:32px}
       .partner-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
     }
     @media(max-width:700px){
+      .crown-grid{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:48px}
+      .crown-portrait{max-width:280px;justify-self:center}
+      .crown-mark-big{font-size:140px}
+      .crown-copy{padding-bottom:52px;text-align:center}
+      .crown-copy h2{font-size:38px}
+      .crown-attribution{margin-inline:auto;font-size:15px}
+      .icon-disc{width:54px;height:54px}
+      .icon-disc svg{width:26px;height:26px}
       .wrap{padding:0 20px}
       .about,.services,.partners,.articles{padding-top:64px}
       .vision{margin-top:64px;padding:32px 0 36px}
@@ -388,43 +450,11 @@ import { consultationLink } from '../core/public-routes';
     }
   `],
 })
-export class PublicPageComponent implements AfterViewInit {
+export class PublicPageComponent {
   /** Router link to the consultation page, built from the shared route constant. */
   get consultationRoute(): string[] { return consultationLink(this.i18n.locale()); }
 
-  private readonly host = inject(ElementRef<HTMLElement>);
-  private revealObserver?: IntersectionObserver;
   readonly i18n = inject(LanguageService);
-  ngAfterViewInit(): void {
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const sections = (
-      this.host.nativeElement as HTMLElement
-    ).querySelectorAll<HTMLElement>(
-      ".section-grid, .services-section, .home-partners-section, .approach, .latest-articles, .faq-section, .booking-page.embedded",
-    );
-    sections.forEach((section) => {
-      section.style.opacity = "0";
-      section.style.transform = "translateY(28px)";
-      section.style.transition =
-        "opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1)";
-    });
-    this.revealObserver = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const section = entry.target as HTMLElement;
-          section.style.opacity = "1";
-          section.style.transform = "translateY(0)";
-          this.revealObserver?.unobserve(section);
-        }),
-      { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
-    );
-    sections.forEach((section) => this.revealObserver?.observe(section));
-  }
   get ar(): boolean {
     return this.i18n.locale() === "ar";
   }

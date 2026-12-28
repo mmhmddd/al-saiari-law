@@ -1,4 +1,4 @@
-﻿import { Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../core/services/language.service';
 import { SiteNavbarComponent } from './shared/site-navbar.component';
@@ -24,8 +24,8 @@ import { consultationLink } from '../core/public-routes';
 
       <section class="crown-section" aria-labelledby="crown-heading">
         <span class="crown-mark" aria-hidden="true">\u201D</span>
-        <h2 id="crown-heading">{{ ar ? 'تمكين القانون' : 'Enabling the law' }}</h2>
-        <p class="crown-caption">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي عهد ورئيس مجلس الوزراء' : 'HRH Prince Mohammed bin Salman, Crown Prince and Prime Minister' }}</p>
+        <h2 id="crown-heading">@if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> } @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }</h2>
+        <p class="crown-caption">{{ ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان، ولي عهد ورئيس مجلس الوزراء في المملكة العربية السعودية' : 'HRH Prince Mohammed bin Salman, Crown Prince and Prime Minister of the Kingdom of Saudi Arabia' }}</p>
         <figure class="crown-portrait">
           <img src="assets/brand/crown-prince-dal.png" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="750" height="750" loading="lazy" />
         </figure>
@@ -138,9 +138,11 @@ import { consultationLink } from '../core/public-routes';
     /* crown prince, enabling the law: centred quote over a cut-out portrait */
     .crown-section{width:100%;max-width:var(--container);margin:64px auto 0;padding:0 var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center}
     .crown-mark{display:block;color:var(--gold);opacity:.6;font-size:104px;line-height:.55;margin-bottom:22px}
-    .crown-section h2{margin:0;color:var(--ink);font-size:clamp(40px,4.8vw,66px);line-height:1.32;max-width:20ch}
+    .crown-section h2{margin:0;color:var(--ink);font-size:clamp(40px,4.8vw,66px);line-height:1.32;font-weight:700;max-width:20ch}
+    .crown-section h2 span{display:block}
     .crown-caption{margin:20px auto 0;color:var(--muted);font-size:17px;line-height:1.85;max-width:32ch}
     .crown-portrait{position:relative;display:block;margin:44px auto 0;max-width:440px}
+    .crown-portrait img{filter:grayscale(1);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 99%);mask-image:linear-gradient(180deg,#000 72%,transparent 99%)}
     .crown-portrait img{display:block;width:100%;height:auto}
     @media(min-width:901px){
       .crown-section{width:100%;max-width:none;margin:80px 0 0;padding:56px 24px 48px;background:var(--paper);border-block:1px solid var(--rule);align-items:center}
