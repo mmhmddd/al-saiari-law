@@ -24,7 +24,7 @@ import { consultationLink } from '../core/public-routes';
       
 
       <section appReveal="up" class="crown-section" aria-labelledby="crown-heading">
-        <span class="crown-mark" aria-hidden="true">\u201D</span>
+        <p class="crown-label">{{ ar ? 'تمكين القانون' : 'Enabling the Law' }}</p><span class="crown-mark" aria-hidden="true">\u201D</span>
         <h2 appReveal="up" id="crown-heading">@if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> } @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }</h2>
         <figure class="crown-portrait">
           <img src="assets/brand/crown-prince-dal.png" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="750" height="750" loading="lazy" />

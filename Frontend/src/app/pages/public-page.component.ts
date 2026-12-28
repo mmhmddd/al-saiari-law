@@ -24,21 +24,6 @@ import { RevealDirective } from "./shared/reveal.directive";
       <app-site-navbar [overlay]="true" />
 
       <app-home-hero />
-      <section class="crown-quote" aria-labelledby="crown-quote-heading">
-        <div class="wrap crown-grid">
-          <figure class="crown-portrait" appReveal="right">
-            <span class="crown-mark-big" aria-hidden="true">\u201D</span>
-            <img src="assets/brand/crown-prince-dal.png" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="750" height="750" loading="lazy" />
-          </figure>
-          <div class="crown-copy" appReveal="left" [revealDelay]="120">
-            <span class="crown-mark" aria-hidden="true">\u201D</span>
-            <h2 id="crown-quote-heading">
-              @if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> }
-              @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }
-            </h2>
-          </div>
-        </div>
-      </section>
 
 
       <section class="about" id="about">
@@ -74,6 +59,22 @@ import { RevealDirective } from "./shared/reveal.directive";
             <a class="about-aside-vision" href="https://www.vision2030.gov.sa" target="_blank" rel="noopener">{{ ar ? 'رؤية ٢٠٣٠' : 'Vision 2030' }}<span aria-hidden="true">↗</span></a>
           </aside>
 
+        </div>
+      </section>
+
+      <section class="crown-quote" aria-labelledby="crown-quote-heading">
+        <div class="wrap crown-grid">
+          <figure class="crown-portrait" appReveal="right">
+            <span class="crown-mark-big" aria-hidden="true">\u201D</span>
+            <img src="assets/brand/crown-prince-dal.png" [alt]="ar ? 'صاحب السمو الملكي الأمير محمد بن سلمان' : 'His Royal Highness Prince Mohammed bin Salman'" width="750" height="750" loading="lazy" />
+          </figure>
+          <div class="crown-copy" appReveal="left" [revealDelay]="120">
+            <p class="crown-label">{{ ar ? 'تمكين القانون' : 'Enabling the Law' }}</p><span class="crown-mark" aria-hidden="true">\u201D</span>
+            <h2 id="crown-quote-heading">
+              @if (ar) { <span>ما يمكننا فعله هو</span><span>تشجيع قوة</span><span>القانون.</span> }
+              @else { <span>What we can do is</span><span>encourage the power</span><span>of the law.</span> }
+            </h2>
+          </div>
         </div>
       </section>
 

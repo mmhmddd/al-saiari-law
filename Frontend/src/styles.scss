@@ -646,3 +646,125 @@ a:hover>.icon-disc,.detail-card:hover .detail-icon{transform:translateY(-3px) sc
   .icon-disc,.detail-icon,.purpose-card,.value-card,.goal-card,.related-card,.btn{transition:none!important}
   .purpose-card:hover,.value-card:hover,.goal-card:hover,.related-card:hover,.btn:hover{transform:none!important}
 }
+
+/* ============================================================
+   Premium WordPress law-theme layer (all public pages)
+   Dark skyline page headers, bronze discs, gold rules, cards,
+   alternating grounds, CTA banners. Uses site variables only.
+   ============================================================ */
+/* Buttons: bronze solid, asymmetric corners */
+.btn,.book-link,.hero-cta,.send-button,.submit-button,.primary-button,.auth-submit,.detail-cta a,.consultation-cta>a,.about-cta a{
+  border-radius:18px 4px 18px 4px!important}
+.btn:not(.btn--ghost):not(.btn--on-dark),.book-link,.hero-primary,.send-button,.submit-button{
+  background:linear-gradient(135deg,#B08D57,var(--gold))!important;border-color:var(--gold)!important;color:#fff!important;
+  box-shadow:0 10px 24px rgba(167,125,80,.30)}
+.btn:not(.btn--ghost):not(.btn--on-dark):hover,.book-link:hover,.hero-primary:hover{background:var(--charcoal)!important;border-color:var(--charcoal)!important}
+
+/* Page headers: dark Riyadh skyline band + gold rule */
+.page-head,.about-hero,.contact-hero{
+  position:relative;isolation:isolate;overflow:hidden;color:var(--on-dark)!important;
+  background:linear-gradient(100deg,rgba(20,18,15,.93) 30%,rgba(20,18,15,.72) 65%,rgba(58,45,28,.55)),
+    url('/assets/brand/riyadh-skyline.jpg') 50% 38%/cover no-repeat!important;
+  padding:96px 0 76px!important}
+.about-hero,.contact-hero{padding-inline:max(var(--gutter),calc((100% - var(--container))/2 + var(--gutter)))!important}
+.page-head h1,.about-hero h1,.contact-hero h1{color:var(--on-dark)!important;font-family:var(--font)!important}
+.page-head h1::after,.about-hero h1::after,.contact-hero h1::after{
+  content:"";display:block;width:72px;height:3px;background:var(--gold);margin-top:24px;border-radius:2px}
+.page-lead,.hero-lead,.contact-hero .hero-inner>p:last-child{color:var(--on-dark-muted)!important}
+.page-head .tw-label,.page-head .tw-label .lat,.about-hero .eyebrow,.contact-hero .eyebrow{color:#D6BD91!important}
+.page-rule{display:none!important}
+.service-hero,.article-hero{position:relative}
+.service-hero-shade,.article-shade{background:linear-gradient(100deg,rgba(20,18,15,.92),rgba(20,18,15,.55) 60%,rgba(58,45,28,.35))!important}
+.service-hero h1::after,.article-hero h1::after{content:"";display:block;width:72px;height:3px;background:var(--gold);margin-top:20px;border-radius:2px}
+.back-link{color:#D6BD91!important}
+
+/* Section headings: gold underline, consistent */
+.page-section h2::after,.section-heading h2::after,.message-heading h2::after,.map-heading h2::after,
+.purpose-heading h2::after,.detail-heading h2::after,.partners-copy h2::after{
+  content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:16px;border-radius:2px}
+.eyebrow{color:var(--gold)!important;letter-spacing:.14em}
+.tw-label{color:var(--gold)!important}
+.tw-label .lat{color:var(--muted)!important}
+
+/* Alternating grounds */
+.services-page .page-section,.articles-page .page-section{background:var(--paper)!important;padding-bottom:88px!important}
+.about-page .firm-overview{background:var(--surface)!important}
+.about-page .purpose-section{background:var(--paper)!important}
+.contact-content{background:var(--paper)!important}
+.detail-content{background:var(--paper)!important}
+.article-content{background:var(--surface)!important}
+.booking-page{background:var(--paper)!important}
+
+/* Lists -> premium cards with gold top border */
+.page-list{display:grid!important;gap:18px}
+.page-list>li{border:1px solid var(--rule)!important;border-top:3px solid var(--gold)!important;
+  background:var(--surface)!important;border-radius:4px 18px 4px 18px;
+  box-shadow:0 8px 26px rgba(45,41,34,.07);transition:transform .25s ease,box-shadow .25s ease}
+.page-list>li:nth-child(even){border-top-color:var(--charcoal)!important}
+.page-list>li:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(45,41,34,.13)}
+.page-list a{padding:28px!important}
+.page-list .name{font-size:25px!important}
+.page-list .more{color:var(--gold)!important;border-color:var(--gold)!important}
+
+/* Cards everywhere */
+.purpose-card,.value-card,.goal-card,.detail-card,.hours-card,.related-card,.message-panel,.booking-panel,.about-partner-tile{
+  background:var(--surface)!important;border:1px solid var(--rule)!important;border-top:3px solid var(--gold)!important;
+  border-radius:4px 18px 4px 18px!important;box-shadow:0 10px 30px rgba(45,41,34,.08)!important}
+.purpose-card:nth-child(even),.detail-card:nth-child(even){border-top-color:var(--charcoal)!important}
+.about-partner-tile{display:grid;place-items:center;padding:22px}
+.partners,.about-partners-section{background:#E7E0D2!important}
+
+/* CTA banners: dark bronze gradient */
+.page-cta,.about-cta,.consultation-cta,.detail-cta{
+  background:linear-gradient(115deg,var(--charcoal-deep),#3A2D1C 70%,var(--gold))!important;color:var(--on-dark)!important;
+  border-radius:4px 22px 4px 22px}
+.page-cta,.about-cta{border-radius:0!important}
+.page-cta h2,.about-cta h2,.consultation-cta h2,.detail-cta h2{color:var(--on-dark)!important}
+.page-cta .btn,.about-cta a,.consultation-cta>a,.detail-cta a{background:var(--sand)!important;border-color:var(--sand)!important;color:var(--charcoal)!important}
+
+/* Forms: underline + gold focus */
+.contact-page input,.contact-page textarea,.booking-page input,.booking-page textarea,.booking-page select,.auth-card input{
+  border:0!important;border-bottom:2px solid var(--rule-strong)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.contact-page input:focus,.contact-page textarea:focus,.booking-page input:focus,.booking-page textarea:focus,.booking-page select:focus,.auth-card input:focus{
+  border-bottom-color:var(--gold)!important;outline:none!important}
+.booking-panel,.message-panel{padding:clamp(26px,4vw,44px)!important}
+.booking-intro h1::after{content:"";display:block;width:64px;height:3px;background:var(--gold);margin-top:18px;border-radius:2px}
+.booking-points li::marker{color:var(--gold)}
+
+/* Navbar + footer */
+.site-header{box-shadow:0 2px 18px rgba(20,18,15,.08)}
+.main-nav a{position:relative}
+.main-nav a::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s ease}
+.main-nav a:hover::after,.main-nav a.active::after{transform:scaleX(1)}
+.site-footer{background:linear-gradient(160deg,var(--charcoal-deep),#241D14)!important;border-top:3px solid var(--gold)}
+.footer-links a:hover,.footer-contact-link:hover{color:#D6BD91!important}
+.footer-socials a{border:1px solid rgba(214,189,145,.45)!important;border-radius:50%!important}
+.footer-socials a:hover{background:var(--gold)!important;color:#fff!important}
+
+/* Hero */
+.hero .eyebrow{color:#D6BD91!important}
+.hero h1::after{content:"";display:block;width:80px;height:3px;background:var(--gold);margin-top:26px;border-radius:2px}
+
+/* Crown section integrated with site palette/typography */
+.crown-quote,.crown-section{background:var(--paper)!important;border-block:1px solid var(--rule)}
+.crown-label{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;color:var(--gold);
+  font-family:var(--font);font-size:19px;letter-spacing:.06em}
+.crown-label::before,.crown-label::after{content:"";width:36px;height:2px;background:var(--gold)}
+.crown-copy h2,.crown-section h2{font-family:var(--font)!important;font-weight:400!important;color:var(--ink)!important;
+  font-size:clamp(38px,4.6vw,62px)!important;line-height:1.35!important}
+.crown-mark{color:var(--gold)!important;opacity:.85}
+.crown-portrait img{filter:grayscale(1) sepia(.18)!important}
+.about-page .crown-section{max-width:none!important;margin-top:0!important;padding:72px var(--gutter) 0!important}
+.about-page .crown-label{justify-content:center}
+
+@media(max-width:700px){
+  .page-head,.about-hero,.contact-hero{padding:64px 0 52px!important}
+  .about-hero,.contact-hero{padding-inline:20px!important}
+  .page-list a{padding:20px!important}
+  .crown-copy h2,.crown-section h2{font-size:34px!important}
+  .about-page .crown-section{padding:52px 20px 0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-list>li,.main-nav a::after{transition:none!important}
+  .page-list>li:hover{transform:none!important}
+}
